@@ -39,8 +39,8 @@ Bạn có thể chạy trang web trực tiếp trên bất kỳ trình duyệt n
 
 1. Tải hoặc clone repository về máy:
    ```bash
-   git clone https://github.com/lucthuhue/Cookbook.git
-   cd Cookbook
+   git clone https://github.com/lucthuhue/bep-viet.git
+   cd bep-viet
    ```
 2. Nhấp đúp chuột vào file **`index.html`** để mở và trải nghiệm ngay!
 

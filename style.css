@@ -1,0 +1,140 @@
+/* Tùy chỉnh CSS cho CookBook - Vào Bếp Cùng Chuyên Gia */
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Montserrat:ital,wght@0,600;0,700;0,800;0,900;1,700&display=swap');
+
+:root {
+  --primary: #d9653b;
+  --primary-dark: #b84b23;
+  --primary-light: #fef2ee;
+  --forest-green: #274c3d;
+  --forest-light: #eaf2ed;
+  --accent-gold: #f59f00;
+  --bg-main: #fffdf9;
+  --card-bg: #ffffff;
+  --text-main: #1c2826;
+  --text-muted: #5e6d67;
+  --border-color: #ebdcd0;
+}
+
+.dark {
+  --bg-main: #0b1311;
+  --card-bg: #14201c;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: #22352f;
+  --primary-light: #3d1c10;
+  --forest-light: #162b22;
+}
+
+body {
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.font-title {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #334155;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Glassmorphism nav */
+.glass-nav {
+  background: rgba(255, 253, 249, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-color);
+}
+.dark .glass-nav {
+  background: rgba(20, 32, 28, 0.92);
+}
+
+/* Card hover transitions */
+.recipe-card {
+  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 35px -12px rgba(217, 101, 59, 0.16);
+}
+
+/* Smart Fridge Item Selected */
+.fridge-item-btn.selected {
+  background-color: #d9653b;
+  color: #ffffff;
+  border-color: #d9653b;
+  box-shadow: 0 4px 12px rgba(217, 101, 59, 0.25);
+}
+
+/* Device Filter Selected */
+.device-btn.active {
+  background-color: #274c3d;
+  color: #ffffff;
+  border-color: #274c3d;
+  box-shadow: 0 4px 12px rgba(39, 76, 61, 0.25);
+}
+
+/* Active Timer pulse */
+@keyframes timerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+.timer-active {
+  animation: timerPulse 1.4s infinite ease-in-out;
+}
+
+/* Checkbox styling */
+.ingredient-checkbox:checked + span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Star rating interactive hover */
+.star-btn {
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.star-btn:hover {
+  transform: scale(1.2);
+}
+
+/* Print styles */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .no-print, header, footer, #main-tab-nav, #search-filter-section, #nav-actions, .modal-close-btn, #cooking-mode-btn, #add-recipe-btn {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .modal-container {
+    position: static !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+  }
+  #recipe-modal {
+    position: static !important;
+    background: none !important;
+  }
+}

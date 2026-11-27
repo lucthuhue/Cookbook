@@ -1,0 +1,1768 @@
+
+// Helper: Bỏ dấu tiếng Việt phục vụ tìm kiếm thông minh & không phân biệt dấu
+function removeVietnameseTones(str) {
+  if (!str) return '';
+  return str
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+    .toLowerCase()
+    .trim();
+}
+
+// Application Logic cho CookBook - Vào Bếp Cùng Chuyên Gia
+
+// State Management
+let allRecipes = [];
+let currentMainTab = 'home';
+
+// Home Filters & Pagination (1,500 recipes)
+let homeCurrentCategory = 'all';
+let homeTimeFilter = 'all';
+let homeDiffFilter = 'all';
+let homeSortFilter = 'default';
+let homeCurrentSearch = '';
+let homeCurrentPage = 1;
+const HOME_ITEMS_PER_PAGE = 12;
+
+// Catalog Filters & Pagination
+let currentCategory = 'all';
+let catalogTimeFilter = 'all';
+let catalogDiffFilter = 'all';
+let catalogCurrentPage = 1;
+const CATALOG_ITEMS_PER_PAGE = 12;
+
+// Device Filter & Pagination
+let currentDevice = 'all';
+let devicesCurrentPage = 1;
+const DEVICES_ITEMS_PER_PAGE = 12;
+
+// Smart Fridge Selected Ingredients Set
+let selectedFridgeItems = new Set();
+
+// Profile Subtab
+let currentTipCategory = 'all';
+let profileActiveSubtab = 'fav'; // 'fav' | 'my'
+
+// Active Recipe Modal State
+let activeRecipe = null;
+let currentServings = 4;
+let checkedIngredients = new Set();
+let userSelectedStar = 5;
+
+// Cooking Mode State
+let currentCookingRecipe = null;
+let currentCookingStepIndex = 0;
+let cookingTimerInterval = null;
+let cookingTimerRemainingSeconds = 0;
+let isCookingTimerRunning = false;
+
+// Web Audio API Context for Chimes
+let audioCtx = null;
+
+function playTimerChime() {
+  try {
+    if (!audioCtx) {
+      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume();
+    }
+
+    const now = audioCtx.currentTime;
+    const notes = [1046.50, 1318.51, 1567.98, 2093.00];
+    notes.forEach((freq, index) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, now + index * 0.14);
+      gain.gain.setValueAtTime(0.3, now + index * 0.14);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.14 + 0.6);
+      
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      
+      osc.start(now + index * 0.14);
+      osc.stop(now + index * 0.14 + 0.7);
+    });
+  } catch (err) {
+    console.warn("Web Audio chime alert error:", err);
+  }
+}
+
+// Storage Helpers
+function getFavorites() {
+  try {
+    const data = localStorage.getItem('cookbook_favorites');
+    return data ? JSON.parse(data) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveFavorites(favs) {
+  localStorage.setItem('cookbook_favorites', JSON.stringify(favs));
+  updateFavoritesCount();
+}
+
+function isFavorite(id) {
+  return getFavorites().includes(id);
+}
+
+function toggleFavorite(id, e) {
+  if (e) e.stopPropagation();
+  let favs = getFavorites();
+  if (favs.includes(id)) {
+    favs = favs.filter(item => item !== id);
+    showToast("Đã bỏ khỏi danh sách yêu thích", "info");
+  } else {
+    favs.push(id);
+    showToast("Đã lưu vào sổ tay yêu thích ❤️", "success");
+  }
+  saveFavorites(favs);
+  refreshActiveView();
+  updateModalFavButton();
+}
+
+function updateFavoritesCount() {
+  const count = getFavorites().length;
+  const navBadge = document.getElementById('nav-fav-badge');
+  const profileFavCount = document.getElementById('profile-fav-count');
+  if (navBadge) navBadge.textContent = count;
+  if (profileFavCount) profileFavCount.textContent = count;
+}
+
+function getCustomRecipes() {
+  try {
+    const data = localStorage.getItem('cookbook_custom_recipes');
+    return data ? JSON.parse(data) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveCustomRecipe(recipe) {
+  const custom = getCustomRecipes();
+  custom.unshift(recipe);
+  localStorage.setItem('cookbook_custom_recipes', JSON.stringify(custom));
+  updateCustomCount();
+}
+
+function updateCustomCount() {
+  const count = getCustomRecipes().length;
+  const myCount = document.getElementById('profile-my-count');
+  if (myCount) myCount.textContent = count;
+}
+
+function getLocalReviews(recipeId) {
+  try {
+    const data = localStorage.getItem('cookbook_reviews_' + recipeId);
+    return data ? JSON.parse(data) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function saveLocalReview(recipeId, review) {
+  const reviews = getLocalReviews(recipeId);
+  reviews.unshift(review);
+  localStorage.setItem('cookbook_reviews_' + recipeId, JSON.stringify(reviews));
+}
+
+// App Initialization
+document.addEventListener('DOMContentLoaded', () => {
+  initTheme();
+  initRecipesData();
+  setupEventListeners();
+  renderHomeView();
+  updateFavoritesCount();
+  updateCustomCount();
+  lucide.createIcons();
+});
+
+function initTheme() {
+  const savedTheme = localStorage.getItem('cookbook_theme');
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('light');
+  } else {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('light');
+  }
+}
+
+function toggleTheme() {
+  const isDark = document.documentElement.classList.contains('dark');
+  if (isDark) {
+    document.documentElement.classList.remove('dark');
+    document.documentElement.classList.add('light');
+    localStorage.setItem('cookbook_theme', 'light');
+  } else {
+    document.documentElement.classList.add('dark');
+    document.documentElement.classList.remove('light');
+    localStorage.setItem('cookbook_theme', 'dark');
+  }
+  lucide.createIcons();
+}
+
+function initRecipesData() {
+  const custom = getCustomRecipes();
+  allRecipes = [...custom, ...initialRecipes];
+  const countAll = document.getElementById('cat-count-all');
+  if (countAll) countAll.textContent = allRecipes.length.toLocaleString('vi-VN');
+  const homeCountAll = document.getElementById('home-count-all');
+  if (homeCountAll) homeCountAll.textContent = allRecipes.length.toLocaleString('vi-VN');
+  const homeBadge = document.getElementById('home-recipe-badge');
+  if (homeBadge) homeBadge.textContent = `${allRecipes.length.toLocaleString('vi-VN')} món ăn`;
+}
+
+// Main Tab Navigation Switcher - CHUYỂN KHUNG CHUẨN XÁC, KHÔNG TRÙNG NÚT CAM
+function switchMainTab(tabName) {
+  currentMainTab = tabName;
+
+  const tabs = ['home', 'categories', 'devices', 'tips', 'fridge', 'profile'];
+  tabs.forEach(t => {
+    const section = document.getElementById(`tab-${t}`);
+    if (section) {
+      if (t === tabName) {
+        section.classList.remove('hidden');
+      } else {
+        section.classList.add('hidden');
+      }
+    }
+  });
+
+  // Update Header Nav Buttons - Đảm bảo CHỈ tab được bấm mới có nền cam, tab khác trở về viền xám trong suốt!
+  document.querySelectorAll('.main-tab-btn').forEach(btn => {
+    const isTarget = btn.dataset.tab === tabName;
+    if (isTarget) {
+      btn.className = 'main-tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-white bg-orange-600 shadow-sm shadow-orange-600/30 whitespace-nowrap flex-shrink-0';
+    } else {
+      btn.className = 'main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0';
+    }
+  });
+
+  // Update Mobile Nav Buttons
+  document.querySelectorAll('.mobile-tab-btn').forEach(btn => {
+    const isTarget = btn.dataset.tab === tabName;
+    if (isTarget) {
+      btn.className = 'mobile-tab-btn active flex flex-col items-center gap-1 text-orange-600';
+    } else {
+      btn.className = 'mobile-tab-btn flex flex-col items-center gap-1 text-slate-500 hover:text-orange-600';
+    }
+  });
+
+  // Render content according to tab
+  if (tabName === 'home') renderHomeView();
+  else if (tabName === 'categories') renderCatalogView();
+  else if (tabName === 'devices') renderDevicesView();
+  else if (tabName === 'tips') renderTipsView();
+  else if (tabName === 'fridge') runFridgeMatcher();
+  else if (tabName === 'profile') renderProfileView();
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  lucide.createIcons();
+}
+
+function refreshActiveView() {
+  if (currentMainTab === 'home') renderHomeView();
+  else if (currentMainTab === 'categories') renderCatalogView();
+  else if (currentMainTab === 'devices') renderDevicesView();
+  else if (currentMainTab === 'tips') renderTipsView();
+  else if (currentMainTab === 'fridge') runFridgeMatcher();
+  else if (currentMainTab === 'profile') renderProfileView();
+}
+
+// Chuyển trang & Lọc trên Trang Chủ (Home)
+function setHomeCategory(cat) {
+  homeCurrentCategory = cat;
+  homeCurrentPage = 1;
+
+  document.querySelectorAll('.home-cat-pill').forEach(btn => {
+    if (btn.dataset.cat === cat) {
+      btn.className = 'home-cat-pill active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 whitespace-nowrap';
+    } else {
+      btn.className = 'home-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap';
+    }
+  });
+
+  renderHomeView();
+}
+
+function filterHomeQuickCategory(cat) {
+  setHomeCategory(cat);
+  const el = document.getElementById('home-recipes-section');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function onHomeTimeFilterChange(val) {
+  homeTimeFilter = val;
+  homeCurrentPage = 1;
+  renderHomeView();
+}
+
+function onHomeDiffFilterChange(val) {
+  homeDiffFilter = val;
+  homeCurrentPage = 1;
+  renderHomeView();
+}
+
+function onHomeSortFilterChange(val) {
+  homeSortFilter = val;
+  homeCurrentPage = 1;
+  renderHomeView();
+}
+
+function changeHomePage(page) {
+  homeCurrentPage = page;
+  renderHomeView();
+  const el = document.getElementById('home-recipes-section');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function changeCatalogPage(page) {
+  catalogCurrentPage = page;
+  renderCatalogView();
+  const el = document.getElementById('tab-categories');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function changeDevicesPage(page) {
+  devicesCurrentPage = page;
+  renderDevicesView();
+  const el = document.getElementById('tab-devices');
+  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function filterByQuickCategory(cat) {
+  currentCategory = cat;
+  catalogCurrentPage = 1;
+  switchMainTab('categories');
+
+  document.querySelectorAll('.cat-pill').forEach(b => {
+    if (b.dataset.cat === cat) {
+      b.className = 'cat-pill active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 whitespace-nowrap';
+    } else {
+      b.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap';
+    }
+  });
+  renderCatalogView();
+}
+
+// Setup Event Listeners
+function setupEventListeners() {
+  document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+
+  // Search input & button
+  const searchInput = document.getElementById('search-input');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+
+  let searchDebounceTimer = null;
+  searchInput.addEventListener('input', (e) => {
+    const val = e.target.value.trim();
+    if (val.length > 0) {
+      clearSearchBtn.classList.remove('hidden');
+    } else {
+      clearSearchBtn.classList.add('hidden');
+    }
+    clearTimeout(searchDebounceTimer);
+    searchDebounceTimer = setTimeout(() => {
+      handleSearchSubmit();
+    }, 150);
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') handleSearchSubmit();
+  });
+
+  document.getElementById('search-btn').addEventListener('click', handleSearchSubmit);
+
+  clearSearchBtn.addEventListener('click', () => {
+    searchInput.value = '';
+    homeCurrentSearch = '';
+    homeCurrentPage = 1;
+    clearSearchBtn.classList.add('hidden');
+    renderHomeView();
+  });
+
+  // Quick search tags
+  document.querySelectorAll('.quick-tag').forEach(btn => {
+    btn.addEventListener('click', () => {
+      searchInput.value = btn.textContent;
+      clearSearchBtn.classList.remove('hidden');
+      handleSearchSubmit();
+    });
+  });
+
+  // Category Pills in Tab 2
+  document.querySelectorAll('.cat-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-pill').forEach(b => {
+        b.className = 'cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap';
+      });
+      btn.className = 'cat-pill active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 whitespace-nowrap';
+
+      currentCategory = btn.dataset.cat;
+      catalogCurrentPage = 1;
+      renderCatalogView();
+    });
+  });
+
+  // Category Time & Diff filters
+  document.getElementById('cat-time-filter').addEventListener('change', (e) => {
+    catalogTimeFilter = e.target.value;
+    catalogCurrentPage = 1;
+    renderCatalogView();
+  });
+  document.getElementById('cat-diff-filter').addEventListener('change', (e) => {
+    catalogDiffFilter = e.target.value;
+    catalogCurrentPage = 1;
+    renderCatalogView();
+  });
+
+  // Device Filter Buttons in Tab 3
+  document.querySelectorAll('.device-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.device-btn').forEach(b => {
+        b.classList.remove('active', 'bg-orange-600', 'bg-[#0f172a]', 'text-white');
+        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+      });
+      btn.classList.add('active', 'bg-[#0f172a]', 'text-white');
+      btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
+
+      currentDevice = btn.dataset.device;
+      devicesCurrentPage = 1;
+      renderDevicesView();
+    });
+  });
+
+  // Smart Fridge ingredient buttons
+  document.querySelectorAll('.fridge-item-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const ing = btn.dataset.ing;
+      if (selectedFridgeItems.has(ing)) {
+        selectedFridgeItems.delete(ing);
+        btn.classList.remove('selected');
+      } else {
+        selectedFridgeItems.add(ing);
+        btn.classList.add('selected');
+      }
+      runFridgeMatcher();
+    });
+  });
+
+  document.getElementById('clear-fridge-btn').addEventListener('click', () => {
+    selectedFridgeItems.clear();
+    document.querySelectorAll('.fridge-item-btn').forEach(btn => btn.classList.remove('selected'));
+    runFridgeMatcher();
+  });
+
+  // Profile subtabs
+  document.getElementById('profile-fav-tab-btn').addEventListener('click', () => {
+    profileActiveSubtab = 'fav';
+    document.getElementById('profile-fav-tab-btn').className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 flex items-center gap-1.5";
+    document.getElementById('profile-my-tab-btn').className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-orange-600 flex items-center gap-1.5";
+    renderProfileView();
+  });
+
+  document.getElementById('profile-my-tab-btn').addEventListener('click', () => {
+    profileActiveSubtab = 'my';
+    document.getElementById('profile-my-tab-btn').className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 flex items-center gap-1.5";
+    document.getElementById('profile-fav-tab-btn').className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:text-orange-600 flex items-center gap-1.5";
+    renderProfileView();
+  });
+
+  // Modal Closures
+  document.getElementById('modal-close-btn').addEventListener('click', closeModal);
+  document.getElementById('modal-bottom-close-btn').addEventListener('click', closeModal);
+  document.getElementById('recipe-modal').addEventListener('click', (e) => {
+    if (e.target.id === 'recipe-modal') closeModal();
+  });
+
+  // Modal Print & Share
+  document.getElementById('modal-print-btn').addEventListener('click', () => window.print());
+  document.getElementById('modal-share-btn').addEventListener('click', shareCurrentRecipe);
+
+  // Modal Servings Scaler
+  document.getElementById('serving-decrease').addEventListener('click', () => {
+    if (currentServings > 1) {
+      currentServings--;
+      updateServingsAndCostDisplay();
+    }
+  });
+  document.getElementById('serving-increase').addEventListener('click', () => {
+    if (currentServings < 20) {
+      currentServings++;
+      updateServingsAndCostDisplay();
+    }
+  });
+
+  // Checklist bulk buttons
+  document.getElementById('check-all-ingredients-btn').addEventListener('click', () => {
+    if (!activeRecipe) return;
+    activeRecipe.ingredients.forEach((_, idx) => checkedIngredients.add(idx));
+    renderModalIngredients();
+  });
+  document.getElementById('uncheck-all-ingredients-btn').addEventListener('click', () => {
+    checkedIngredients.clear();
+    renderModalIngredients();
+  });
+  document.getElementById('copy-grocery-btn').addEventListener('click', copyGroceryList);
+
+  // Star rating picker
+  document.querySelectorAll('#star-rating-picker .star-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      userSelectedStar = parseInt(btn.dataset.star);
+      updateStarPickerUI(userSelectedStar);
+    });
+  });
+
+  // Review Form Submit
+  document.getElementById('add-review-form').addEventListener('submit', handleReviewSubmit);
+
+  // Cooking Mode Trigger Buttons
+  document.getElementById('modal-bottom-cook-btn').addEventListener('click', () => {
+    if (activeRecipe) startCookingMode(activeRecipe);
+  });
+  document.getElementById('cm-exit-btn').addEventListener('click', exitCookingMode);
+  document.getElementById('cm-prev-step-btn').addEventListener('click', () => changeCookingStep(-1));
+  document.getElementById('cm-next-step-btn').addEventListener('click', () => changeCookingStep(1));
+  document.getElementById('cm-timer-toggle-btn').addEventListener('click', toggleCookingTimer);
+  document.getElementById('cm-timer-reset-btn').addEventListener('click', resetCookingTimer);
+
+  // Add Custom Recipe Modal
+  const addModal = document.getElementById('add-recipe-modal');
+  document.getElementById('open-add-modal-btn').addEventListener('click', () => addModal.classList.remove('hidden'));
+  document.getElementById('add-modal-close-btn').addEventListener('click', () => addModal.classList.add('hidden'));
+  document.getElementById('add-modal-cancel-btn').addEventListener('click', () => addModal.classList.add('hidden'));
+  document.getElementById('add-recipe-form').addEventListener('submit', handleAddRecipeSubmit);
+
+  // ESC shortcut
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeModal();
+      exitCookingMode();
+      document.getElementById('add-recipe-modal').classList.add('hidden');
+    }
+  });
+}
+
+function handleSearchSubmit() {
+  const query = document.getElementById('search-input').value.trim();
+  homeCurrentSearch = query;
+  homeCurrentPage = 1;
+  if (currentMainTab !== 'home') {
+    switchMainTab('home');
+  } else {
+    renderHomeView();
+  }
+}
+
+function createRecipeCardHTML(recipe, extraBadge = '') {
+  const isFav = isFavorite(recipe.id);
+  const totalTime = (recipe.prepTime || 15) + (recipe.cookTime || 20);
+
+  return `
+    <div class="recipe-card group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-[#e2e8f0] dark:border-slate-700 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col" onclick="openRecipeModal('${recipe.id}')">
+      <!-- Thumbnail -->
+      <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100 dark:bg-slate-700">
+        <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=900&q=80';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
+        
+        <!-- Category & Device Badges -->
+        <div class="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
+          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#ea580c] text-white shadow-sm backdrop-blur">
+            ${recipe.categoryName || recipe.category}
+          </span>
+          ${recipe.deviceName ? `
+            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0f172a] text-white backdrop-blur shadow-sm">
+              ${recipe.deviceName}
+            </span>
+          ` : ''}
+          ${extraBadge}
+        </div>
+
+        <!-- Favorite button -->
+        <button onclick="toggleFavorite('${recipe.id}', event)" class="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:text-red-500 shadow-md backdrop-blur transition-transform active:scale-90" title="Lưu vào sổ tay">
+          <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>
+        </button>
+
+        <!-- Time & Servings quick info (KHÔNG HIỆN GIÁ TIỀN & TIẾT KIỆM) -->
+        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs font-semibold drop-shadow">
+          <div class="flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-orange-400"></i>
+            <span>${totalTime} phút</span>
+          </div>
+          <div class="flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm">
+            <i data-lucide="users" class="w-3.5 h-3.5 text-orange-200"></i>
+            <span>${recipe.defaultServings || 4} phần ăn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card Body -->
+      <div class="p-5 flex-1 flex flex-col justify-between">
+        <div>
+          <!-- Rating & Difficulty -->
+          <div class="flex items-center justify-between gap-2 mb-2 text-xs">
+            <div class="flex items-center gap-1 text-amber-500 font-bold">
+              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
+              <span>${recipe.rating || 4.9}</span>
+              <span class="text-slate-400 font-normal">(${recipe.ratingCount || 100})</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${
+              recipe.difficulty === 'Dễ' 
+                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' 
+                : recipe.difficulty === 'Kỳ công' 
+                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400'
+                  : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400'
+            }">
+              ${recipe.difficulty || 'Dễ làm'}
+            </span>
+          </div>
+
+          <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#ea580c] transition-colors line-clamp-1">
+            ${recipe.title}
+          </h3>
+
+          <p class="mt-2 text-xs text-[#64748b] dark:text-slate-400 line-clamp-2 leading-relaxed font-normal">
+            ${recipe.description}
+          </p>
+        </div>
+
+        <div class="mt-4 pt-3 border-t border-[#e2e8f0]/70 dark:border-slate-700/60 flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-medium">${(recipe.ingredients || []).length} nguyên liệu</span>
+          <span class="font-bold text-[#ea580c] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+            Vào bếp ngay <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </span>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderRecipeGridToContainer(containerId, list) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+
+  if (list.length === 0) {
+    container.innerHTML = `
+      <div class="col-span-full py-16 text-center">
+        <div class="w-16 h-16 rounded-3xl bg-orange-100 dark:bg-slate-800 text-[#ea580c] flex items-center justify-center mx-auto mb-3">
+          <i data-lucide="soup" class="w-8 h-8"></i>
+        </div>
+        <h4 class="font-title font-bold text-slate-800 dark:text-slate-200">Không tìm thấy món ăn phù hợp</h4>
+        <p class="text-xs text-slate-400 mt-1">Hãy thử đổi tiêu chí tìm kiếm hoặc kiểm tra lại bộ lọc.</p>
+      </div>
+    `;
+    lucide.createIcons();
+    return;
+  }
+
+  container.innerHTML = list.map(r => createRecipeCardHTML(r)).join('');
+  lucide.createIcons();
+}
+
+// Function to filter Home recipes based on currentCategory, time, diff, sort & search
+function getFilteredHomeRecipes() {
+  return allRecipes.filter(r => {
+    // Category filter
+    if (homeCurrentCategory !== 'all') {
+      if (homeCurrentCategory === 'mon-hap') {
+        if (!r.title.toLowerCase().includes('hấp') && (!r.category || r.category !== 'mon-hap')) return false;
+      } else if (homeCurrentCategory === 'mon-goi') {
+        if (!r.title.toLowerCase().includes('gỏi') && !r.title.toLowerCase().includes('nộm') && (!r.category || r.category !== 'mon-goi')) return false;
+      } else if (r.category !== homeCurrentCategory) {
+        return false;
+      }
+    }
+    // Time filter
+    const totalTime = (r.prepTime || 0) + (r.cookTime || 0);
+    if (homeTimeFilter === 'under30' && totalTime > 30) return false;
+    if (homeTimeFilter === 'under60' && totalTime > 60) return false;
+    if (homeTimeFilter === 'over60' && totalTime <= 60) return false;
+
+    // Difficulty filter
+    const rDiff = r.difficultyLevel || (r.difficulty === 'Dễ' ? 'easy' : r.difficulty === 'Trung bình' ? 'medium' : 'hard');
+    if (homeDiffFilter !== 'all' && rDiff !== homeDiffFilter) return false;
+
+    // Search query (Hỗ trợ bỏ dấu tiếng Việt, tìm theo nguyên liệu, thể loại, thiết bị, mô tả)
+    if (homeCurrentSearch) {
+      const qNorm = removeVietnameseTones(homeCurrentSearch);
+      const tokens = qNorm.split(/\s+/).filter(t => t.length > 0);
+
+      const titleNorm = removeVietnameseTones(r.title || '');
+      const descNorm = removeVietnameseTones(r.description || '');
+      const catNorm = removeVietnameseTones(r.categoryName || r.category || '');
+      const devNorm = removeVietnameseTones(r.device || '');
+      const diffNorm = removeVietnameseTones(r.difficulty || '');
+      const ingNorm = (r.ingredients || []).map(i => removeVietnameseTones(i.name || '')).join(' ');
+      const tagNorm = (r.tags || []).map(t => removeVietnameseTones(t || '')).join(' ');
+
+      const searchSpace = `${titleNorm} ${descNorm} ${catNorm} ${devNorm} ${diffNorm} ${ingNorm} ${tagNorm}`;
+      const allTokensMatch = tokens.every(tok => searchSpace.includes(tok));
+      if (!allTokensMatch) return false;
+    }
+    return true;
+  }).sort((a, b) => {
+    if (homeSortFilter === 'time-asc') {
+      return ((a.prepTime || 0) + (a.cookTime || 0)) - ((b.prepTime || 0) + (b.cookTime || 0));
+    }
+    if (homeSortFilter === 'rating-desc') {
+      return (b.rating || 5) - (a.rating || 5);
+    }
+    if (homeSortFilter === 'name-asc') {
+      return (a.title || '').localeCompare(b.title || '', 'vi');
+    }
+    return 0;
+  });
+}
+
+function renderPaginationHTML({ currentPage, totalPages, totalItems, itemsPerPage, onPageChangeFunctionName }) {
+  if (totalPages <= 1) {
+    if (totalItems > 0) {
+      return `
+        <div class="mt-8 pt-4 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500 dark:text-slate-400">
+          Hiển thị toàn bộ <span class="font-bold text-orange-600 dark:text-orange-400">${totalItems.toLocaleString('vi-VN')}</span> món ăn
+        </div>
+      `;
+    }
+    return '';
+  }
+
+  const startItem = (currentPage - 1) * itemsPerPage + 1;
+  const endItem = Math.min(currentPage * itemsPerPage, totalItems);
+
+  let pages = [];
+  const delta = 2;
+  const left = currentPage - delta;
+  const right = currentPage + delta + 1;
+
+  for (let i = 1; i <= totalPages; i++) {
+    if (i === 1 || i === totalPages || (i >= left && i < right)) {
+      pages.push(i);
+    }
+  }
+
+  let pageButtonsHTML = '';
+  let prevPage = 0;
+  for (let p of pages) {
+    if (prevPage > 0 && p - prevPage > 1) {
+      pageButtonsHTML += `<span class="px-1.5 py-1 text-slate-400 text-xs font-bold select-none">...</span>`;
+    }
+    const isActive = p === currentPage;
+    pageButtonsHTML += `
+      <button onclick="${onPageChangeFunctionName}(${p})" 
+        class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center justify-center ${
+          isActive 
+            ? 'bg-orange-600 text-white shadow-md shadow-orange-600/30 scale-105' 
+            : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 border border-slate-200 dark:border-slate-700 shadow-sm'
+        }">
+        ${p}
+      </button>
+    `;
+    prevPage = p;
+  }
+
+  const prevDisabled = currentPage === 1;
+  const nextDisabled = currentPage === totalPages;
+
+  return `
+    <div class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+        Hiển thị <span class="font-bold text-orange-600 dark:text-orange-400">${startItem.toLocaleString('vi-VN')} - ${endItem.toLocaleString('vi-VN')}</span> trong tổng số <span class="font-bold text-slate-900 dark:text-white">${totalItems.toLocaleString('vi-VN')}</span> món ăn
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-center">
+        <!-- Trang Đầu -->
+        <button onclick="${onPageChangeFunctionName}(1)" 
+          ${prevDisabled ? 'disabled' : ''} 
+          title="Về trang đầu"
+          class="px-2.5 h-8 sm:h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center ${
+            prevDisabled 
+              ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700' 
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 border border-slate-200 dark:border-slate-700 shadow-sm'
+          }">
+          <i data-lucide="chevrons-left" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Trước -->
+        <button onclick="${onPageChangeFunctionName}(${currentPage - 1})" 
+          ${prevDisabled ? 'disabled' : ''} 
+          class="px-2.5 sm:px-3 h-8 sm:h-10 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1 ${
+            prevDisabled 
+              ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700' 
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 border border-slate-200 dark:border-slate-700 shadow-sm'
+          }">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+          <span class="hidden sm:inline">Trước</span>
+        </button>
+
+        <!-- Dynamic Pages -->
+        ${pageButtonsHTML}
+
+        <!-- Sau -->
+        <button onclick="${onPageChangeFunctionName}(${currentPage + 1})" 
+          ${nextDisabled ? 'disabled' : ''} 
+          class="px-2.5 sm:px-3 h-8 sm:h-10 rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-1 ${
+            nextDisabled 
+              ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700' 
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 border border-slate-200 dark:border-slate-700 shadow-sm'
+          }">
+          <span class="hidden sm:inline">Sau</span>
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Trang Cuối -->
+        <button onclick="${onPageChangeFunctionName}(${totalPages})" 
+          ${nextDisabled ? 'disabled' : ''} 
+          title="Đến trang cuối"
+          class="px-2.5 h-8 sm:h-10 rounded-xl text-xs font-bold transition-all flex items-center justify-center ${
+            nextDisabled 
+              ? 'opacity-40 cursor-not-allowed bg-slate-100 dark:bg-slate-800 text-slate-400 border border-slate-200 dark:border-slate-700' 
+              : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 dark:hover:bg-slate-700 hover:text-orange-600 border border-slate-200 dark:border-slate-700 shadow-sm'
+          }">
+          <i data-lucide="chevrons-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Quick Jump Input -->
+      <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+        <span>Đến trang:</span>
+        <input type="number" min="1" max="${totalPages}" value="${currentPage}" 
+          id="${onPageChangeFunctionName}-jump-input" 
+          onkeydown="if(event.key==='Enter'){ const p = parseInt(this.value); if(p>=1 && p<=${totalPages}) ${onPageChangeFunctionName}(p); }"
+          class="w-14 px-2 py-1 text-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white font-bold focus:outline-none focus:ring-1 focus:ring-orange-500">
+        <button onclick="const input = document.getElementById('${onPageChangeFunctionName}-jump-input'); if(input){ const p = parseInt(input.value); if(p>=1 && p<=${totalPages}) ${onPageChangeFunctionName}(p); }"
+          class="px-2.5 py-1 rounded-lg bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-sm">
+          Đi
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+// Tab 1: Render Home View (1,500 recipes with pagination & filtering)
+function renderHomeView() {
+  const container = document.getElementById('home-featured-grid');
+  const paginationContainer = document.getElementById('home-pagination');
+  const badgeEl = document.getElementById('home-recipe-badge');
+  const bannerEl = document.getElementById('home-search-banner');
+
+  if (container) {
+    const filtered = getFilteredHomeRecipes();
+    const totalItems = filtered.length;
+    const totalPages = Math.ceil(totalItems / HOME_ITEMS_PER_PAGE) || 1;
+
+    if (homeCurrentPage > totalPages) homeCurrentPage = totalPages;
+    if (homeCurrentPage < 1) homeCurrentPage = 1;
+
+    const startIndex = (homeCurrentPage - 1) * HOME_ITEMS_PER_PAGE;
+    const pagedItems = filtered.slice(startIndex, startIndex + HOME_ITEMS_PER_PAGE);
+
+    if (badgeEl) {
+      badgeEl.textContent = `${totalItems.toLocaleString('vi-VN')} món ăn`;
+    }
+
+    // Render Search Status Banner
+    if (bannerEl) {
+      if (homeCurrentSearch) {
+        bannerEl.className = "mb-6 p-4 rounded-2xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200 dark:border-orange-800/50 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3";
+        bannerEl.innerHTML = `
+          <div class="flex items-center gap-2.5 text-xs sm:text-sm text-slate-800 dark:text-slate-200 font-medium">
+            <i data-lucide="search" class="w-4 h-4 text-orange-600 flex-shrink-0"></i>
+            <span>Tìm thấy <strong class="text-orange-600 dark:text-orange-400 font-bold">${totalItems.toLocaleString('vi-VN')}</strong> món ăn phù hợp với từ khóa "<strong>${homeCurrentSearch}</strong>"</span>
+          </div>
+          <button onclick="clearSearchFilter()" class="px-3 py-1.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-sm transition-all flex items-center gap-1.5 flex-shrink-0">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            <span>Bỏ lọc tìm kiếm</span>
+          </button>
+        `;
+      } else {
+        bannerEl.className = "mb-6 hidden";
+        bannerEl.innerHTML = "";
+      }
+    }
+
+    if (totalItems === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-16 text-center">
+          <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-orange-100 dark:bg-orange-950/80 flex items-center justify-center text-orange-600 dark:text-orange-400">
+            <i data-lucide="search-x" class="w-8 h-8"></i>
+          </div>
+          <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">Không tìm thấy món ăn nào</h3>
+          <p class="text-sm text-slate-500 dark:text-slate-400 max-w-md mx-auto mb-5">
+            Không có món ăn nào khớp với từ khóa "${homeCurrentSearch}". Hãy thử tìm theo tên nguyên liệu (thịt bò, tôm, cá, nấm...) hoặc thiết bị nấu.
+          </p>
+          <button onclick="clearSearchFilter()" class="px-5 py-2.5 rounded-xl bg-orange-600 hover:bg-orange-700 text-white font-bold text-xs shadow-sm transition-all">
+            Xem lại toàn bộ 1.500 món ăn
+          </button>
+        </div>
+      `;
+    } else {
+      renderRecipeGridToContainer('home-featured-grid', pagedItems);
+    }
+
+    if (paginationContainer) {
+      if (totalItems > 0) {
+        paginationContainer.innerHTML = renderPaginationHTML({
+          currentPage: homeCurrentPage,
+          totalPages: totalPages,
+          totalItems: totalItems,
+          itemsPerPage: HOME_ITEMS_PER_PAGE,
+          onPageChangeFunctionName: 'changeHomePage'
+        });
+      } else {
+        paginationContainer.innerHTML = "";
+      }
+    }
+  }
+
+  // Render Kitchen Tips Teaser in Home
+  const tipsContainer = document.getElementById('home-tips-grid');
+  if (tipsContainer && typeof kitchenTips !== 'undefined') {
+    tipsContainer.innerHTML = kitchenTips.slice(0, 4).map(tip => `
+      <div onclick="switchMainTab('tips')" class="bg-white dark:bg-slate-800 p-4 rounded-2xl border border-[#e2e8f0] dark:border-slate-700 shadow-sm hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group">
+        <div>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-[#fff7ed] text-[#0f172a] mb-2 inline-block">
+            ${tip.category}
+          </span>
+          <h4 class="font-title font-bold text-xs sm:text-sm text-slate-900 dark:text-white group-hover:text-orange-600 transition-colors line-clamp-2">
+            ${tip.title}
+          </h4>
+          <p class="text-[11px] text-slate-500 mt-1.5 line-clamp-2">${tip.desc}</p>
+        </div>
+        <span class="text-[11px] font-bold text-orange-600 mt-3 flex items-center gap-1">
+          Xem mẹo <i data-lucide="arrow-right" class="w-3 h-3"></i>
+        </span>
+      </div>
+    `).join('');
+  }
+
+  lucide.createIcons();
+}
+
+function clearSearchFilter() {
+  const searchInput = document.getElementById('search-input');
+  const clearSearchBtn = document.getElementById('clear-search-btn');
+  if (searchInput) searchInput.value = '';
+  if (clearSearchBtn) clearSearchBtn.classList.add('hidden');
+  homeCurrentSearch = '';
+  homeCurrentPage = 1;
+  renderHomeView();
+}
+
+function renderCatalogView() {
+  const container = document.getElementById('catalog-recipes-grid');
+  const paginationContainer = document.getElementById('catalog-pagination');
+  if (!container) return;
+
+  let filtered = allRecipes.filter(r => {
+    if (currentCategory !== 'all' && r.category !== currentCategory) return false;
+    const totalTime = (r.prepTime || 0) + (r.cookTime || 0);
+    if (catalogTimeFilter === 'under30' && totalTime > 30) return false;
+    if (catalogTimeFilter === 'under60' && totalTime > 60) return false;
+    if (catalogTimeFilter === 'over60' && totalTime <= 60) return false;
+    if (catalogDiffFilter !== 'all' && r.difficultyLevel !== catalogDiffFilter) return false;
+    return true;
+  });
+
+  const totalItems = filtered.length;
+  const totalPages = Math.ceil(totalItems / CATALOG_ITEMS_PER_PAGE) || 1;
+
+  if (catalogCurrentPage > totalPages) catalogCurrentPage = totalPages;
+  if (catalogCurrentPage < 1) catalogCurrentPage = 1;
+
+  const startIndex = (catalogCurrentPage - 1) * CATALOG_ITEMS_PER_PAGE;
+  const pagedItems = filtered.slice(startIndex, startIndex + CATALOG_ITEMS_PER_PAGE);
+
+  renderRecipeGridToContainer('catalog-recipes-grid', pagedItems);
+
+  if (paginationContainer) {
+    paginationContainer.innerHTML = renderPaginationHTML({
+      currentPage: catalogCurrentPage,
+      totalPages: totalPages,
+      totalItems: totalItems,
+      itemsPerPage: CATALOG_ITEMS_PER_PAGE,
+      onPageChangeFunctionName: 'changeCatalogPage'
+    });
+  }
+
+  lucide.createIcons();
+}
+
+// Tab 3: Render Devices View (Nấu cùng thiết bị - 1,500 recipes with pagination & filtering)
+function renderDevicesView() {
+  const container = document.getElementById('devices-recipes-grid');
+  const paginationContainer = document.getElementById('devices-pagination');
+  if (!container) return;
+
+  let filtered = allRecipes.filter(r => {
+    if (currentDevice === 'all') return true;
+    const devNorm = removeVietnameseTones(r.device || '');
+    const curNorm = removeVietnameseTones(currentDevice);
+    if (curNorm.includes('noi chien')) return devNorm.includes('noi chien');
+    if (curNorm.includes('chao')) return devNorm.includes('chao');
+    if (curNorm.includes('hap')) return devNorm.includes('hap') || devNorm.includes('xung') || devNorm.includes('cho');
+    if (curNorm.includes('dat')) return devNorm.includes('dat') || devNorm.includes('kho');
+    if (curNorm.includes('ham')) return devNorm.includes('ham') || devNorm.includes('canh') || devNorm.includes('ninh') || devNorm.includes('ap suat') || devNorm.includes('lau');
+    if (curNorm.includes('xay')) return devNorm.includes('xay') || devNorm.includes('sinh to') || devNorm.includes('binh');
+    if (curNorm.includes('lo nuong')) return devNorm.includes('lo nuong');
+    return devNorm.includes(curNorm);
+  });
+
+  const totalItems = filtered.length;
+  const totalPages = Math.ceil(totalItems / DEVICES_ITEMS_PER_PAGE) || 1;
+
+  if (devicesCurrentPage > totalPages) devicesCurrentPage = totalPages;
+  if (devicesCurrentPage < 1) devicesCurrentPage = 1;
+
+  const startIndex = (devicesCurrentPage - 1) * DEVICES_ITEMS_PER_PAGE;
+  const pagedItems = filtered.slice(startIndex, startIndex + DEVICES_ITEMS_PER_PAGE);
+
+  renderRecipeGridToContainer('devices-recipes-grid', pagedItems);
+
+  if (paginationContainer) {
+    paginationContainer.innerHTML = renderPaginationHTML({
+      currentPage: devicesCurrentPage,
+      totalPages: totalPages,
+      totalItems: totalItems,
+      itemsPerPage: DEVICES_ITEMS_PER_PAGE,
+      onPageChangeFunctionName: 'changeDevicesPage'
+    });
+  }
+
+  lucide.createIcons();
+}
+
+function renderTipsView() {
+  const container = document.getElementById('tips-full-grid');
+  const pillsContainer = document.getElementById('tips-category-pills');
+  if (!container || typeof kitchenTips === 'undefined') return;
+
+  // Render tip categories
+  if (pillsContainer) {
+    const tipCats = [
+      { id: 'all', label: '🌟 Tất Cả Mẹo (' + kitchenTips.length + ')' },
+      { id: 'khử mùi', label: '🐟 Sơ Chế & Khử Mùi' },
+      { id: 'chiên', label: '🍗 Nem Rán & Chiên Giòn' },
+      { id: 'kho', label: '🥘 Kho Cá Thịt & Nước Dùng' },
+      { id: 'xào', label: '🥬 Xào Rau Xanh Mướt' },
+      { id: 'thiết bị', label: '⚡ Nồi Chiên & Chảo' },
+      { id: 'bảo quản', label: '🧊 Bảo Quản Thực Phẩm' },
+      { id: 'gia vị', label: '🌶️ Gia Vị & Nước Chấm' }
+    ];
+
+    pillsContainer.innerHTML = tipCats.map(tc => `
+      <button onclick="setTipCategory('${tc.id}')" class="tip-cat-pill ${currentTipCategory === tc.id ? 'active bg-orange-600 text-white shadow-sm shadow-orange-600/30' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700'} px-4 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap">
+        ${tc.label}
+      </button>
+    `).join('');
+  }
+
+  const filteredTips = kitchenTips.filter(tip => {
+    if (currentTipCategory === 'all') return true;
+    const catNorm = removeVietnameseTones(tip.category || '');
+    const titleNorm = removeVietnameseTones(tip.title || '');
+    const filterNorm = removeVietnameseTones(currentTipCategory);
+    return catNorm.includes(filterNorm) || titleNorm.includes(filterNorm);
+  });
+
+  container.innerHTML = filteredTips.map(tip => `
+    <div class="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md transition-all">
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300">
+            💡 ${tip.category}
+          </span>
+          <span class="text-xs text-slate-400 font-medium">Bí quyết chuyên gia</span>
+        </div>
+        <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
+          ${tip.title}
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
+          ${tip.desc}
+        </p>
+      </div>
+
+      <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-700/50 border border-slate-200 dark:border-slate-600">
+        <span class="font-bold text-xs text-orange-600 dark:text-orange-400 block mb-2 uppercase tracking-wider">Bí quyết thực hiện nhanh:</span>
+        <ul class="space-y-1.5 text-xs text-slate-700 dark:text-slate-200">
+          ${(tip.points || tip.steps || []).map((st, i) => `
+            <li class="flex items-start gap-2">
+              <span class="font-bold text-orange-600 dark:text-orange-400">${i+1}.</span>
+              <span>${st}</span>
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    </div>
+  `).join('');
+
+  lucide.createIcons();
+}
+
+function setTipCategory(cat) {
+  currentTipCategory = cat;
+  renderTipsView();
+}
+
+function runFridgeMatcher() {
+  const container = document.getElementById('fridge-recipes-grid');
+  const summaryEl = document.getElementById('fridge-results-summary');
+  if (!container) return;
+
+  if (selectedFridgeItems.size === 0) {
+    summaryEl.textContent = "Bạn chưa chọn nguyên liệu nào. Hãy tích chọn các nguyên liệu ở trên!";
+    const suggestions = allRecipes.slice(0, 3);
+    container.innerHTML = suggestions.map(r => createRecipeCardHTML(r)).join('');
+    lucide.createIcons();
+    return;
+  }
+
+  const selectedArr = Array.from(selectedFridgeItems);
+  summaryEl.textContent = `Đang phân tích với ${selectedArr.length} nguyên liệu đã chọn: [${selectedArr.join(', ')}]`;
+
+  const scoredRecipes = allRecipes.map(recipe => {
+    let matchCount = 0;
+    const totalIngredients = recipe.ingredients.length;
+
+    recipe.ingredients.forEach(ing => {
+      const ingNameLower = ing.name.toLowerCase();
+      const matched = selectedArr.some(sel => {
+        const selLower = sel.toLowerCase();
+        return ingNameLower.includes(selLower) || selLower.includes(ingNameLower);
+      });
+      if (matched) matchCount++;
+    });
+
+    const matchPercent = Math.round((matchCount / Math.min(totalIngredients, 5)) * 100);
+    return {
+      recipe,
+      matchCount,
+      matchPercent: Math.min(matchPercent, 100)
+    };
+  });
+
+  scoredRecipes.sort((a, b) => b.matchPercent - a.matchPercent);
+
+  container.innerHTML = scoredRecipes.map(item => {
+    let matchBadgeColor = "bg-slate-200 text-slate-700";
+    let matchBadgeText = `Khớp ${item.matchPercent}%`;
+
+    if (item.matchPercent >= 80) {
+      matchBadgeColor = "bg-emerald-600 text-white font-extrabold";
+      matchBadgeText = `⚡ Nấu được ngay (${item.matchPercent}%)`;
+    } else if (item.matchPercent >= 40) {
+      matchBadgeColor = "bg-amber-500 text-white font-bold";
+      matchBadgeText = `Thiếu ít gia vị (${item.matchPercent}%)`;
+    }
+
+    const badge = `
+      <span class="px-2.5 py-0.5 rounded-full text-[10px] ${matchBadgeColor} shadow-md backdrop-blur">
+        ${matchBadgeText}
+      </span>
+    `;
+    return createRecipeCardHTML(item.recipe, badge);
+  }).join('');
+
+  lucide.createIcons();
+}
+
+// Tab 6: Profile View (Món yêu thích & Công thức của tôi)
+function renderProfileView() {
+  const container = document.getElementById('profile-recipes-grid');
+  if (!container) return;
+
+  if (profileActiveSubtab === 'fav') {
+    const favIds = getFavorites();
+    const favList = allRecipes.filter(r => favIds.includes(r.id));
+    if (favList.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-16 text-center">
+          <div class="w-16 h-16 rounded-3xl bg-red-50 text-red-500 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="heart" class="w-8 h-8"></i>
+          </div>
+          <h4 class="font-title font-bold text-slate-800 dark:text-slate-200">Chưa có món ăn nào trong sổ tay yêu thích</h4>
+          <p class="text-xs text-slate-400 mt-1">Hãy bấm vào biểu tượng trái tim ❤️ ở bất kỳ món ăn nào để lưu lại tại đây.</p>
+        </div>
+      `;
+      lucide.createIcons();
+      return;
+    }
+    renderRecipeGridToContainer('profile-recipes-grid', favList);
+  } else {
+    const customList = getCustomRecipes();
+    if (customList.length === 0) {
+      container.innerHTML = `
+        <div class="col-span-full py-16 text-center">
+          <div class="w-16 h-16 rounded-3xl bg-orange-100 dark:bg-slate-800 text-[#ea580c] flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="edit-3" class="w-8 h-8"></i>
+          </div>
+          <h4 class="font-title font-bold text-slate-800 dark:text-slate-200">Bạn chưa đăng công thức cá nhân nào</h4>
+          <p class="text-xs text-slate-400 mt-1">Bấm nút "Đăng món mới" ở góc trên để chia sẻ món ngon của riêng bạn.</p>
+        </div>
+      `;
+      lucide.createIcons();
+      return;
+    }
+    renderRecipeGridToContainer('profile-recipes-grid', customList);
+  }
+}
+
+// Recipe Detail Modal Logic (NO KCAL!)
+function openRecipeModal(recipeId) {
+  const recipe = allRecipes.find(r => r.id === recipeId);
+  if (!recipe) return;
+
+  activeRecipe = recipe;
+  currentServings = recipe.defaultServings || 4;
+  checkedIngredients.clear();
+  userSelectedStar = 5;
+
+  const modalImg = document.getElementById('modal-img');
+  modalImg.onerror = function() {
+    this.onerror = null;
+    this.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80';
+  };
+  modalImg.src = recipe.image;
+  document.getElementById('modal-category').textContent = recipe.categoryName;
+  document.getElementById('modal-device-name').textContent = recipe.deviceName || recipe.device || 'Bếp gia đình';
+  document.getElementById('modal-device-badge').textContent = recipe.deviceName || recipe.device || 'Bếp gia đình';
+  document.getElementById('modal-difficulty').textContent = recipe.difficulty;
+  document.getElementById('modal-title').textContent = recipe.title;
+  document.getElementById('modal-description').textContent = recipe.description;
+
+  document.getElementById('modal-preptime').textContent = `${recipe.prepTime} phút`;
+  document.getElementById('modal-cooktime').textContent = `${recipe.cookTime} phút`;
+
+  // Rating badge
+  document.getElementById('modal-rating-val').textContent = recipe.rating || 4.9;
+  document.getElementById('modal-rating-count').textContent = recipe.ratingCount || 100;
+
+  updateModalFavButton();
+  updateServingsAndCostDisplay();
+  renderModalTips();
+  renderModalSteps();
+  renderModalReviews();
+
+  document.getElementById('recipe-modal').classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  lucide.createIcons();
+}
+
+function closeModal() {
+  document.getElementById('recipe-modal').classList.add('hidden');
+  document.body.style.overflow = 'auto';
+  activeRecipe = null;
+}
+
+function updateModalFavButton() {
+  if (!activeRecipe) return;
+  const isFav = isFavorite(activeRecipe.id);
+  const btn = document.getElementById('modal-fav-btn');
+  btn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>`;
+  btn.onclick = () => toggleFavorite(activeRecipe.id);
+  lucide.createIcons();
+}
+
+function updateServingsAndCostDisplay() {
+  if (!activeRecipe) return;
+  const sEl = document.getElementById('current-servings');
+  if (sEl) sEl.textContent = currentServings;
+  const labelEl = document.getElementById('cost-serving-label');
+  if (labelEl) labelEl.textContent = currentServings;
+
+  renderModalIngredients();
+}
+
+function formatScaledAmount(amount, originalServings, newServings) {
+  if (!amount || isNaN(amount)) return '';
+  const scaled = (amount * newServings) / originalServings;
+  if (Math.abs(Math.round(scaled) - scaled) < 0.05) {
+    return Math.round(scaled);
+  }
+  return scaled.toFixed(1).replace('.0', '');
+}
+
+function renderModalIngredients() {
+  if (!activeRecipe) return;
+  const container = document.getElementById('modal-ingredients-list');
+  const baseServings = activeRecipe.defaultServings;
+
+  container.innerHTML = activeRecipe.ingredients.map((ing, idx) => {
+    const scaledQty = formatScaledAmount(ing.amount, baseServings, currentServings);
+    const isChecked = checkedIngredients.has(idx);
+
+    return `
+      <label class="flex items-start gap-3 p-2 rounded-xl hover:bg-slate-50 dark:hover:bg-slate-700/40 cursor-pointer transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700">
+        <input 
+          type="checkbox" 
+          class="ingredient-checkbox mt-0.5 w-4 h-4 rounded text-[#ea580c] focus:ring-[#ea580c] dark:bg-slate-700 dark:border-slate-600"
+          ${isChecked ? 'checked' : ''}
+          onchange="toggleIngredientCheck(${idx}, this.checked)"
+        >
+        <span class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-snug flex-1">
+          <strong class="font-bold text-[#ea580c]">${scaledQty} ${ing.unit}</strong> 
+          <span class="font-medium">${ing.name}</span>
+          ${ing.note ? `<span class="block text-[11px] text-slate-400 font-normal italic">(${ing.note})</span>` : ''}
+        </span>
+      </label>
+    `;
+  }).join('');
+}
+
+function toggleIngredientCheck(idx, checked) {
+  if (checked) checkedIngredients.add(idx);
+  else checkedIngredients.delete(idx);
+}
+
+function copyGroceryList() {
+  if (!activeRecipe) return;
+  const baseServings = activeRecipe.defaultServings;
+  let text = `🛒 DANH SÁCH NGUYÊN LIỆU ĐI CHỢ CHO MÓN: ${activeRecipe.title.toUpperCase()} (${currentServings} người ăn)\n\n`;
+
+  const listToExport = checkedIngredients.size > 0 
+    ? activeRecipe.ingredients.filter((_, idx) => !checkedIngredients.has(idx))
+    : activeRecipe.ingredients;
+
+  if (listToExport.length === 0) {
+    showToast("Bạn đã tích chọn đủ tất cả nguyên liệu rồi!", "info");
+    return;
+  }
+
+  listToExport.forEach(ing => {
+    const qty = formatScaledAmount(ing.amount, baseServings, currentServings);
+    text += `- ${ing.name}: ${qty} ${ing.unit} ${ing.note ? `(${ing.note})` : ''}\n`;
+  });
+
+  text += `\n(Ghi chú từ CookBook - Nấu ngon mỗi ngày!)`;
+
+  navigator.clipboard.writeText(text).then(() => {
+    showToast("Đã sao chép danh sách đi chợ vào bộ nhớ tạm!", "success");
+  }).catch(() => {
+    showToast("Không thể sao chép tự động, vui lòng thử lại.", "error");
+  });
+}
+
+function shareCurrentRecipe() {
+  if (!activeRecipe) return;
+  const shareText = `Mời bạn thử nấu món "${activeRecipe.title}" chuẩn vị tuyệt ngon trên CookBook!`;
+  if (navigator.share) {
+    navigator.share({
+      title: activeRecipe.title,
+      text: shareText,
+      url: window.location.href
+    }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(`${shareText}\n${window.location.href}`).then(() => {
+      showToast("Đã sao chép liên kết công thức để chia sẻ!", "success");
+    });
+  }
+}
+
+function renderModalTips() {
+  if (!activeRecipe) return;
+  const list = document.getElementById('modal-tips-list');
+  if (!activeRecipe.tips || activeRecipe.tips.length === 0) {
+    list.innerHTML = `<li>Ướp gia vị kỹ và canh lửa phù hợp để món ăn thơm ngon nhất.</li>`;
+    return;
+  }
+  list.innerHTML = activeRecipe.tips.map(tip => `
+    <li class="flex items-start gap-2">
+      <i data-lucide="check" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
+      <span>${tip}</span>
+    </li>
+  `).join('');
+}
+
+function renderModalSteps() {
+  if (!activeRecipe) return;
+  const container = document.getElementById('modal-steps-list');
+
+  container.innerHTML = activeRecipe.steps.map((st, idx) => {
+    return `
+      <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-start gap-3.5">
+        <div class="w-9 h-9 rounded-2xl bg-orange-100 dark:bg-orange-950 text-[#ea580c] font-extrabold flex items-center justify-center shrink-0 text-sm border border-orange-200 dark:border-orange-900">
+          ${st.step || (idx + 1)}
+        </div>
+
+        <div class="flex-1 space-y-1">
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <h4 class="font-title font-bold text-slate-900 dark:text-white text-sm sm:text-base">
+              ${st.title}
+            </h4>
+            ${st.timer ? `
+              <button onclick="startCookingModeAtStep(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/50 text-[#ea580c] border border-orange-200 dark:border-orange-800 hover:bg-orange-100 transition-colors">
+                <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                <span>Hẹn giờ: ${st.timer} phút</span>
+              </button>
+            ` : ''}
+          </div>
+          <p class="text-xs sm:text-sm text-[#64748b] dark:text-slate-300 leading-relaxed font-normal">
+            ${st.desc}
+          </p>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// Reviews & Ratings in Modal
+function renderModalReviews() {
+  if (!activeRecipe) return;
+  const container = document.getElementById('modal-reviews-list');
+  const localReviews = getLocalReviews(activeRecipe.id);
+  const baseComments = activeRecipe.comments || [];
+  const allComments = [...localReviews, ...baseComments];
+
+  document.getElementById('reviews-count-label').textContent = `${allComments.length} nhận xét`;
+
+  if (allComments.length === 0) {
+    container.innerHTML = `<p class="text-xs text-slate-400 italic">Chưa có bình luận nào. Hãy là người đầu tiên đánh giá món này!</p>`;
+    return;
+  }
+
+  container.innerHTML = allComments.map(c => `
+    <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-700/30 border border-slate-100 dark:border-slate-700/60">
+      <div class="flex items-center justify-between text-xs mb-1">
+        <span class="font-bold text-slate-800 dark:text-slate-200">${c.author}</span>
+        <div class="flex items-center gap-1 text-amber-500 font-bold">
+          ${'★'.repeat(c.rating || 5)}${'☆'.repeat(5 - (c.rating || 5))}
+          <span class="text-slate-400 font-normal ml-1">${c.date || 'Gần đây'}</span>
+        </div>
+      </div>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
+    </div>
+  `).join('');
+}
+
+function updateStarPickerUI(selectedStars) {
+  document.querySelectorAll('#star-rating-picker .star-btn').forEach(btn => {
+    const starVal = parseInt(btn.dataset.star);
+    if (starVal <= selectedStars) {
+      btn.innerHTML = `<i data-lucide="star" class="w-4 h-4 fill-amber-400 text-amber-400"></i>`;
+    } else {
+      btn.innerHTML = `<i data-lucide="star" class="w-4 h-4 text-slate-300 dark:text-slate-600"></i>`;
+    }
+  });
+  lucide.createIcons();
+}
+
+function handleReviewSubmit(e) {
+  e.preventDefault();
+  if (!activeRecipe) return;
+
+  const author = document.getElementById('review-author').value.trim() || 'Người vào bếp';
+  const text = document.getElementById('review-text').value.trim();
+  if (!text) return;
+
+  const newReview = {
+    author,
+    rating: userSelectedStar,
+    date: 'Vừa xong',
+    text
+  };
+
+  saveLocalReview(activeRecipe.id, newReview);
+  document.getElementById('review-text').value = '';
+  renderModalReviews();
+  showToast("Cảm ơn bạn đã gửi đánh giá cho món ăn!", "success");
+}
+
+// Dedicated Cooking Mode (Chế độ vào bếp)
+function startCookingMode(recipe) {
+  currentCookingRecipe = recipe;
+  currentCookingStepIndex = 0;
+  openCookingModeOverlay();
+}
+
+function startCookingModeAtStep(stepIndex) {
+  if (!activeRecipe) return;
+  currentCookingRecipe = activeRecipe;
+  currentCookingStepIndex = stepIndex;
+  openCookingModeOverlay();
+}
+
+function openCookingModeOverlay() {
+  const overlay = document.getElementById('cooking-mode-overlay');
+  overlay.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+  renderCurrentCookingStep();
+  lucide.createIcons();
+}
+
+function exitCookingMode() {
+  clearInterval(cookingTimerInterval);
+  isCookingTimerRunning = false;
+  document.getElementById('cooking-mode-overlay').classList.add('hidden');
+  if (!activeRecipe) {
+    document.body.style.overflow = 'auto';
+  }
+}
+
+function renderCurrentCookingStep() {
+  if (!currentCookingRecipe) return;
+  const steps = currentCookingRecipe.steps;
+  const step = steps[currentCookingStepIndex];
+
+  document.getElementById('cm-recipe-title').textContent = currentCookingRecipe.title;
+  document.getElementById('cm-step-indicator').textContent = currentCookingStepIndex + 1;
+  document.getElementById('cm-total-steps').textContent = steps.length;
+  document.getElementById('cm-step-badge').textContent = `Bước ${currentCookingStepIndex + 1} / ${steps.length}`;
+
+  document.getElementById('cm-step-title').textContent = step.title;
+  document.getElementById('cm-step-desc').textContent = step.desc;
+
+  const timerContainer = document.getElementById('cm-timer-container');
+  clearInterval(cookingTimerInterval);
+  isCookingTimerRunning = false;
+
+  if (step.timer && step.timer > 0) {
+    timerContainer.classList.remove('hidden');
+    cookingTimerRemainingSeconds = step.timer * 60;
+    updateCookingTimerDisplay();
+    updateTimerToggleButton(false);
+  } else {
+    timerContainer.classList.add('hidden');
+  }
+
+  const prevBtn = document.getElementById('cm-prev-step-btn');
+  const nextBtn = document.getElementById('cm-next-step-btn');
+  const nextBtnText = document.getElementById('cm-next-btn-text');
+
+  prevBtn.disabled = currentCookingStepIndex === 0;
+
+  if (currentCookingStepIndex === steps.length - 1) {
+    nextBtnText.textContent = "Hoàn thành món ăn 🎉";
+    nextBtn.classList.remove('bg-[#ea580c]', 'hover:bg-[#c2410c]');
+    nextBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-500');
+  } else {
+    nextBtnText.textContent = "Bước tiếp theo";
+    nextBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-500');
+    nextBtn.classList.add('bg-[#ea580c]', 'hover:bg-[#c2410c]');
+  }
+
+  lucide.createIcons();
+}
+
+function changeCookingStep(delta) {
+  if (!currentCookingRecipe) return;
+  const steps = currentCookingRecipe.steps;
+  const newIndex = currentCookingStepIndex + delta;
+
+  if (newIndex >= steps.length) {
+    playTimerChime();
+    showToast("Chúc mừng bạn đã hoàn thành món ăn! Chúc cả nhà ngon miệng ❤️", "success");
+    exitCookingMode();
+    return;
+  }
+
+  if (newIndex >= 0 && newIndex < steps.length) {
+    currentCookingStepIndex = newIndex;
+    renderCurrentCookingStep();
+  }
+}
+
+function updateCookingTimerDisplay() {
+  const minutes = Math.floor(cookingTimerRemainingSeconds / 60);
+  const seconds = cookingTimerRemainingSeconds % 60;
+  const text = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  document.getElementById('cm-timer-display').textContent = text;
+}
+
+function updateTimerToggleButton(running) {
+  const toggleBtn = document.getElementById('cm-timer-toggle-btn');
+  const toggleText = document.getElementById('cm-timer-toggle-text');
+  const display = document.getElementById('cm-timer-display');
+
+  if (running) {
+    toggleText.textContent = "Tạm dừng";
+    toggleBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-white"></i> <span>Tạm dừng</span>`;
+    toggleBtn.classList.replace('bg-[#ea580c]', 'bg-amber-600');
+    display.classList.add('timer-active');
+  } else {
+    toggleText.textContent = "Bắt đầu";
+    toggleBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-white"></i> <span>Bắt đầu</span>`;
+    toggleBtn.classList.replace('bg-amber-600', 'bg-[#ea580c]');
+    display.classList.remove('timer-active');
+  }
+  lucide.createIcons();
+}
+
+function toggleCookingTimer() {
+  if (isCookingTimerRunning) {
+    clearInterval(cookingTimerInterval);
+    isCookingTimerRunning = false;
+    updateTimerToggleButton(false);
+  } else {
+    if (cookingTimerRemainingSeconds <= 0) {
+      resetCookingTimer();
+    }
+    isCookingTimerRunning = true;
+    updateTimerToggleButton(true);
+
+    cookingTimerInterval = setInterval(() => {
+      if (cookingTimerRemainingSeconds > 0) {
+        cookingTimerRemainingSeconds--;
+        updateCookingTimerDisplay();
+
+        if (cookingTimerRemainingSeconds === 0) {
+          clearInterval(cookingTimerInterval);
+          isCookingTimerRunning = false;
+          updateTimerToggleButton(false);
+          playTimerChime();
+          showToast("⏰ Hết giờ bước này! Kiểm tra món ăn ngay nhé.", "info");
+        }
+      }
+    }, 1000);
+  }
+}
+
+function resetCookingTimer() {
+  clearInterval(cookingTimerInterval);
+  isCookingTimerRunning = false;
+  if (!currentCookingRecipe) return;
+  const step = currentCookingRecipe.steps[currentCookingStepIndex];
+  if (step && step.timer) {
+    cookingTimerRemainingSeconds = step.timer * 60;
+  } else {
+    cookingTimerRemainingSeconds = 0;
+  }
+  updateCookingTimerDisplay();
+  updateTimerToggleButton(false);
+}
+
+// Add Custom Recipe Handler
+function handleAddRecipeSubmit(e) {
+  e.preventDefault();
+
+  const title = document.getElementById('new-title').value.trim();
+  const category = document.getElementById('new-category').value;
+  const device = document.getElementById('new-device').value;
+  const costInput = document.getElementById('new-cost'); const estimatedCost = costInput ? parseInt(costInput.value) || 80000 : 80000;
+  const prepTime = parseInt(document.getElementById('new-preptime').value) || 15;
+  const cookTime = parseInt(document.getElementById('new-cooktime').value) || 20;
+  const servings = parseInt(document.getElementById('new-servings').value) || 4;
+  const desc = document.getElementById('new-desc').value.trim() || "Món ngon tự nấu chuẩn vị cơm nhà.";
+
+  const rawIngs = document.getElementById('new-ingredients').value.trim().split('\n');
+  const ingredients = [];
+  rawIngs.forEach(line => {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length >= 2) {
+      ingredients.push({
+        name: parts[0],
+        amount: parseFloat(parts[1]) || 1,
+        unit: parts[2] || 'phần',
+        note: parts[3] || ''
+      });
+    }
+  });
+
+  if (ingredients.length === 0) {
+    showToast("Vui lòng nhập ít nhất 1 nguyên liệu hợp lệ!", "error");
+    return;
+  }
+
+  const rawSteps = document.getElementById('new-steps').value.trim().split('\n');
+  const steps = [];
+  rawSteps.forEach((line, idx) => {
+    const parts = line.split('|').map(p => p.trim());
+    if (parts.length >= 2) {
+      steps.push({
+        step: idx + 1,
+        title: parts[0],
+        desc: parts[1],
+        timer: parseInt(parts[2]) || null
+      });
+    }
+  });
+
+  if (steps.length === 0) {
+    showToast("Vui lòng nhập ít nhất 1 bước thực hiện!", "error");
+    return;
+  }
+
+  const catMap = {
+    'mon-canh': 'Món Canh',
+    'mon-kho': 'Món Kho Đậm Đà',
+    'mon-xao': 'Món Xào & Pasta',
+    'mon-nuong': 'Món Nướng / Chiên',
+    'mon-hap': 'Món Hấp',
+    'mon-goi': 'Gỏi & Cuốn',
+    'thuc-uong': 'Thức Uống / Chè'
+  };
+
+  const newRecipe = {
+    id: 'custom-' + Date.now(),
+    title,
+    category,
+    categoryName: catMap[category] || 'Món Gia Đình',
+    device,
+    deviceName: device,
+    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+    description: desc,
+    prepTime,
+    cookTime,
+    difficulty: 'Dễ làm',
+    difficultyLevel: 'easy',
+    defaultServings: servings,
+    estimatedCost,
+    rating: 5.0,
+    ratingCount: 1,
+    tags: ["Món tự tạo", "Gia truyền"],
+    tips: ["Nêm nếm gia vị từ từ theo khẩu vị gia đình."],
+    ingredients,
+    steps,
+    comments: [
+      { author: "Bạn (Tác giả)", rating: 5, date: "Vừa xong", text: "Công thức độc quyền của mình!" }
+    ]
+  };
+
+  saveCustomRecipe(newRecipe);
+  allRecipes.unshift(newRecipe);
+
+  document.getElementById('add-recipe-modal').classList.add('hidden');
+  document.getElementById('add-recipe-form').reset();
+
+  refreshActiveView();
+  showToast("Đã lưu và chia sẻ công thức thành công!", "success");
+}
+
+// Toast helper
+let toastTimeout = null;
+function showToast(message, type = "info") {
+  const toast = document.getElementById('toast');
+  const toastMsg = document.getElementById('toast-msg');
+  const toastIcon = document.getElementById('toast-icon');
+
+  clearTimeout(toastTimeout);
+  toastMsg.textContent = message;
+
+  if (type === "success") {
+    toastIcon.setAttribute('data-lucide', 'check-circle-2');
+    toastIcon.className = "w-5 h-5 text-emerald-400";
+  } else if (type === "error") {
+    toastIcon.setAttribute('data-lucide', 'alert-circle');
+    toastIcon.className = "w-5 h-5 text-rose-400";
+  } else {
+    toastIcon.setAttribute('data-lucide', 'info');
+    toastIcon.className = "w-5 h-5 text-sky-400";
+  }
+
+  lucide.createIcons();
+  toast.classList.remove('hidden');
+  toast.classList.add('flex');
+
+  toastTimeout = setTimeout(() => {
+    toast.classList.add('hidden');
+    toast.classList.remove('flex');
+  }, 3500);
+}
+
+
+// ============================================================================

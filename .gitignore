@@ -1,0 +1,13 @@
+# System & Cache
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backup & Temporary files
+*.backup.js
+*.tmp
+*.log
+
+# Node dependencies (if any)
+node_modules/
+package-lock.json
