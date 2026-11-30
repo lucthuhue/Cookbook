@@ -1,13 +1,13 @@
 # 🍳 Bếp Việt (CookBook) - Nền Tảng 2.500 Công Thức Món Ăn Chuẩn Vị Việt Nam
 
-Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra cứu và hướng dẫn nấu ăn gia đình chuẩn vị Việt Nam với kho tàng dữ liệu đồ sộ gồm **2.500 công thức món ăn thực tế** và **40 bí quyết mẹo vặt nhà bếp chuyên sâu**.
+Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra cứu và hướng dẫn nấu ăn gia đình chuẩn vị Việt Nam với kho tàng dữ liệu đồ sộ gồm **2.505 công thức món ăn thực tế** và **40 bí quyết mẹo vặt nhà bếp chuyên sâu**.
 
 ---
 
 ## 🌟 Tính Năng Nổi Bật
 
-- 🍲 **2.500 Công Thức Chuẩn Vị**: Đầy đủ định lượng nguyên liệu, các bước chế biến từng bước chi tiết, thời gian chuẩn bị & thời gian nấu, khẩu phần ăn và độ khó.
-- 📸 **100% Ảnh Ẩm Thực Độc Bản (2.500 Ảnh Riêng Biệt)**: Mỗi món ăn đều sở hữu một hình ảnh ẩm thực thực tế chất lượng cao, đúng với tên và bản chất của món, hoàn toàn không trùng lặp và không có watermark hay dính bản quyền Điện Máy Xanh.
+- 🍲 **2.505 Công Thức Chuẩn Vị**: Đầy đủ định lượng nguyên liệu, các bước chế biến từng bước chi tiết, thời gian chuẩn bị & thời gian nấu, khẩu phần ăn và độ khó.
+- 📸 **Ảnh món ăn có nguồn tham khảo**: Mỗi công thức có ảnh minh họa; các ảnh bổ sung dẫn nguồn Wikimedia Commons và ghi thông tin giấy phép.
 - 🔍 **Tìm Kiếm Tiếng Việt Thông Minh**: Tự động nhận diện có dấu hoặc không dấu (vd: `thit kho`, `pho bo`, `canh chua`...), tìm kiếm tức thì theo nguyên liệu, thiết bị nấu hoặc tên món.
 - ⚡ **Bộ Lọc Đa Chiều Hiện Đại**:
   - **Theo Danh Mục**: Món Kho (604 món), Món Canh (566 món), Món Xào/Rang (479 món), Chiên & Nướng (331 món), Cơm & Xôi (225 món), Bún/Phở/Món Nước (207 món), Bánh & Ăn Vặt (47 món), Món Chay (26 món), Thức Uống (15 món).
@@ -25,8 +25,8 @@ Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra
 | :--- | :--- |
 | `index.html` | Giao diện web chính của ứng dụng |
 | `app.js` | Logic tìm kiếm, lọc danh mục, phân trang và tương tác UI |
-| `recipes.js` | Bộ dữ liệu gốc 2.500 công thức món ăn và 40 mẹo nấu ăn |
-| `cookbook.db` | Cơ sở dữ liệu SQLite chứa đầy đủ 2.500 món ăn |
+| `recipes.js` | Bộ dữ liệu gốc 2.505 công thức món ăn và 40 mẹo nấu ăn |
+| `cookbook.db` | Cơ sở dữ liệu SQLite chứa đầy đủ 2.505 món ăn |
 | `2500_cong_thuc_nau_an.xlsx` | Bảng tính Excel chuẩn hóa 19 cột thông tin |
 | `2500_excel_recipes.csv` | File dữ liệu CSV chuẩn UTF-8 with BOM |
 | `dienmayxanh_recipes.json` | Dữ liệu định dạng JSON chuẩn REST API |
@@ -50,3 +50,8 @@ Bạn có thể chạy trang web trực tiếp trên bất kỳ trình duyệt n
 
 - Dự án được phát triển và chuẩn hóa bởi **Bếp Việt (CookBook Team)**.
 - Dữ liệu ẩm thực được sưu tầm, chuẩn hóa từ cẩm nang ẩm thực Việt Nam, Cookpad và cộng đồng người nội trợ Việt.
+
+
+### Ảnh và khử trùng lặp
+
+Danh mục đã được rà soát theo tên món để loại bỏ các bản ghi trùng chính xác. 8 món đặc sản mới có ảnh từ Wikimedia Commons; nguồn và giấy phép được ghi trong `assets/recipe-image-attributions.md`.
