@@ -214270,6 +214270,2032 @@ const initialRecipes = [
     "imageLicense": "xem trang tệp Wikimedia Commons",
     "imageSource": "Wikimedia Commons",
     "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Nem_n%C6%B0%E1%BB%9Bng_by_Baoothersks.jpg"
+  },
+  {
+    "id": "ma2509-banh-trang-cuon-thit-heo",
+    "code": "MA2509",
+    "title": "Bánh tráng cuốn thịt heo",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi canh",
+    "deviceName": "Nồi canh",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20tr%C3%A1ng%20cu%E1%BB%91n%20th%E1%BB%8Bt%20heo.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_tr%C3%A1ng_cu%E1%BB%91n_th%E1%BB%8Bt_heo.jpg",
+    "imageCredit": "Lê Huỳnh Bộ",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon/banh-trang-cuon-thit-heo",
+    "description": "Thịt heo luộc cuốn bánh tráng với rau sống, chuối chát, khế chua và mắm nêm.",
+    "prepTime": 25,
+    "cookTime": 30,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Món cuốn",
+      "Đặc sản Đà Nẵng"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Thịt heo",
+        "amount": 800,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Bánh tráng",
+        "amount": 1,
+        "unit": "gói",
+        "note": ""
+      },
+      {
+        "name": "Rau sống",
+        "amount": 400,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Chuối chát",
+        "amount": 1,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Khế chua",
+        "amount": 1,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Mắm nêm",
+        "amount": 3,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Thơm",
+        "amount": 0.25,
+        "unit": "quả",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Luộc thịt",
+        "desc": "Luộc thịt với hành và muối ở lửa nhỏ đến chín, ngâm nước đá rồi thái mỏng.",
+        "timer": 30
+      },
+      {
+        "step": 2,
+        "title": "Chuẩn bị rau",
+        "desc": "Rửa rau, thái chuối chát, khế và dưa leo; ngâm chuối trong nước chanh.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Pha mắm",
+        "desc": "Khuấy mắm nêm với thơm băm, tỏi, ớt, đường và chanh.",
+        "timer": 5
+      },
+      {
+        "step": 4,
+        "title": "Cuốn ăn",
+        "desc": "Xếp rau và thịt lên bánh tráng, cuốn vừa chặt rồi chấm mắm nêm.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2510-bun-mam-nem-da-nang",
+    "code": "MA2510",
+    "title": "Bún mắm nêm Đà Nẵng",
+    "category": "mon-nuoc",
+    "categoryName": "Món Nước Chuẩn Vị",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Chảo chống dính",
+    "deviceName": "Chảo chống dính",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%BAn%20m%E1%BA%AFm%20th%E1%BB%8Bt%20heo%20lu%E1%BB%99c%20%E1%BB%9F%20%C4%90%C3%A0%20N%E1%BA%B5ng.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%BAn_m%E1%BA%AFm_th%E1%BB%8Bt_heo_lu%E1%BB%99c_%E1%BB%9F_%C4%90%C3%A0_N%E1%BA%B5ng.jpg",
+    "imageCredit": "Wikimedia Commons contributor",
+    "imageLicense": "xem trang tệp Commons",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon/bun-mam-nem",
+    "description": "Bún trộn với thịt quay, rau sống, mít non, đậu phộng và mắm nêm pha thơm.",
+    "prepTime": 20,
+    "cookTime": 10,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Đà Nẵng",
+      "Bún"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bún sợi nhỏ",
+        "amount": 400,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt heo quay",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nem chua",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Chả bò",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Rau sống",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Mắm nêm",
+        "amount": 3,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Thơm",
+        "amount": 0.25,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Đậu phộng rang",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Pha mắm",
+        "desc": "Pha mắm nêm với thơm băm, tỏi ớt, đường, chanh và ít nước ấm.",
+        "timer": 5
+      },
+      {
+        "step": 2,
+        "title": "Sơ chế",
+        "desc": "Thái thịt quay, nem chua, chả bò; rửa rau và để ráo.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Xếp tô",
+        "desc": "Cho rau xuống đáy tô, thêm bún và các loại thịt.",
+        "timer": 3
+      },
+      {
+        "step": 4,
+        "title": "Trộn bún",
+        "desc": "Rắc đậu phộng và hành phi, rưới mắm quanh tô, trộn nhẹ và ăn ngay.",
+        "timer": 2
+      }
+    ]
+  },
+  {
+    "id": "ma2511-com-hen-hue",
+    "code": "MA2511",
+    "title": "Cơm hến Huế",
+    "category": "mon-com",
+    "categoryName": "Món Cơm & Xôi",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Chảo chống dính",
+    "deviceName": "Chảo chống dính",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Com-hen-hue.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Com-hen-hue.jpg",
+    "imageCredit": "Trinhthunga09",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon/com-hen-hue",
+    "description": "Cơm nguội trộn hến xào, rau thơm, khế chua, tóp mỡ và đậu phộng, ăn kèm nước hến.",
+    "prepTime": 25,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Huế",
+      "Cơm"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Cơm nguội",
+        "amount": 600,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Hến",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Mắm ruốc Huế",
+        "amount": 1,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Khế chua",
+        "amount": 1,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Bắp chuối",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Rau thơm",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Tóp mỡ",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Đậu phộng",
+        "amount": 40,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Nấu hến",
+        "desc": "Luộc hến, đãi lấy thịt và giữ nước luộc trong.",
+        "timer": 15
+      },
+      {
+        "step": 2,
+        "title": "Xào hến",
+        "desc": "Phi hành, xào hến với mắm ruốc và tiêu.",
+        "timer": 5
+      },
+      {
+        "step": 3,
+        "title": "Chuẩn bị rau",
+        "desc": "Thái mỏng khế, bắp chuối; rửa rau, chuẩn bị tóp mỡ và đậu phộng.",
+        "timer": 10
+      },
+      {
+        "step": 4,
+        "title": "Trình bày",
+        "desc": "Cho cơm nguội vào tô, thêm hến và topping; dùng cùng chén nước hến nóng.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2512-banh-nam-hue",
+    "code": "MA2512",
+    "title": "Bánh nậm Huế",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Xửng hấp",
+    "deviceName": "Xửng hấp",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20N%E1%BA%ADm.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_N%E1%BA%ADm.jpg",
+    "imageCredit": "Christopher Crouzet",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://vi.wikipedia.org/wiki/B%C3%A1nh_n%E1%BA%ADm",
+    "description": "Bánh bột gạo mỏng gói lá với nhân tôm thịt băm, hấp chín, ăn với nước mắm ớt.",
+    "prepTime": 35,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Huế",
+      "Bánh"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột gạo",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Tôm",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt heo xay",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lá chuối",
+        "amount": 12,
+        "unit": "miếng",
+        "note": ""
+      },
+      {
+        "name": "Nước mắm",
+        "amount": 2,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Hành tím",
+        "amount": 2,
+        "unit": "củ",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Làm nhân",
+        "desc": "Băm tôm, xào cùng thịt heo và hành tím đến săn.",
+        "timer": 10
+      },
+      {
+        "step": 2,
+        "title": "Pha bột",
+        "desc": "Hòa bột gạo với nước, khuấy lửa nhỏ đến khi sánh mịn.",
+        "timer": 8
+      },
+      {
+        "step": 3,
+        "title": "Gói bánh",
+        "desc": "Phết dầu lên lá chuối, dàn bột mỏng, thêm nhân và gấp lá.",
+        "timer": 10
+      },
+      {
+        "step": 4,
+        "title": "Hấp bánh",
+        "desc": "Hấp 15–20 phút đến khi bột chín trong.",
+        "timer": 20
+      }
+    ]
+  },
+  {
+    "id": "ma2513-banh-bot-loc-hue",
+    "code": "MA2513",
+    "title": "Bánh bột lọc Huế",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Xửng hấp",
+    "deviceName": "Xửng hấp",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20b%E1%BB%99t%20l%E1%BB%8Dc.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_b%E1%BB%99t_l%E1%BB%8Dc.jpg",
+    "imageCredit": "Charles Haynes",
+    "imageLicense": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_b%E1%BB%99t_l%E1%BB%8Dc.jpg",
+    "description": "Bánh bột năng dai trong bọc tôm thịt rim, gói lá chuối và hấp chín.",
+    "prepTime": 35,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Huế",
+      "Bánh"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột năng",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Tôm",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt ba chỉ",
+        "amount": 120,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lá chuối",
+        "amount": 12,
+        "unit": "miếng",
+        "note": ""
+      },
+      {
+        "name": "Nước mắm",
+        "amount": 2,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Hành tím",
+        "amount": 2,
+        "unit": "củ",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Rim nhân",
+        "desc": "Thái nhỏ tôm và thịt, xào cùng hành tím và nước mắm.",
+        "timer": 10
+      },
+      {
+        "step": 2,
+        "title": "Nhồi bột",
+        "desc": "Chế nước nóng từ từ vào bột năng, nhồi đến dẻo mịn.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Gói bánh",
+        "desc": "Cán bột, bọc nhân rồi gói kín bằng lá chuối phết dầu.",
+        "timer": 15
+      },
+      {
+        "step": 4,
+        "title": "Hấp bánh",
+        "desc": "Hấp khoảng 20 phút đến khi vỏ chuyển trong.",
+        "timer": 20
+      }
+    ]
+  },
+  {
+    "id": "ma2514-banh-khoai-hue",
+    "code": "MA2514",
+    "title": "Bánh khoái Huế",
+    "category": "mon-nuong",
+    "categoryName": "Chiên & Nướng Giòn",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Chảo chống dính",
+    "deviceName": "Chảo chống dính",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20kho%C3%A1i.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_kho%C3%A1i.jpg",
+    "imageCredit": "Charles Haynes",
+    "imageLicense": "CC BY-SA 2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_kho%C3%A1i.jpg",
+    "description": "Bánh gạo chiên giòn nhân tôm thịt và giá, ăn cuốn rau sống với nước lèo đậu phộng.",
+    "prepTime": 20,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Huế",
+      "Món chiên"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột gạo",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Tôm",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt ba chỉ",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Giá đỗ",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Trứng",
+        "amount": 1,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Rau sống",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Đậu phộng",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Pha bột",
+        "desc": "Khuấy bột với nước, chút muối và trứng; để nghỉ.",
+        "timer": 15
+      },
+      {
+        "step": 2,
+        "title": "Chuẩn bị nhân",
+        "desc": "Thái thịt, rửa tôm và giá; xào sơ tôm thịt.",
+        "timer": 8
+      },
+      {
+        "step": 3,
+        "title": "Chiên bánh",
+        "desc": "Đổ bột mỏng vào chảo nóng, thêm nhân và giá, chiên giòn hai mặt.",
+        "timer": 12
+      },
+      {
+        "step": 4,
+        "title": "Dọn ăn",
+        "desc": "Dùng với rau sống và nước chấm đậu phộng.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2515-sup-luon-vinh",
+    "code": "MA2515",
+    "title": "Súp lươn Vinh",
+    "category": "mon-nuoc",
+    "categoryName": "Món Nước Chuẩn Vị",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi canh",
+    "deviceName": "Nồi canh",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/S%C3%BAp%20l%C6%B0%C6%A1n%20%26%20b%C3%A1nh%20m%C6%B0%E1%BB%9Bt.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:S%C3%BAp_l%C6%B0%C6%A1n_%26_b%C3%A1nh_m%C6%B0%E1%BB%9Bt.jpg",
+    "imageCredit": "Hoangkid",
+    "imageLicense": "CC BY-SA (trang tệp Commons)",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Lươn xào nghệ, hành tăm và ớt nấu thành súp thơm cay, ăn với bánh mướt.",
+    "prepTime": 25,
+    "cookTime": 30,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Nghệ An",
+      "Món nước"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Lươn đồng",
+        "amount": 500,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Hành tăm",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nghệ tươi",
+        "amount": 20,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Ớt",
+        "amount": 1,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Hành lá",
+        "amount": 3,
+        "unit": "nhánh",
+        "note": ""
+      },
+      {
+        "name": "Bánh mướt",
+        "amount": 400,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nước dùng",
+        "amount": 1,
+        "unit": "lít",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Sơ chế lươn",
+        "desc": "Làm sạch lươn với muối và chanh, luộc vừa chín rồi gỡ thịt.",
+        "timer": 15
+      },
+      {
+        "step": 2,
+        "title": "Xào lươn",
+        "desc": "Phi hành tăm, nghệ và ớt; cho thịt lươn vào xào cùng nước mắm.",
+        "timer": 8
+      },
+      {
+        "step": 3,
+        "title": "Nấu súp",
+        "desc": "Ninh xương lấy nước, lọc sạch, thêm lươn và nấu sôi nhẹ.",
+        "timer": 20
+      },
+      {
+        "step": 4,
+        "title": "Dọn ăn",
+        "desc": "Nêm lại, thêm hành lá và tiêu, dùng nóng cùng bánh mướt.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2516-banh-can-phan-rang",
+    "code": "MA2516",
+    "title": "Bánh căn Phan Rang",
+    "category": "mon-nuong",
+    "categoryName": "Chiên & Nướng Giòn",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Khuôn bánh căn",
+    "deviceName": "Khuôn bánh căn",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20c%C4%83n%20in%20phan%20rang%2C%20vietnam.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C4%83n_in_phan_rang,_vietnam.jpg",
+    "imageCredit": "Saigon Time",
+    "imageLicense": "CC0",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Bánh bột gạo nhỏ nướng khuôn đất, thêm tôm hoặc trứng, ăn với xíu mại và nước chấm.",
+    "prepTime": 25,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Phan Rang",
+      "Bánh"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột gạo",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Cơm nguội",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Trứng cút",
+        "amount": 8,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Tôm nhỏ",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Hành lá",
+        "amount": 2,
+        "unit": "nhánh",
+        "note": ""
+      },
+      {
+        "name": "Xíu mại",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Pha bột",
+        "desc": "Xay bột gạo với cơm nguội và nước đến mịn, để nghỉ.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Chuẩn bị nhân",
+        "desc": "Rửa tôm, đánh trứng cút và cắt hành lá.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Nướng bánh",
+        "desc": "Rót bột vào khuôn đất nóng, thêm nhân, đậy nắp đến khi bánh chín.",
+        "timer": 15
+      },
+      {
+        "step": 4,
+        "title": "Dọn bánh",
+        "desc": "Rắc hành lá, ăn nóng với xíu mại và nước chấm.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2517-banh-gat-gu-tien-yen",
+    "code": "MA2517",
+    "title": "Bánh gật gù Tiên Yên",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Xửng hấp",
+    "deviceName": "Xửng hấp",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20G%E1%BA%ADt%20g%C3%B9%20Ti%C3%AAn%20Y%C3%AAn%20Qu%E1%BA%A3ng%20Ninh.png?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_G%E1%BA%ADt_g%C3%B9_Ti%C3%AAn_Y%C3%AAn_Qu%E1%BA%A3ng_Ninh.png",
+    "imageCredit": "HPDQ BĐBS QN",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Bánh gạo cuộn mềm, ăn chấm nước mắm chưng thịt băm và hành phi.",
+    "prepTime": 30,
+    "cookTime": 25,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Quảng Ninh",
+      "Bánh"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột gạo",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Bột năng",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt heo xay",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nước mắm",
+        "amount": 3,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Hành tím",
+        "amount": 2,
+        "unit": "củ",
+        "note": ""
+      },
+      {
+        "name": "Mộc nhĩ",
+        "amount": 20,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Pha bột",
+        "desc": "Khuấy bột với nước, lọc mịn rồi để nghỉ.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Nấu nước chấm",
+        "desc": "Xào thịt băm với hành, thêm nước mắm và nước, nấu sánh.",
+        "timer": 12
+      },
+      {
+        "step": 3,
+        "title": "Tráng bánh",
+        "desc": "Tráng lớp bột mỏng đến khi bánh trong và mềm.",
+        "timer": 15
+      },
+      {
+        "step": 4,
+        "title": "Cuộn dọn",
+        "desc": "Cuộn bánh khi còn nóng, cắt khúc và dùng với nước chấm.",
+        "timer": 8
+      }
+    ]
+  },
+  {
+    "id": "ma2518-banh-cay-thai-binh",
+    "code": "MA2518",
+    "title": "Bánh cáy Thái Bình",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Chảo chống dính",
+    "deviceName": "Chảo chống dính",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20c%C3%A1y.JPG?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%C3%A1y.JPG",
+    "imageCredit": "Nguyễn Thanh Quang",
+    "imageLicense": "CC BY-SA (trang tệp Commons)",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Bánh dẻo giòn từ nếp rang, mứt bí, lạc, vừng, gừng và mạch nha.",
+    "prepTime": 35,
+    "cookTime": 30,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Thái Bình",
+      "Bánh"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Nếp",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Mạch nha",
+        "amount": 180,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lạc rang",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Vừng rang",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Mứt bí",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Gừng",
+        "amount": 20,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Rang nếp",
+        "desc": "Rang nếp vàng thơm, giã dập thành cốm thô rồi rang lại cho giòn.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Chuẩn bị nhân",
+        "desc": "Thái mứt bí, rang lạc và vừng, thái sợi gừng.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Nấu mạch nha",
+        "desc": "Đun mạch nha đến sánh, thêm gừng và khuấy đều.",
+        "timer": 10
+      },
+      {
+        "step": 4,
+        "title": "Ép bánh",
+        "desc": "Trộn cốm, lạc, vừng, mứt vào mạch nha nóng, ép khuôn và để nguội.",
+        "timer": 10
+      }
+    ]
+  },
+  {
+    "id": "ma2519-banh-cuon-thanh-tri",
+    "code": "MA2519",
+    "title": "Bánh cuốn Thanh Trì",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Xửng hấp",
+    "deviceName": "Xửng hấp",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20cu%E1%BB%91n%20Thanh%20Tr%C3%AC.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_cu%E1%BB%91n_Thanh_Tr%C3%AC.jpg",
+    "imageCredit": "Casablanca1911",
+    "imageLicense": "Public domain",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_cu%E1%BB%91n_Thanh_Tr%C3%AC.jpg",
+    "description": "Bánh gạo tráng mỏng, phết hành phi, ăn cùng chả quế, rau thơm và nước mắm pha.",
+    "prepTime": 30,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Hà Nội",
+      "Bánh"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột gạo",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Bột năng",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Chả quế",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Hành phi",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nước mắm",
+        "amount": 3,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Rau thơm",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Pha bột",
+        "desc": "Khuấy bột gạo và bột năng với nước, để nghỉ.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Tráng bánh",
+        "desc": "Tráng bột thành lớp mỏng trên vải hấp đến khi bánh trong.",
+        "timer": 15
+      },
+      {
+        "step": 3,
+        "title": "Pha nước chấm",
+        "desc": "Pha nước mắm với đường, chanh, tỏi ớt và nước ấm.",
+        "timer": 5
+      },
+      {
+        "step": 4,
+        "title": "Dọn ăn",
+        "desc": "Xếp bánh ra đĩa, rắc hành phi, dùng với chả quế và rau thơm.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2520-banh-da-cua-hai-phong",
+    "code": "MA2520",
+    "title": "Bánh đa cua Hải Phòng",
+    "category": "mon-nuoc",
+    "categoryName": "Món Nước Chuẩn Vị",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi hầm",
+    "deviceName": "Nồi hầm",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20%C4%91a%20cua%20H%E1%BA%A3i%20Ph%C3%B2ng%20%2827.2%20%281%29.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_%C4%91a_cua_H%E1%BA%A3i_Ph%C3%B2ng_(27.2_(1).jpg",
+    "imageCredit": "Phương Huy",
+    "imageLicense": "CC BY-SA (trang tệp Commons)",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Bánh đa đỏ chan nước cua đồng, ăn cùng chả lá lốt, rau muống, hành phi và tóp mỡ.",
+    "prepTime": 30,
+    "cookTime": 45,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Hải Phòng",
+      "Bún"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bánh đa đỏ",
+        "amount": 500,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Cua đồng xay",
+        "amount": 500,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Rau muống",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt heo xay",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lá lốt",
+        "amount": 10,
+        "unit": "lá",
+        "note": ""
+      },
+      {
+        "name": "Cà chua",
+        "amount": 2,
+        "unit": "quả",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Nấu riêu",
+        "desc": "Lọc cua với nước, đun nhỏ lửa cho riêu nổi rồi vớt riêng.",
+        "timer": 25
+      },
+      {
+        "step": 2,
+        "title": "Làm chả",
+        "desc": "Trộn thịt với gia vị, cuốn lá lốt rồi áp chảo.",
+        "timer": 15
+      },
+      {
+        "step": 3,
+        "title": "Nấu nước dùng",
+        "desc": "Xào cà chua, thêm nước cua đã lọc và nêm vừa.",
+        "timer": 15
+      },
+      {
+        "step": 4,
+        "title": "Hoàn thiện",
+        "desc": "Chần bánh đa và rau, xếp chả lên trên rồi chan nước dùng.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2521-nem-cua-be-hai-phong",
+    "code": "MA2521",
+    "title": "Nem cua bể Hải Phòng",
+    "category": "mon-nuong",
+    "categoryName": "Chiên & Nướng Giòn",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Chảo sâu lòng",
+    "deviceName": "Chảo sâu lòng",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Nem%20cua%20b%E1%BB%83%20H%C3%A0%20N%E1%BB%99i%20t%E1%BA%A1i%20Nguy%E1%BB%85n%20S%C6%A1n%2C%20T%C3%A2n%20Ph%C3%BA%2C%20th%C3%A1ng%209%20n%C4%83m%202018%20%283%29.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Nem_cua_b%E1%BB%83_H%C3%A0_N%E1%BB%99i_t%E1%BA%A1i_Nguy%E1%BB%85n_S%C6%A1n,_T%C3%A2n_Ph%C3%BA,_th%C3%A1ng_9_n%C4%83m_2018_(3).jpg",
+    "imageCredit": "Phương Huy",
+    "imageLicense": "CC BY-SA (trang tệp Commons)",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Nem_cua_b%E1%BB%83",
+    "description": "Nem vuông giòn nhân cua, tôm, thịt, miến và mộc nhĩ; ăn với bún, rau và nước mắm chua ngọt.",
+    "prepTime": 40,
+    "cookTime": 20,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Hải Phòng",
+      "Món chiên"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Thịt cua",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Tôm",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt heo xay",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Miến dong",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Bánh đa nem",
+        "amount": 12,
+        "unit": "lá",
+        "note": ""
+      },
+      {
+        "name": "Mộc nhĩ",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Trứng",
+        "amount": 1,
+        "unit": "quả",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Trộn nhân",
+        "desc": "Ngâm miến và mộc nhĩ, thái nhỏ rồi trộn với cua, tôm, thịt và trứng.",
+        "timer": 15
+      },
+      {
+        "step": 2,
+        "title": "Gói nem",
+        "desc": "Cho nhân vào bánh đa, gấp thành chiếc nem vuông.",
+        "timer": 15
+      },
+      {
+        "step": 3,
+        "title": "Chiên nem",
+        "desc": "Chiên lửa vừa đến vàng; để nghỉ rồi chiên lần hai cho giòn.",
+        "timer": 20
+      },
+      {
+        "step": 4,
+        "title": "Dọn ăn",
+        "desc": "Cắt nem, dùng cùng bún, rau sống và nước mắm chua ngọt.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2522-banh-cong-can-tho",
+    "code": "MA2522",
+    "title": "Bánh cống Cần Thơ",
+    "category": "mon-nuong",
+    "categoryName": "Chiên & Nướng Giòn",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Chảo sâu lòng",
+    "deviceName": "Chảo sâu lòng",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/B%C3%A1nh%20c%E1%BB%91ng%20de%20C%E1%BA%A7n%20Th%C6%A1.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%E1%BB%91ng_de_C%E1%BA%A7n_Th%C6%A1.jpg",
+    "imageCredit": "Vietcuongdao",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:B%C3%A1nh_c%E1%BB%91ng_de_C%E1%BA%A7n_Th%C6%A1.jpg",
+    "description": "Bánh chiên khuôn nhỏ từ bột gạo, đậu xanh và tôm, ăn với rau sống và nước mắm.",
+    "prepTime": 30,
+    "cookTime": 25,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Cần Thơ",
+      "Món chiên"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Bột gạo",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Đậu xanh",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Tôm nhỏ",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt heo xay",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Giá đỗ",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Rau sống",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Ngâm đậu",
+        "desc": "Ngâm đậu xanh rồi hấp vừa mềm.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Pha bột",
+        "desc": "Khuấy bột gạo với nước và chút muối.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Chiên bánh",
+        "desc": "Cho bột, đậu, thịt và tôm vào khuôn, chiên vàng giòn.",
+        "timer": 20
+      },
+      {
+        "step": 4,
+        "title": "Dọn ăn",
+        "desc": "Ăn bánh nóng cùng rau sống, dưa chua và nước mắm.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2523-chao-canh-hau-dong-hoi",
+    "code": "MA2523",
+    "title": "Cháo canh hàu Đồng Hới",
+    "category": "mon-nuoc",
+    "categoryName": "Món Nước Chuẩn Vị",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi canh",
+    "deviceName": "Nồi canh",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Ch%C3%A1o%20canh%20h%C3%A0u%20-%20%C4%90%E1%BB%93ng%20H%E1%BB%9Bi.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Ch%C3%A1o_canh_h%C3%A0u_-_%C4%90%E1%BB%93ng_H%E1%BB%9Bi.jpg",
+    "imageCredit": "Nhân Quảng",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Sợi bột mì nấu trong nước dùng hàu ngọt dịu, dùng nóng cùng hành lá và tiêu.",
+    "prepTime": 25,
+    "cookTime": 30,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 65000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Quảng Bình",
+      "Món nước"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu sạch và nêm gia vị từ từ để cân bằng vị món ăn.",
+      "Dùng món ngay khi vừa chế biến để giữ đúng độ giòn, thơm và kết cấu đặc trưng."
+    ],
+    "ingredients": [
+      {
+        "name": "Hàu tươi",
+        "amount": 400,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Bột mì",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Bột gạo",
+        "amount": 50,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Hành tím",
+        "amount": 2,
+        "unit": "củ",
+        "note": ""
+      },
+      {
+        "name": "Hành lá",
+        "amount": 3,
+        "unit": "nhánh",
+        "note": ""
+      },
+      {
+        "name": "Nước dùng",
+        "amount": 1.2,
+        "unit": "lít",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Nhào sợi",
+        "desc": "Trộn bột mì và bột gạo với nước ấm, nhào dẻo, cán mỏng rồi cắt sợi.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Nấu nước dùng",
+        "desc": "Phi hành tím, thêm nước dùng và nước hàu, đun sôi.",
+        "timer": 15
+      },
+      {
+        "step": 3,
+        "title": "Nấu sợi",
+        "desc": "Cho sợi bột vào nồi đến khi mềm và nước hơi sánh.",
+        "timer": 10
+      },
+      {
+        "step": 4,
+        "title": "Thêm hàu",
+        "desc": "Cho hàu vào nấu vừa chín, rắc hành lá và tiêu rồi dùng nóng.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2524-xoi-ngu-sac-son-la",
+    "code": "MA2524",
+    "title": "Xôi ngũ sắc Sơn La",
+    "category": "mon-com",
+    "categoryName": "Món Cơm & Xôi",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Xửng hấp",
+    "deviceName": "Xửng hấp",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/X%C3%B4i%20ng%C5%A9%20s%E1%BA%AFc.JPG?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:X%C3%B4i_ng%C5%A9_s%E1%BA%AFc.JPG",
+    "imageCredit": "Khương Việt Hà",
+    "imageLicense": "Public domain",
+    "sourceUrl": "https://en.wikipedia.org/wiki/Vietnamese_cuisine",
+    "description": "Xôi nếp nhuộm màu tự nhiên từ lá và củ, hấp thành năm màu tượng trưng cho ngũ hành ở vùng Tây Bắc.",
+    "prepTime": 30,
+    "cookTime": 45,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 80000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Tây Bắc",
+      "Xôi"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu đúng cách và nêm gia vị từ từ để giữ hương vị đặc trưng.",
+      "Dùng nóng ngay sau khi nấu để giữ kết cấu và mùi thơm."
+    ],
+    "ingredients": [
+      {
+        "name": "Gạo nếp",
+        "amount": 600,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lá cẩm",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lá dứa",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nghệ tươi",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Gấc",
+        "amount": 100,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Muối",
+        "amount": 1,
+        "unit": "thìa cà phê",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Ngâm nếp",
+        "desc": "Vo nếp, chia thành phần, ngâm riêng với nước màu tự nhiên và chút muối.",
+        "timer": 30
+      },
+      {
+        "step": 2,
+        "title": "Chuẩn bị màu",
+        "desc": "Nấu lá cẩm, lá dứa và nghệ riêng để lấy nước màu; trộn gấc với một phần nếp.",
+        "timer": 20
+      },
+      {
+        "step": 3,
+        "title": "Hấp xôi",
+        "desc": "Để ráo từng phần nếp, hấp riêng đến chín dẻo.",
+        "timer": 40
+      },
+      {
+        "step": 4,
+        "title": "Xếp xôi",
+        "desc": "Xếp các màu thành mâm hoặc khuôn, dùng nóng với muối vừng.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2525-com-lam-tay-nguyen",
+    "code": "MA2525",
+    "title": "Cơm lam Tây Nguyên",
+    "category": "mon-com",
+    "categoryName": "Món Cơm & Xôi",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi hầm",
+    "deviceName": "Nồi hầm",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/C%C6%A1m%20lam%20T%C3%A2y%20Nguy%C3%AAn.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:C%C6%A1m_lam_T%C3%A2y_Nguy%C3%AAn.jpg",
+    "imageCredit": "Lam Nguyen",
+    "imageLicense": "CC BY 2.0",
+    "sourceUrl": "https://monngonmientrung.vn/mon-ngon",
+    "description": "Gạo nếp nấu trong ống tre hoặc nứa, thơm mùi lá và tre, ăn cùng muối vừng hoặc thịt nướng.",
+    "prepTime": 25,
+    "cookTime": 60,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 80000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Tây Nguyên",
+      "Cơm"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu đúng cách và nêm gia vị từ từ để giữ hương vị đặc trưng.",
+      "Dùng nóng ngay sau khi nấu để giữ kết cấu và mùi thơm."
+    ],
+    "ingredients": [
+      {
+        "name": "Gạo nếp",
+        "amount": 500,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Ống tre non",
+        "amount": 4,
+        "unit": "ống",
+        "note": ""
+      },
+      {
+        "name": "Lá chuối",
+        "amount": 4,
+        "unit": "miếng",
+        "note": ""
+      },
+      {
+        "name": "Muối",
+        "amount": 1,
+        "unit": "thìa cà phê",
+        "note": ""
+      },
+      {
+        "name": "Nước",
+        "amount": 350,
+        "unit": "ml",
+        "note": ""
+      },
+      {
+        "name": "Vừng rang",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Ngâm nếp",
+        "desc": "Vo nếp, ngâm nước muối nhẹ khoảng 3 giờ rồi để ráo.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Nhồi ống",
+        "desc": "Lót ống tre bằng lá chuối, cho nếp vào khoảng ba phần tư ống và thêm nước.",
+        "timer": 10
+      },
+      {
+        "step": 3,
+        "title": "Nướng ống",
+        "desc": "Nướng ống trên than, xoay đều đến khi vỏ tre cháy sém và gạo chín.",
+        "timer": 60
+      },
+      {
+        "step": 4,
+        "title": "Bóc vỏ",
+        "desc": "Để nguội bớt, chẻ bỏ lớp tre cháy và ăn với muối vừng.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2526-thang-co-bac-ha",
+    "code": "MA2526",
+    "title": "Thắng cố Bắc Hà",
+    "category": "mon-nuoc",
+    "categoryName": "Món Nước Chuẩn Vị",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi hầm",
+    "deviceName": "Nồi hầm",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Th%E1%BA%AFng%20c%E1%BB%91.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Th%E1%BA%AFng_c%E1%BB%91.jpg",
+    "imageCredit": "Avlxyz",
+    "imageLicense": "CC BY-SA 2.0",
+    "sourceUrl": "https://dacsanhagiang.net/dac-san-3-mien/",
+    "description": "Món hầm vùng cao nấu cùng thịt và nội tạng ngựa, gừng, thảo quả và gia vị ấm, ăn nóng.",
+    "prepTime": 35,
+    "cookTime": 120,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 80000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Lào Cai",
+      "Món hầm"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu đúng cách và nêm gia vị từ từ để giữ hương vị đặc trưng.",
+      "Dùng nóng ngay sau khi nấu để giữ kết cấu và mùi thơm."
+    ],
+    "ingredients": [
+      {
+        "name": "Thịt ngựa",
+        "amount": 500,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lòng ngựa đã làm sạch",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Gừng",
+        "amount": 30,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thảo quả",
+        "amount": 2,
+        "unit": "quả",
+        "note": ""
+      },
+      {
+        "name": "Quế",
+        "amount": 1,
+        "unit": "thanh",
+        "note": ""
+      },
+      {
+        "name": "Sả",
+        "amount": 2,
+        "unit": "cây",
+        "note": ""
+      },
+      {
+        "name": "Rau cải mèo",
+        "amount": 200,
+        "unit": "g",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Sơ chế",
+        "desc": "Rửa sạch thịt và nội tạng, chần qua nước sôi rồi thái miếng.",
+        "timer": 20
+      },
+      {
+        "step": 2,
+        "title": "Nướng gia vị",
+        "desc": "Nướng thơm gừng, sả và thảo quả để dậy mùi.",
+        "timer": 5
+      },
+      {
+        "step": 3,
+        "title": "Ninh thắng cố",
+        "desc": "Cho thịt, nội tạng và gia vị vào nồi, thêm nước, ninh nhỏ lửa đến mềm.",
+        "timer": 120
+      },
+      {
+        "step": 4,
+        "title": "Nêm và dùng",
+        "desc": "Nêm muối, tiêu, ớt; ăn nóng, có thể nhúng rau cải mèo.",
+        "timer": 5
+      }
+    ]
+  },
+  {
+    "id": "ma2527-khau-nhuc-lang-son",
+    "code": "MA2527",
+    "title": "Khâu nhục Lạng Sơn",
+    "category": "mon-kho",
+    "categoryName": "Món Kho Đậm Đà",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi hầm",
+    "deviceName": "Nồi hầm",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Thit%20Khau%20Nhuc%20ANSa%20Hanoi.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:Thit_Khau_Nhuc_ANSa_Hanoi.jpg",
+    "imageCredit": "Leduong5004864",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://en.wikipedia.org/wiki/List_of_Vietnamese_culinary_specialities",
+    "description": "Thịt ba chỉ tẩm gia vị, áp chảo rồi hấp lâu với khoai môn và rau cải muối đến mềm rục.",
+    "prepTime": 35,
+    "cookTime": 150,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 80000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Lạng Sơn",
+      "Món kho"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu đúng cách và nêm gia vị từ từ để giữ hương vị đặc trưng.",
+      "Dùng nóng ngay sau khi nấu để giữ kết cấu và mùi thơm."
+    ],
+    "ingredients": [
+      {
+        "name": "Thịt ba chỉ",
+        "amount": 800,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Khoai môn",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Rau cải muối",
+        "amount": 150,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Ngũ vị hương",
+        "amount": 1,
+        "unit": "thìa cà phê",
+        "note": ""
+      },
+      {
+        "name": "Tỏi",
+        "amount": 4,
+        "unit": "tép",
+        "note": ""
+      },
+      {
+        "name": "Nước tương",
+        "amount": 2,
+        "unit": "thìa canh",
+        "note": ""
+      },
+      {
+        "name": "Rượu mai quế lộ",
+        "amount": 1,
+        "unit": "thìa canh",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Ướp thịt",
+        "desc": "Chần thịt, xăm bì, ướp nước tương, ngũ vị hương, tỏi và rượu.",
+        "timer": 30
+      },
+      {
+        "step": 2,
+        "title": "Chiên và thái",
+        "desc": "Áp chảo phần bì cho vàng, để nguội rồi thái lát dày.",
+        "timer": 20
+      },
+      {
+        "step": 3,
+        "title": "Xếp tô",
+        "desc": "Xếp thịt xen khoai môn và cải muối vào tô chịu nhiệt.",
+        "timer": 10
+      },
+      {
+        "step": 4,
+        "title": "Hấp mềm",
+        "desc": "Hấp cách thủy đến khi thịt mềm rục, lật ra đĩa khi còn nóng.",
+        "timer": 150
+      }
+    ]
+  },
+  {
+    "id": "ma2528-banh-tet-la-cam-can-tho",
+    "code": "MA2528",
+    "title": "Bánh tét lá cẩm Cần Thơ",
+    "category": "banh-anvat",
+    "categoryName": "Bánh & Tráng Miệng",
+    "cuisine": "vietnam",
+    "cuisineName": "Món Việt",
+    "device": "Nồi hầm",
+    "deviceName": "Nồi hầm",
+    "image": "https://commons.wikimedia.org/wiki/Special:FilePath/%C4%90%E1%BA%B7c%20s%E1%BA%A3n%20C%E1%BA%A7n%20Th%C6%A1.jpg?width=900",
+    "imageSource": "Wikimedia Commons",
+    "imageAttributionUrl": "https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%B7c_s%E1%BA%A3n_C%E1%BA%A7n_Th%C6%A1.jpg",
+    "imageCredit": "Tienduongproduction",
+    "imageLicense": "CC BY-SA 4.0",
+    "sourceUrl": "https://en.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t",
+    "description": "Bánh tét nếp tím lá cẩm với nhân đậu xanh và thịt mỡ, gói đòn dài rồi luộc chín.",
+    "prepTime": 40,
+    "cookTime": 240,
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "defaultServings": 4,
+    "estimatedCost": 80000,
+    "rating": 4.8,
+    "ratingCount": 0,
+    "tags": [
+      "Đặc sản Cần Thơ",
+      "Bánh Tết"
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu đúng cách và nêm gia vị từ từ để giữ hương vị đặc trưng.",
+      "Dùng nóng ngay sau khi nấu để giữ kết cấu và mùi thơm."
+    ],
+    "ingredients": [
+      {
+        "name": "Gạo nếp",
+        "amount": 700,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Nước lá cẩm",
+        "amount": 250,
+        "unit": "ml",
+        "note": ""
+      },
+      {
+        "name": "Đậu xanh cà vỏ",
+        "amount": 250,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Thịt ba chỉ",
+        "amount": 300,
+        "unit": "g",
+        "note": ""
+      },
+      {
+        "name": "Lá chuối",
+        "amount": 8,
+        "unit": "lá",
+        "note": ""
+      },
+      {
+        "name": "Hành tím",
+        "amount": 2,
+        "unit": "củ",
+        "note": ""
+      },
+      {
+        "name": "Muối",
+        "amount": 1,
+        "unit": "thìa cà phê",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Nấu màu và ngâm nếp",
+        "desc": "Nấu lá cẩm lấy nước tím, ngâm nếp với nước màu và muối.",
+        "timer": 30
+      },
+      {
+        "step": 2,
+        "title": "Làm nhân",
+        "desc": "Nấu đậu xanh mềm, xào thịt với hành tím và gia vị.",
+        "timer": 25
+      },
+      {
+        "step": 3,
+        "title": "Gói bánh",
+        "desc": "Trải lá chuối, dàn nếp, thêm đậu và thịt rồi cuộn chặt thành đòn.",
+        "timer": 20
+      },
+      {
+        "step": 4,
+        "title": "Luộc bánh",
+        "desc": "Luộc bánh ngập nước khoảng 4 giờ, châm thêm nước nóng khi cần.",
+        "timer": 240
+      }
+    ]
   }
 ];
 

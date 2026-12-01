@@ -1,12 +1,12 @@
-# 🍳 Bếp Việt (CookBook) - Nền Tảng 2.500 Công Thức Món Ăn Chuẩn Vị Việt Nam
+# 🍳 Bếp Việt (CookBook) - Nền Tảng 2.525 Công Thức Món Ăn Chuẩn Vị Việt Nam
 
-Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra cứu và hướng dẫn nấu ăn gia đình chuẩn vị Việt Nam với kho tàng dữ liệu đồ sộ gồm **2.505 công thức món ăn thực tế** và **40 bí quyết mẹo vặt nhà bếp chuyên sâu**.
+Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra cứu và hướng dẫn nấu ăn gia đình chuẩn vị Việt Nam với kho tàng dữ liệu đồ sộ gồm **2.525 công thức món ăn thực tế** và **40 bí quyết mẹo vặt nhà bếp chuyên sâu**.
 
 ---
 
 ## 🌟 Tính Năng Nổi Bật
 
-- 🍲 **2.505 Công Thức Chuẩn Vị**: Đầy đủ định lượng nguyên liệu, các bước chế biến từng bước chi tiết, thời gian chuẩn bị & thời gian nấu, khẩu phần ăn và độ khó.
+- 🍲 **2.525 Công Thức Chuẩn Vị**: Đầy đủ định lượng nguyên liệu, các bước chế biến từng bước chi tiết, thời gian chuẩn bị & thời gian nấu, khẩu phần ăn và độ khó.
 - 📸 **Ảnh món ăn có nguồn tham khảo**: Mỗi công thức có ảnh minh họa; các ảnh bổ sung dẫn nguồn Wikimedia Commons và ghi thông tin giấy phép.
 - 🔍 **Tìm Kiếm Tiếng Việt Thông Minh**: Tự động nhận diện có dấu hoặc không dấu (vd: `thit kho`, `pho bo`, `canh chua`...), tìm kiếm tức thì theo nguyên liệu, thiết bị nấu hoặc tên món.
 - ⚡ **Bộ Lọc Đa Chiều Hiện Đại**:
@@ -25,8 +25,8 @@ Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra
 | :--- | :--- |
 | `index.html` | Giao diện web chính của ứng dụng |
 | `app.js` | Logic tìm kiếm, lọc danh mục, phân trang và tương tác UI |
-| `recipes.js` | Bộ dữ liệu gốc 2.505 công thức món ăn và 40 mẹo nấu ăn |
-| `cookbook.db` | Cơ sở dữ liệu SQLite chứa đầy đủ 2.505 món ăn |
+| `recipes.js` | Bộ dữ liệu gốc 2.525 công thức món ăn và 40 mẹo nấu ăn |
+| `cookbook.db` | Cơ sở dữ liệu SQLite chứa đầy đủ 2.525 món ăn |
 | `2500_cong_thuc_nau_an.xlsx` | Bảng tính Excel chuẩn hóa 19 cột thông tin |
 | `2500_excel_recipes.csv` | File dữ liệu CSV chuẩn UTF-8 with BOM |
 | `dienmayxanh_recipes.json` | Dữ liệu định dạng JSON chuẩn REST API |
@@ -55,3 +55,6 @@ Bạn có thể chạy trang web trực tiếp trên bất kỳ trình duyệt n
 ### Ảnh và khử trùng lặp
 
 Danh mục đã được rà soát theo tên món để loại bỏ các bản ghi trùng chính xác. 8 món đặc sản mới có ảnh từ Wikimedia Commons; nguồn và giấy phép được ghi trong `assets/recipe-image-attributions.md`.
+
+
+Công thức mới được đối chiếu với nguồn web theo từng món; đường dẫn công thức và ghi công ảnh được lưu tại `assets/recipe-image-attributions.md`.
