@@ -1,16 +1,16 @@
-# 🍳 Bếp Việt (CookBook) - Nền Tảng 2.525 Công Thức Món Ăn Chuẩn Vị Việt Nam
+# 🍳 Bếp Việt (CookBook) - Nền Tảng 2.604 Công Thức Món Ăn Chuẩn Vị Việt Nam
 
-Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra cứu và hướng dẫn nấu ăn gia đình chuẩn vị Việt Nam với kho tàng dữ liệu đồ sộ gồm **2.525 công thức món ăn thực tế** và **40 bí quyết mẹo vặt nhà bếp chuyên sâu**.
+Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra cứu và hướng dẫn nấu ăn gia đình chuẩn vị Việt Nam với kho tàng dữ liệu đồ sộ gồm **2.604 công thức món ăn thực tế** và **40 bí quyết mẹo vặt nhà bếp chuyên sâu**.
 
 ---
 
 ## 🌟 Tính Năng Nổi Bật
 
-- 🍲 **2.525 Công Thức Chuẩn Vị**: Đầy đủ định lượng nguyên liệu, các bước chế biến từng bước chi tiết, thời gian chuẩn bị & thời gian nấu, khẩu phần ăn và độ khó.
+- 🍲 **2.604 Công Thức Chuẩn Vị**: Đầy đủ định lượng nguyên liệu, các bước chế biến từng bước chi tiết, thời gian chuẩn bị & thời gian nấu, khẩu phần ăn và độ khó.
 - 📸 **Ảnh món ăn có nguồn tham khảo**: Mỗi công thức có ảnh minh họa; các ảnh bổ sung dẫn nguồn Wikimedia Commons và ghi thông tin giấy phép.
 - 🔍 **Tìm Kiếm Tiếng Việt Thông Minh**: Tự động nhận diện có dấu hoặc không dấu (vd: `thit kho`, `pho bo`, `canh chua`...), tìm kiếm tức thì theo nguyên liệu, thiết bị nấu hoặc tên món.
 - ⚡ **Bộ Lọc Đa Chiều Hiện Đại**:
-  - **Theo Danh Mục**: Món Kho (604 món), Món Canh (566 món), Món Xào/Rang (479 món), Chiên & Nướng (331 món), Cơm & Xôi (225 món), Bún/Phở/Món Nước (207 món), Bánh & Ăn Vặt (47 món), Món Chay (26 món), Thức Uống (15 món).
+  - **Theo Danh Mục**: Món Kho (607 món), Món Canh (574 món), Món Xào/Rang (485 món), Chiên & Nướng (341 món), Cơm & Xôi (237 món), Bún/Phở/Món Nước (231 món), Bánh & Ăn Vặt (85 món), Món Chay (29 món), Thức Uống (15 món).
   - **Theo Thiết Bị Gia Dụng**: Nồi chiên không dầu (280 món), Chảo chống dính (861 món), Xửng hấp (149 món), Nồi đất (316 món), Nồi hầm/canh (649 món).
   - **Theo Thời Gian & Độ Khó**: Nấu nhanh dưới 30 phút, 60 phút, món kỳ công.
 - 🧊 **Tính Năng "Tủ Lạnh Nhà Bạn"**: Chọn các nguyên liệu có sẵn trong nhà để CookBook gợi ý ngay những món ăn có thể nấu lập tức.
@@ -25,8 +25,8 @@ Chào mừng bạn đến với **Bếp Việt (CookBook)** – Nền tảng tra
 | :--- | :--- |
 | `index.html` | Giao diện web chính của ứng dụng |
 | `app.js` | Logic tìm kiếm, lọc danh mục, phân trang và tương tác UI |
-| `recipes.js` | Bộ dữ liệu gốc 2.525 công thức món ăn và 40 mẹo nấu ăn |
-| `cookbook.db` | Cơ sở dữ liệu SQLite chứa đầy đủ 2.525 món ăn |
+| `recipes.js` | Bộ dữ liệu gốc 2.604 công thức món ăn và 40 mẹo nấu ăn |
+| `cookbook.db` | Cơ sở dữ liệu SQLite chứa đầy đủ 2.604 món ăn |
 | `2500_cong_thuc_nau_an.xlsx` | Bảng tính Excel chuẩn hóa 19 cột thông tin |
 | `2500_excel_recipes.csv` | File dữ liệu CSV chuẩn UTF-8 with BOM |
 | `dienmayxanh_recipes.json` | Dữ liệu định dạng JSON chuẩn REST API |
