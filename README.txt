@@ -1,0 +1,1 @@
+Bản dữ liệu trung gian, chưa thay thế website. recipes_clean.json giữ một bản ghi mỗi tên chuẩn hóa; bản bị loại được lưu riêng, khác nguyên liệu. cookpad_candidates.json chỉ là danh mục tên món từ trang tìm kiếm, chưa đủ công thức. repeated_steps.csv là danh sách cần rà soát, không tự động xóa. Chưa đồng bộ SQLite/Excel/JS.

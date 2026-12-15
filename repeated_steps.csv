@@ -1,0 +1,568 @@
+﻿group,id,title
+0,ma001-pho-bo,Phở bò
+0,ma002-bun-bo-hue,Bún bò Huế
+0,ma003-bun-rieu-cua,Bún riêu cua
+0,ma004-hu-tieu-nam-vang,Hủ tiếu Nam Vang
+0,ma005-bun-ca,Bún cá
+0,ma006-bun-mang-vit,Bún măng vịt
+0,ma007-banh-canh-cua,Bánh canh cua
+0,ma008-mien-ga,Miến gà
+0,ma009-bun-moc,Bún mọc
+0,ma010-bun-oc,Bún ốc
+1,ma011-com-rang-trung,Cơm rang trứng
+1,ma012-com-chien-duong-chau,Cơm chiên Dương Châu
+1,ma013-com-tam-suon-nuong,Cơm tấm sườn nướng
+1,ma014-com-ga-hoi-an,Cơm gà Hội An
+1,ma015-com-ga-xoi-mo,Cơm gà xối mỡ
+1,ma016-com-chien-hai-san,Cơm chiên hải sản
+1,ma017-com-rang-dua-bo,Cơm rang dưa bò
+1,ma018-com-chien-kim-chi,Cơm chiên kim chi
+1,ma019-com-chien-trung-muoi,Cơm chiên trứng muối
+1,ma020-com-chien-chay,Cơm chiên chay
+2,ma021-thit-kho-trung,Thịt kho trứng
+2,ma022-ca-kho-to,Cá kho tộ
+2,ma023-ca-kho-rieng,Cá kho riềng
+2,ma024-ca-basa-kho-thom,Cá basa kho thơm
+2,ma025-ca-nuc-kho-ca,Cá nục kho cà
+2,ma026-thit-rang-chay-canh,Thịt rang cháy cạnh
+2,ma027-tom-rim-man-ngot,Tôm rim mặn ngọt
+2,ma028-tom-rang-thit,Tôm rang thịt
+2,ma029-thit-kho-tieu,Thịt kho tiêu
+2,ma030-nam-kho-tieu,Nấm kho tiêu
+2,ma091-bo-kho,Bò kho
+2,ma092-ga-rang-gung,Gà rang gừng
+3,ma031-suon-xao-chua-ngot,Sườn xào chua ngọt
+3,ma032-mi-xao-bo,Mì xào bò
+3,ma033-bo-luc-lac,Bò lúc lắc
+3,ma034-bo-xao-hanh-tay,Bò xào hành tây
+3,ma035-bo-xao-bong-cai,Bò xào bông cải
+3,ma036-muc-xao-can-toi,Mực xào cần tỏi
+3,ma037-dau-que-xao-thit-bo,Đậu que xào thịt bò
+3,ma038-rau-muong-xao-toi,Rau muống xào tỏi
+3,ma039-muop-xao-trung,Mướp xào trứng
+3,ma040-mi-xao-chay,Mì xào chay
+3,ma095-muc-xao-sa-te,Mực xào sa tế
+3,ma096-tom-sot-bo-toi,Tôm sốt bơ tỏi
+4,ma041-canh-chua-ca,Canh chua cá
+4,ma042-canh-bi-do-nau-tom,Canh bí đỏ nấu tôm
+4,ma043-canh-rau-ngot-thit-bam,Canh rau ngót thịt bằm
+4,ma044-canh-cai-nau-thit-bam,Canh cải nấu thịt bằm
+4,ma045-canh-ca-chua-trung,Canh cà chua trứng
+4,ma046-canh-khoai-mo-nau-tom,Canh khoai mỡ nấu tôm
+4,ma047-canh-bi-xanh-nau-tom,Canh bí xanh nấu tôm
+4,ma048-canh-suon-khoai-tay-ca-rot,Canh sườn khoai tây cà rốt
+4,ma049-canh-rong-bien-dau-phu,Canh rong biển đậu phụ
+4,ma050-canh-nam-chay,Canh nấm chay
+4,ma093-canh-mong-toi-nau-tom,Canh mồng tơi nấu tôm
+4,ma094-canh-du-du-ham-xuong,Canh đu đủ hầm xương
+5,ma051-ga-chien-nuoc-mam,Gà chiên nước mắm
+5,ma052-nem-ran,Nem rán
+5,ma053-ca-chien-gion,Cá chiên giòn
+5,ma054-cha-la-lot,Chả lá lốt
+5,ma055-suon-nuong-mat-ong,Sườn nướng mật ong
+5,ma056-ga-nuong-muoi-ot,Gà nướng muối ớt
+5,ma057-tom-hap-bia,Tôm hấp bia
+5,ma058-cha-muc-ha-long,Chả mực Hạ Long
+5,ma059-banh-tom-ho-tay,Bánh tôm Hồ Tây
+5,ma060-banh-khoai-lang-chien,Bánh khoai lang chiên
+5,ma097-ca-hoi-ap-chao,Cá hồi áp chảo
+6,ma061-dau-phu-sot-ca-chua,Đậu phụ sốt cà chua
+6,ma062-dau-phu-chien-sa-ot,Đậu phụ chiên sả ớt
+6,ma063-dau-hu-kho-nam,Đậu hũ kho nấm
+6,ma064-ca-tim-om-dau,Cà tím om đậu
+6,ma065-bun-mang-chay,Bún măng chay
+6,ma066-canh-chua-chay,Canh chua chay
+6,ma067-bun-gao-xao-chay,Bún gạo xào chay
+6,ma070-dau-phu-hap-nam,Đậu phụ hấp nấm
+7,ma071-banh-xeo,Bánh xèo
+7,ma072-banh-cuon-nhan-thit,Bánh cuốn nhân thịt
+7,ma073-banh-khot,Bánh khọt
+7,ma074-banh-beo-chen,Bánh bèo chén
+7,ma075-banh-goi,Bánh gối
+7,ma076-banh-bao-nhan-thit,Bánh bao nhân thịt
+7,ma077-banh-flan,Bánh flan
+7,ma078-banh-chuoi-hap,Bánh chuối hấp
+7,ma079-che-dau-xanh,Chè đậu xanh
+7,ma080-che-khoai-deo,Chè khoai dẻo
+8,ma081-sua-ngo,Sữa ngô
+8,ma082-sinh-to-bo,Sinh tố bơ
+8,ma083-tra-dao-cam-sa,Trà đào cam sả
+8,ma084-nuoc-chanh-mat-ong,Nước chanh mật ong
+8,ma085-sua-dau-nanh,Sữa đậu nành
+8,ma086-tra-sua-truyen-thong,Trà sữa truyền thống
+8,ma087-banh-mi-trung,Bánh mì trứng
+8,ma088-banh-mi-pate,Bánh mì pate
+8,ma089-yen-mach-qua-dem,Yến mạch qua đêm
+8,ma090-nuoc-ep-cam-ca-rot,Nước ép cam cà rốt
+8,ma099-tra-tac,Trà tắc
+8,ma100-sinh-to-xoai,Sinh tố xoài
+939,ma1031-ga-dac-san,Đùi gà Xào chua ngọt dứa cà chua đặc sản Quảng Nam
+939,ma1055-bo-dac-san,Bắp bò Rim mặn ngọt tỏi ớt đặc sản Quảng Nam
+939,ma1087-heo-dac-san,Sườn non heo Xào sả ớt cay nồng đặc sản Quảng Nam
+939,ma1119-heo-dac-san,Thịt ba chỉ Xào cần tây hành tây giòn ngọt đặc sản Quảng Nam
+939,ma1151-heo-dac-san,Thịt nạc vai Xào chua ngọt dứa cà chua đặc sản Quảng Nam
+939,ma1175-nam-dac-san,Nấm đùi gà Rim mặn ngọt tỏi ớt đặc sản Quảng Nam
+939,ma1207-nam-dac-san,Nấm rơm & Nấm hương Xào sả ớt cay nồng đặc sản Quảng Nam
+939,ma1239-trung-dac-san,Trứng gà ta Xào cần tây hành tây giòn ngọt đặc sản Quảng Nam
+939,ma1271-bo-dac-san,Thịt bò Xào chua ngọt dứa cà chua đặc sản Quảng Nam
+939,ma1295-ca-dac-san,Cá kèo Rim mặn ngọt tỏi ớt đặc sản Quảng Nam
+939,ma1327-ca-dac-san,Cá trê đồng Xào sả ớt cay nồng đặc sản Quảng Nam
+939,ma1359-luon-dac-san,Lươn đồng Xào cần tây hành tây giòn ngọt đặc sản Quảng Nam
+939,ma1391-chay-dac-san,Đậu hũ non Xào chua ngọt dứa cà chua đặc sản Quảng Nam
+939,ma1415-ca-dac-san,Cá basa tươi Rim mặn ngọt tỏi ớt đặc sản Quảng Nam
+939,ma1447-ca-dac-san,Cá diêu hồng Xào sả ớt cay nồng đặc sản Quảng Nam
+939,ma1479-ca-dac-san,Cá nục Xào cần tây hành tây giòn ngọt đặc sản Quảng Nam
+940,ma1032-vit-dac-san,Thịt vịt cỏ Xào bơ tỏi lá quế đặc sản Hà Nội
+940,ma1048-ca-dac-san,Cá trê đồng Chiên giòn kim chi phô mai đặc sản Hà Nội
+940,ma1056-heo-dac-san,Sườn non heo Ram me chua cay đặc sản Hà Nội
+940,ma1088-heo-dac-san,Thịt ba chỉ Xào bông cải xanh tỏi thơm đặc sản Hà Nội
+940,ma1120-heo-dac-san,Thịt nạc vai Xào sa tế ớt chuông đậm đà đặc sản Hà Nội
+940,ma1152-heo-dac-san,Chân giò heo Xào bơ tỏi lá quế đặc sản Hà Nội
+940,ma1168-ca-dac-san,Cá diêu hồng Chiên giòn kim chi phô mai đặc sản Hà Nội
+940,ma1176-nam-dac-san,Nấm rơm & Nấm hương Ram me chua cay đặc sản Hà Nội
+940,ma1208-trung-dac-san,Trứng gà ta Xào bông cải xanh tỏi thơm đặc sản Hà Nội
+940,ma1240-bo-dac-san,Thịt bò Xào sa tế ớt chuông đậm đà đặc sản Hà Nội
+940,ma1272-bo-dac-san,Bắp bò Xào bơ tỏi lá quế đặc sản Hà Nội
+940,ma1288-oc-dac-san,Ốc bươu Chiên giòn kim chi phô mai đặc sản Hà Nội
+940,ma1296-ca-dac-san,Cá trê đồng Ram me chua cay đặc sản Hà Nội
+940,ma1328-luon-dac-san,Lươn đồng Xào bông cải xanh tỏi thơm đặc sản Hà Nội
+940,ma1360-chay-dac-san,Đậu hũ non Xào sa tế ớt chuông đậm đà đặc sản Hà Nội
+940,ma1392-nam-dac-san,Nấm đùi gà Xào bơ tỏi lá quế đặc sản Hà Nội
+940,ma1408-muc-dac-san,Mực lá Chiên giòn kim chi phô mai đặc sản Hà Nội
+940,ma1416-ca-dac-san,Cá diêu hồng Ram me chua cay đặc sản Hà Nội
+940,ma1448-ca-dac-san,Cá nục Xào bông cải xanh tỏi thơm đặc sản Hà Nội
+940,ma1480-ca-dac-san,Cá thu Xào sa tế ớt chuông đậm đà đặc sản Hà Nội
+941,ma1033-tom-dac-san,Tôm sú tươi Chiên nước mắm tỏi ớt giòn rụm đặc sản Đà Nẵng
+941,ma1153-ga-dac-san,Thịt gà ta Chiên nước mắm tỏi ớt giòn rụm đặc sản Đà Nẵng
+941,ma1273-heo-dac-san,Sườn non heo Chiên nước mắm tỏi ớt giòn rụm đặc sản Đà Nẵng
+941,ma1393-nam-dac-san,Nấm rơm & Nấm hương Chiên nước mắm tỏi ớt giòn rụm đặc sản Đà Nẵng
+942,ma1034-tom-dac-san,Tôm càng xanh Nướng muối ớt cay giòn đặc sản Huế
+942,ma1154-ga-dac-san,Cánh gà Nướng muối ớt cay giòn đặc sản Huế
+942,ma1274-heo-dac-san,Thịt ba chỉ Nướng muối ớt cay giòn đặc sản Huế
+942,ma1394-trung-dac-san,Trứng gà ta Nướng muối ớt cay giòn đặc sản Huế
+943,ma1035-muc-dac-san,Mực ống Nướng mật ong óng vàng đặc sản Sài Gòn
+943,ma1155-ga-dac-san,Đùi gà Nướng mật ong óng vàng đặc sản Sài Gòn
+943,ma1275-heo-dac-san,Thịt nạc vai Nướng mật ong óng vàng đặc sản Sài Gòn
+943,ma1395-bo-dac-san,Thịt bò Nướng mật ong óng vàng đặc sản Sài Gòn
+944,ma1036-muc-dac-san,Mực lá Lăn bột chiên xù giòn tan đặc sản Cần Thơ
+944,ma1156-vit-dac-san,Thịt vịt cỏ Lăn bột chiên xù giòn tan đặc sản Cần Thơ
+944,ma1276-heo-dac-san,Chân giò heo Lăn bột chiên xù giòn tan đặc sản Cần Thơ
+944,ma1396-bo-dac-san,Bắp bò Lăn bột chiên xù giòn tan đặc sản Cần Thơ
+945,ma1037-muc-dac-san,Bạch tuộc Nướng phô mai béo ngậy đặc sản Nha Trang
+945,ma1157-tom-dac-san,Tôm sú tươi Nướng phô mai béo ngậy đặc sản Nha Trang
+945,ma1277-ga-dac-san,Thịt gà ta Nướng phô mai béo ngậy đặc sản Nha Trang
+945,ma1397-heo-dac-san,Sườn non heo Nướng phô mai béo ngậy đặc sản Nha Trang
+946,ma1038-cua-dac-san,Cua biển Áp chảo sốt bơ chanh đặc sản Hải Phòng
+946,ma1158-tom-dac-san,Tôm càng xanh Áp chảo sốt bơ chanh đặc sản Hải Phòng
+946,ma1278-ga-dac-san,Cánh gà Áp chảo sốt bơ chanh đặc sản Hải Phòng
+946,ma1398-heo-dac-san,Thịt ba chỉ Áp chảo sốt bơ chanh đặc sản Hải Phòng
+947,ma1039-haisan-dac-san,Nghêu biển Nấu canh chua dọc mùng thanh mát đặc sản Quảng Nam
+947,ma1159-muc-dac-san,Mực ống Nấu canh chua dọc mùng thanh mát đặc sản Quảng Nam
+947,ma1279-ga-dac-san,Đùi gà Nấu canh chua dọc mùng thanh mát đặc sản Quảng Nam
+947,ma1399-heo-dac-san,Thịt nạc vai Nấu canh chua dọc mùng thanh mát đặc sản Quảng Nam
+948,ma1040-oc-dac-san,Ốc bươu Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hà Nội
+948,ma1160-muc-dac-san,Mực lá Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hà Nội
+948,ma1280-vit-dac-san,Thịt vịt cỏ Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hà Nội
+948,ma1400-heo-dac-san,Chân giò heo Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hà Nội
+949,ma1041-cahoi-dac-san,Cá hồi Na Uy Nấu canh rau ngót thanh nhiệt đặc sản Đà Nẵng
+949,ma1161-muc-dac-san,Bạch tuộc Nấu canh rau ngót thanh nhiệt đặc sản Đà Nẵng
+949,ma1281-tom-dac-san,Tôm sú tươi Nấu canh rau ngót thanh nhiệt đặc sản Đà Nẵng
+949,ma1401-ga-dac-san,Thịt gà ta Nấu canh rau ngót thanh nhiệt đặc sản Đà Nẵng
+950,ma1042-ca-dac-san,Cá lóc đồng Hầm khoai tây cà rốt bổ dưỡng đặc sản Huế
+950,ma1162-cua-dac-san,Cua biển Hầm khoai tây cà rốt bổ dưỡng đặc sản Huế
+950,ma1282-tom-dac-san,Tôm càng xanh Hầm khoai tây cà rốt bổ dưỡng đặc sản Huế
+950,ma1402-ga-dac-san,Cánh gà Hầm khoai tây cà rốt bổ dưỡng đặc sản Huế
+951,ma1043-ca-dac-san,Cá basa tươi Nấu lẩu Thái chua cay đậm vị đặc sản Sài Gòn
+951,ma1163-haisan-dac-san,Nghêu biển Nấu lẩu Thái chua cay đậm vị đặc sản Sài Gòn
+951,ma1283-muc-dac-san,Mực ống Nấu lẩu Thái chua cay đậm vị đặc sản Sài Gòn
+951,ma1403-ga-dac-san,Đùi gà Nấu lẩu Thái chua cay đậm vị đặc sản Sài Gòn
+952,ma1044-ca-dac-san,Cá diêu hồng Hầm hạt sen táo đỏ an thần đặc sản Cần Thơ
+952,ma1164-oc-dac-san,Ốc bươu Hầm hạt sen táo đỏ an thần đặc sản Cần Thơ
+952,ma1284-muc-dac-san,Mực lá Hầm hạt sen táo đỏ an thần đặc sản Cần Thơ
+952,ma1404-vit-dac-san,Thịt vịt cỏ Hầm hạt sen táo đỏ an thần đặc sản Cần Thơ
+953,ma1045-ca-dac-san,Cá nục Hấp gừng hành thơm nức đặc sản Nha Trang
+953,ma1165-cahoi-dac-san,Cá hồi Na Uy Hấp gừng hành thơm nức đặc sản Nha Trang
+953,ma1285-muc-dac-san,Bạch tuộc Hấp gừng hành thơm nức đặc sản Nha Trang
+953,ma1405-tom-dac-san,Tôm sú tươi Hấp gừng hành thơm nức đặc sản Nha Trang
+954,ma1046-ca-dac-san,Cá thu Hấp bia sả ớt ấm bụng đặc sản Hải Phòng
+954,ma1166-ca-dac-san,Cá lóc đồng Hấp bia sả ớt ấm bụng đặc sản Hải Phòng
+954,ma1286-cua-dac-san,Cua biển Hấp bia sả ớt ấm bụng đặc sản Hải Phòng
+954,ma1406-tom-dac-san,Tôm càng xanh Hấp bia sả ớt ấm bụng đặc sản Hải Phòng
+955,ma1047-ca-dac-san,Cá kèo Rang cơm giòn hạt dưa bò thơm đặc sản Quảng Nam
+955,ma1167-ca-dac-san,Cá basa tươi Rang cơm giòn hạt dưa bò thơm đặc sản Quảng Nam
+955,ma1287-haisan-dac-san,Nghêu biển Rang cơm giòn hạt dưa bò thơm đặc sản Quảng Nam
+955,ma1407-muc-dac-san,Mực ống Rang cơm giòn hạt dưa bò thơm đặc sản Quảng Nam
+956,ma1049-luon-dac-san,Lươn đồng Hấp xôi dẻo nước cốt dừa đặc sản Đà Nẵng
+956,ma1169-ca-dac-san,Cá nục Hấp xôi dẻo nước cốt dừa đặc sản Đà Nẵng
+956,ma1289-cahoi-dac-san,Cá hồi Na Uy Hấp xôi dẻo nước cốt dừa đặc sản Đà Nẵng
+956,ma1409-muc-dac-san,Bạch tuộc Hấp xôi dẻo nước cốt dừa đặc sản Đà Nẵng
+957,ma1050-chay-dac-san,Đậu hũ non Kho tộ nước dừa đặc sản Huế
+957,ma1170-ca-dac-san,Cá thu Kho tộ nước dừa đặc sản Huế
+957,ma1290-ca-dac-san,Cá lóc đồng Kho tộ nước dừa đặc sản Huế
+957,ma1410-cua-dac-san,Cua biển Kho tộ nước dừa đặc sản Huế
+958,ma1051-nam-dac-san,Nấm đùi gà Kho tiêu gừng cay ấm đặc sản Sài Gòn
+958,ma1171-ca-dac-san,Cá kèo Kho tiêu gừng cay ấm đặc sản Sài Gòn
+958,ma1291-ca-dac-san,Cá basa tươi Kho tiêu gừng cay ấm đặc sản Sài Gòn
+958,ma1411-haisan-dac-san,Nghêu biển Kho tiêu gừng cay ấm đặc sản Sài Gòn
+959,ma1052-nam-dac-san,Nấm rơm & Nấm hương Kho sả ớt đậm vị đặc sản Cần Thơ
+959,ma1084-trung-dac-san,Trứng gà ta Kho thơm chua ngọt đặc sản Cần Thơ
+959,ma1172-ca-dac-san,Cá trê đồng Kho sả ớt đậm vị đặc sản Cần Thơ
+959,ma1204-luon-dac-san,Lươn đồng Kho thơm chua ngọt đặc sản Cần Thơ
+959,ma1292-ca-dac-san,Cá diêu hồng Kho sả ớt đậm vị đặc sản Cần Thơ
+959,ma1324-ca-dac-san,Cá nục Kho thơm chua ngọt đặc sản Cần Thơ
+959,ma1412-oc-dac-san,Ốc bươu Kho sả ớt đậm vị đặc sản Cần Thơ
+959,ma1444-cahoi-dac-san,Cá hồi Na Uy Kho thơm chua ngọt đặc sản Cần Thơ
+960,ma1053-trung-dac-san,Trứng gà ta Kho riềng mẻ thơm nức đặc sản Nha Trang
+960,ma1173-luon-dac-san,Lươn đồng Kho riềng mẻ thơm nức đặc sản Nha Trang
+960,ma1293-ca-dac-san,Cá nục Kho riềng mẻ thơm nức đặc sản Nha Trang
+960,ma1413-cahoi-dac-san,Cá hồi Na Uy Kho riềng mẻ thơm nức đặc sản Nha Trang
+961,ma1054-bo-dac-san,Thịt bò Kho thơm chua ngọt đặc sản Hải Phòng
+961,ma1142-luon-dac-san,Lươn đồng Kho sả ớt đậm vị đặc sản Hải Phòng
+961,ma1174-chay-dac-san,Đậu hũ non Kho thơm chua ngọt đặc sản Hải Phòng
+961,ma1262-ca-dac-san,Cá nục Kho sả ớt đậm vị đặc sản Hải Phòng
+961,ma1294-ca-dac-san,Cá thu Kho thơm chua ngọt đặc sản Hải Phòng
+961,ma1382-cahoi-dac-san,Cá hồi Na Uy Kho sả ớt đậm vị đặc sản Hải Phòng
+961,ma1414-ca-dac-san,Cá lóc đồng Kho thơm chua ngọt đặc sản Hải Phòng
+962,ma1057-heo-dac-san,Thịt ba chỉ Xào sả ớt cay nồng đặc sản Đà Nẵng
+962,ma1089-heo-dac-san,Thịt nạc vai Xào cần tây hành tây giòn ngọt đặc sản Đà Nẵng
+962,ma1121-heo-dac-san,Chân giò heo Xào chua ngọt dứa cà chua đặc sản Đà Nẵng
+962,ma1145-nam-dac-san,Nấm rơm & Nấm hương Rim mặn ngọt tỏi ớt đặc sản Đà Nẵng
+962,ma1177-trung-dac-san,Trứng gà ta Xào sả ớt cay nồng đặc sản Đà Nẵng
+962,ma1209-bo-dac-san,Thịt bò Xào cần tây hành tây giòn ngọt đặc sản Đà Nẵng
+962,ma1241-bo-dac-san,Bắp bò Xào chua ngọt dứa cà chua đặc sản Đà Nẵng
+962,ma1265-ca-dac-san,Cá trê đồng Rim mặn ngọt tỏi ớt đặc sản Đà Nẵng
+962,ma1297-luon-dac-san,Lươn đồng Xào sả ớt cay nồng đặc sản Đà Nẵng
+962,ma1329-chay-dac-san,Đậu hũ non Xào cần tây hành tây giòn ngọt đặc sản Đà Nẵng
+962,ma1361-nam-dac-san,Nấm đùi gà Xào chua ngọt dứa cà chua đặc sản Đà Nẵng
+962,ma1385-ca-dac-san,Cá diêu hồng Rim mặn ngọt tỏi ớt đặc sản Đà Nẵng
+962,ma1417-ca-dac-san,Cá nục Xào sả ớt cay nồng đặc sản Đà Nẵng
+962,ma1449-ca-dac-san,Cá thu Xào cần tây hành tây giòn ngọt đặc sản Đà Nẵng
+962,ma1481-ca-dac-san,Cá kèo Xào chua ngọt dứa cà chua đặc sản Đà Nẵng
+963,ma1058-heo-dac-san,Thịt nạc vai Xào bông cải xanh tỏi thơm đặc sản Huế
+963,ma1090-heo-dac-san,Chân giò heo Xào sa tế ớt chuông đậm đà đặc sản Huế
+963,ma1122-ga-dac-san,Thịt gà ta Xào bơ tỏi lá quế đặc sản Huế
+963,ma1138-ca-dac-san,Cá nục Chiên giòn kim chi phô mai đặc sản Huế
+963,ma1146-trung-dac-san,Trứng gà ta Ram me chua cay đặc sản Huế
+963,ma1178-bo-dac-san,Thịt bò Xào bông cải xanh tỏi thơm đặc sản Huế
+963,ma1210-bo-dac-san,Bắp bò Xào sa tế ớt chuông đậm đà đặc sản Huế
+963,ma1242-heo-dac-san,Sườn non heo Xào bơ tỏi lá quế đặc sản Huế
+963,ma1258-cahoi-dac-san,Cá hồi Na Uy Chiên giòn kim chi phô mai đặc sản Huế
+963,ma1266-luon-dac-san,Lươn đồng Ram me chua cay đặc sản Huế
+963,ma1298-chay-dac-san,Đậu hũ non Xào bông cải xanh tỏi thơm đặc sản Huế
+963,ma1330-nam-dac-san,Nấm đùi gà Xào sa tế ớt chuông đậm đà đặc sản Huế
+963,ma1362-nam-dac-san,Nấm rơm & Nấm hương Xào bơ tỏi lá quế đặc sản Huế
+963,ma1378-muc-dac-san,Bạch tuộc Chiên giòn kim chi phô mai đặc sản Huế
+963,ma1386-ca-dac-san,Cá nục Ram me chua cay đặc sản Huế
+963,ma1418-ca-dac-san,Cá thu Xào bông cải xanh tỏi thơm đặc sản Huế
+963,ma1450-ca-dac-san,Cá kèo Xào sa tế ớt chuông đậm đà đặc sản Huế
+963,ma1482-ca-dac-san,Cá trê đồng Xào bơ tỏi lá quế đặc sản Huế
+963,ma1498-tom-dac-san,Tôm sú tươi Chiên giòn kim chi phô mai đặc sản Huế
+964,ma1059-heo-dac-san,Chân giò heo Xào cần tây hành tây giòn ngọt đặc sản Sài Gòn
+964,ma1091-ga-dac-san,Thịt gà ta Xào chua ngọt dứa cà chua đặc sản Sài Gòn
+964,ma1115-trung-dac-san,Trứng gà ta Rim mặn ngọt tỏi ớt đặc sản Sài Gòn
+964,ma1147-bo-dac-san,Thịt bò Xào sả ớt cay nồng đặc sản Sài Gòn
+964,ma1179-bo-dac-san,Bắp bò Xào cần tây hành tây giòn ngọt đặc sản Sài Gòn
+964,ma1211-heo-dac-san,Sườn non heo Xào chua ngọt dứa cà chua đặc sản Sài Gòn
+964,ma1235-luon-dac-san,Lươn đồng Rim mặn ngọt tỏi ớt đặc sản Sài Gòn
+964,ma1267-chay-dac-san,Đậu hũ non Xào sả ớt cay nồng đặc sản Sài Gòn
+964,ma1299-nam-dac-san,Nấm đùi gà Xào cần tây hành tây giòn ngọt đặc sản Sài Gòn
+964,ma1331-nam-dac-san,Nấm rơm & Nấm hương Xào chua ngọt dứa cà chua đặc sản Sài Gòn
+964,ma1355-ca-dac-san,Cá nục Rim mặn ngọt tỏi ớt đặc sản Sài Gòn
+964,ma1387-ca-dac-san,Cá thu Xào sả ớt cay nồng đặc sản Sài Gòn
+964,ma1419-ca-dac-san,Cá kèo Xào cần tây hành tây giòn ngọt đặc sản Sài Gòn
+964,ma1451-ca-dac-san,Cá trê đồng Xào chua ngọt dứa cà chua đặc sản Sài Gòn
+964,ma1475-cahoi-dac-san,Cá hồi Na Uy Rim mặn ngọt tỏi ớt đặc sản Sài Gòn
+965,ma1060-ga-dac-san,Thịt gà ta Xào sa tế ớt chuông đậm đà đặc sản Cần Thơ
+965,ma1092-ga-dac-san,Cánh gà Xào bơ tỏi lá quế đặc sản Cần Thơ
+965,ma1108-ca-dac-san,Cá thu Chiên giòn kim chi phô mai đặc sản Cần Thơ
+965,ma1116-bo-dac-san,Thịt bò Ram me chua cay đặc sản Cần Thơ
+965,ma1148-bo-dac-san,Bắp bò Xào bông cải xanh tỏi thơm đặc sản Cần Thơ
+965,ma1180-heo-dac-san,Sườn non heo Xào sa tế ớt chuông đậm đà đặc sản Cần Thơ
+965,ma1212-heo-dac-san,Thịt ba chỉ Xào bơ tỏi lá quế đặc sản Cần Thơ
+965,ma1228-ca-dac-san,Cá lóc đồng Chiên giòn kim chi phô mai đặc sản Cần Thơ
+965,ma1236-chay-dac-san,Đậu hũ non Ram me chua cay đặc sản Cần Thơ
+965,ma1268-nam-dac-san,Nấm đùi gà Xào bông cải xanh tỏi thơm đặc sản Cần Thơ
+965,ma1300-nam-dac-san,Nấm rơm & Nấm hương Xào sa tế ớt chuông đậm đà đặc sản Cần Thơ
+965,ma1332-trung-dac-san,Trứng gà ta Xào bơ tỏi lá quế đặc sản Cần Thơ
+965,ma1348-cua-dac-san,Cua biển Chiên giòn kim chi phô mai đặc sản Cần Thơ
+965,ma1356-ca-dac-san,Cá thu Ram me chua cay đặc sản Cần Thơ
+965,ma1388-ca-dac-san,Cá kèo Xào bông cải xanh tỏi thơm đặc sản Cần Thơ
+965,ma1420-ca-dac-san,Cá trê đồng Xào sa tế ớt chuông đậm đà đặc sản Cần Thơ
+965,ma1452-luon-dac-san,Lươn đồng Xào bơ tỏi lá quế đặc sản Cần Thơ
+965,ma1468-tom-dac-san,Tôm càng xanh Chiên giòn kim chi phô mai đặc sản Cần Thơ
+965,ma1476-ca-dac-san,Cá lóc đồng Ram me chua cay đặc sản Cần Thơ
+966,ma1061-ga-dac-san,Cánh gà Xào chua ngọt dứa cà chua đặc sản Nha Trang
+966,ma1085-bo-dac-san,Thịt bò Rim mặn ngọt tỏi ớt đặc sản Nha Trang
+966,ma1117-bo-dac-san,Bắp bò Xào sả ớt cay nồng đặc sản Nha Trang
+966,ma1149-heo-dac-san,Sườn non heo Xào cần tây hành tây giòn ngọt đặc sản Nha Trang
+966,ma1181-heo-dac-san,Thịt ba chỉ Xào chua ngọt dứa cà chua đặc sản Nha Trang
+966,ma1205-chay-dac-san,Đậu hũ non Rim mặn ngọt tỏi ớt đặc sản Nha Trang
+966,ma1237-nam-dac-san,Nấm đùi gà Xào sả ớt cay nồng đặc sản Nha Trang
+966,ma1269-nam-dac-san,Nấm rơm & Nấm hương Xào cần tây hành tây giòn ngọt đặc sản Nha Trang
+966,ma1301-trung-dac-san,Trứng gà ta Xào chua ngọt dứa cà chua đặc sản Nha Trang
+966,ma1325-ca-dac-san,Cá thu Rim mặn ngọt tỏi ớt đặc sản Nha Trang
+966,ma1357-ca-dac-san,Cá kèo Xào sả ớt cay nồng đặc sản Nha Trang
+966,ma1389-ca-dac-san,Cá trê đồng Xào cần tây hành tây giòn ngọt đặc sản Nha Trang
+966,ma1421-luon-dac-san,Lươn đồng Xào chua ngọt dứa cà chua đặc sản Nha Trang
+966,ma1445-ca-dac-san,Cá lóc đồng Rim mặn ngọt tỏi ớt đặc sản Nha Trang
+966,ma1477-ca-dac-san,Cá basa tươi Xào sả ớt cay nồng đặc sản Nha Trang
+967,ma1062-ga-dac-san,Đùi gà Xào bơ tỏi lá quế đặc sản Hải Phòng
+967,ma1078-ca-dac-san,Cá kèo Chiên giòn kim chi phô mai đặc sản Hải Phòng
+967,ma1086-bo-dac-san,Bắp bò Ram me chua cay đặc sản Hải Phòng
+967,ma1118-heo-dac-san,Sườn non heo Xào bông cải xanh tỏi thơm đặc sản Hải Phòng
+967,ma1150-heo-dac-san,Thịt ba chỉ Xào sa tế ớt chuông đậm đà đặc sản Hải Phòng
+967,ma1182-heo-dac-san,Thịt nạc vai Xào bơ tỏi lá quế đặc sản Hải Phòng
+967,ma1198-ca-dac-san,Cá basa tươi Chiên giòn kim chi phô mai đặc sản Hải Phòng
+967,ma1206-nam-dac-san,Nấm đùi gà Ram me chua cay đặc sản Hải Phòng
+967,ma1238-nam-dac-san,Nấm rơm & Nấm hương Xào bông cải xanh tỏi thơm đặc sản Hải Phòng
+967,ma1270-trung-dac-san,Trứng gà ta Xào sa tế ớt chuông đậm đà đặc sản Hải Phòng
+967,ma1302-bo-dac-san,Thịt bò Xào bơ tỏi lá quế đặc sản Hải Phòng
+967,ma1318-haisan-dac-san,Nghêu biển Chiên giòn kim chi phô mai đặc sản Hải Phòng
+967,ma1326-ca-dac-san,Cá kèo Ram me chua cay đặc sản Hải Phòng
+967,ma1358-ca-dac-san,Cá trê đồng Xào bông cải xanh tỏi thơm đặc sản Hải Phòng
+967,ma1390-luon-dac-san,Lươn đồng Xào sa tế ớt chuông đậm đà đặc sản Hải Phòng
+967,ma1422-chay-dac-san,Đậu hũ non Xào bơ tỏi lá quế đặc sản Hải Phòng
+967,ma1438-muc-dac-san,Mực ống Chiên giòn kim chi phô mai đặc sản Hải Phòng
+967,ma1446-ca-dac-san,Cá basa tươi Ram me chua cay đặc sản Hải Phòng
+967,ma1478-ca-dac-san,Cá diêu hồng Xào bông cải xanh tỏi thơm đặc sản Hải Phòng
+968,ma1063-vit-dac-san,Thịt vịt cỏ Chiên nước mắm tỏi ớt giòn rụm đặc sản Quảng Nam
+968,ma1183-heo-dac-san,Chân giò heo Chiên nước mắm tỏi ớt giòn rụm đặc sản Quảng Nam
+968,ma1303-bo-dac-san,Bắp bò Chiên nước mắm tỏi ớt giòn rụm đặc sản Quảng Nam
+968,ma1423-nam-dac-san,Nấm đùi gà Chiên nước mắm tỏi ớt giòn rụm đặc sản Quảng Nam
+969,ma1064-tom-dac-san,Tôm sú tươi Nướng muối ớt cay giòn đặc sản Hà Nội
+969,ma1184-ga-dac-san,Thịt gà ta Nướng muối ớt cay giòn đặc sản Hà Nội
+969,ma1304-heo-dac-san,Sườn non heo Nướng muối ớt cay giòn đặc sản Hà Nội
+969,ma1424-nam-dac-san,Nấm rơm & Nấm hương Nướng muối ớt cay giòn đặc sản Hà Nội
+970,ma1065-tom-dac-san,Tôm càng xanh Nướng mật ong óng vàng đặc sản Đà Nẵng
+970,ma1185-ga-dac-san,Cánh gà Nướng mật ong óng vàng đặc sản Đà Nẵng
+970,ma1305-heo-dac-san,Thịt ba chỉ Nướng mật ong óng vàng đặc sản Đà Nẵng
+970,ma1425-trung-dac-san,Trứng gà ta Nướng mật ong óng vàng đặc sản Đà Nẵng
+971,ma1066-muc-dac-san,Mực ống Lăn bột chiên xù giòn tan đặc sản Huế
+971,ma1186-ga-dac-san,Đùi gà Lăn bột chiên xù giòn tan đặc sản Huế
+971,ma1306-heo-dac-san,Thịt nạc vai Lăn bột chiên xù giòn tan đặc sản Huế
+971,ma1426-bo-dac-san,Thịt bò Lăn bột chiên xù giòn tan đặc sản Huế
+972,ma1067-muc-dac-san,Mực lá Nướng phô mai béo ngậy đặc sản Sài Gòn
+972,ma1187-vit-dac-san,Thịt vịt cỏ Nướng phô mai béo ngậy đặc sản Sài Gòn
+972,ma1307-heo-dac-san,Chân giò heo Nướng phô mai béo ngậy đặc sản Sài Gòn
+972,ma1427-bo-dac-san,Bắp bò Nướng phô mai béo ngậy đặc sản Sài Gòn
+973,ma1068-muc-dac-san,Bạch tuộc Áp chảo sốt bơ chanh đặc sản Cần Thơ
+973,ma1188-tom-dac-san,Tôm sú tươi Áp chảo sốt bơ chanh đặc sản Cần Thơ
+973,ma1308-ga-dac-san,Thịt gà ta Áp chảo sốt bơ chanh đặc sản Cần Thơ
+973,ma1428-heo-dac-san,Sườn non heo Áp chảo sốt bơ chanh đặc sản Cần Thơ
+974,ma1069-cua-dac-san,Cua biển Nấu canh chua dọc mùng thanh mát đặc sản Nha Trang
+974,ma1189-tom-dac-san,Tôm càng xanh Nấu canh chua dọc mùng thanh mát đặc sản Nha Trang
+974,ma1309-ga-dac-san,Cánh gà Nấu canh chua dọc mùng thanh mát đặc sản Nha Trang
+974,ma1429-heo-dac-san,Thịt ba chỉ Nấu canh chua dọc mùng thanh mát đặc sản Nha Trang
+975,ma1070-haisan-dac-san,Nghêu biển Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hải Phòng
+975,ma1190-muc-dac-san,Mực ống Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hải Phòng
+975,ma1310-ga-dac-san,Đùi gà Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hải Phòng
+975,ma1430-heo-dac-san,Thịt nạc vai Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Hải Phòng
+976,ma1071-oc-dac-san,Ốc bươu Nấu canh rau ngót thanh nhiệt đặc sản Quảng Nam
+976,ma1191-muc-dac-san,Mực lá Nấu canh rau ngót thanh nhiệt đặc sản Quảng Nam
+976,ma1311-vit-dac-san,Thịt vịt cỏ Nấu canh rau ngót thanh nhiệt đặc sản Quảng Nam
+976,ma1431-heo-dac-san,Chân giò heo Nấu canh rau ngót thanh nhiệt đặc sản Quảng Nam
+977,ma1072-cahoi-dac-san,Cá hồi Na Uy Hầm khoai tây cà rốt bổ dưỡng đặc sản Hà Nội
+977,ma1192-muc-dac-san,Bạch tuộc Hầm khoai tây cà rốt bổ dưỡng đặc sản Hà Nội
+977,ma1312-tom-dac-san,Tôm sú tươi Hầm khoai tây cà rốt bổ dưỡng đặc sản Hà Nội
+977,ma1432-ga-dac-san,Thịt gà ta Hầm khoai tây cà rốt bổ dưỡng đặc sản Hà Nội
+978,ma1073-ca-dac-san,Cá lóc đồng Nấu lẩu Thái chua cay đậm vị đặc sản Đà Nẵng
+978,ma1193-cua-dac-san,Cua biển Nấu lẩu Thái chua cay đậm vị đặc sản Đà Nẵng
+978,ma1313-tom-dac-san,Tôm càng xanh Nấu lẩu Thái chua cay đậm vị đặc sản Đà Nẵng
+978,ma1433-ga-dac-san,Cánh gà Nấu lẩu Thái chua cay đậm vị đặc sản Đà Nẵng
+979,ma1074-ca-dac-san,Cá basa tươi Hầm hạt sen táo đỏ an thần đặc sản Huế
+979,ma1194-haisan-dac-san,Nghêu biển Hầm hạt sen táo đỏ an thần đặc sản Huế
+979,ma1314-muc-dac-san,Mực ống Hầm hạt sen táo đỏ an thần đặc sản Huế
+979,ma1434-ga-dac-san,Đùi gà Hầm hạt sen táo đỏ an thần đặc sản Huế
+980,ma1075-ca-dac-san,Cá diêu hồng Hấp gừng hành thơm nức đặc sản Sài Gòn
+980,ma1195-oc-dac-san,Ốc bươu Hấp gừng hành thơm nức đặc sản Sài Gòn
+980,ma1315-muc-dac-san,Mực lá Hấp gừng hành thơm nức đặc sản Sài Gòn
+980,ma1435-vit-dac-san,Thịt vịt cỏ Hấp gừng hành thơm nức đặc sản Sài Gòn
+981,ma1076-ca-dac-san,Cá nục Hấp bia sả ớt ấm bụng đặc sản Cần Thơ
+981,ma1196-cahoi-dac-san,Cá hồi Na Uy Hấp bia sả ớt ấm bụng đặc sản Cần Thơ
+981,ma1316-muc-dac-san,Bạch tuộc Hấp bia sả ớt ấm bụng đặc sản Cần Thơ
+981,ma1436-tom-dac-san,Tôm sú tươi Hấp bia sả ớt ấm bụng đặc sản Cần Thơ
+982,ma1077-ca-dac-san,Cá thu Rang cơm giòn hạt dưa bò thơm đặc sản Nha Trang
+982,ma1197-ca-dac-san,Cá lóc đồng Rang cơm giòn hạt dưa bò thơm đặc sản Nha Trang
+982,ma1317-cua-dac-san,Cua biển Rang cơm giòn hạt dưa bò thơm đặc sản Nha Trang
+982,ma1437-tom-dac-san,Tôm càng xanh Rang cơm giòn hạt dưa bò thơm đặc sản Nha Trang
+983,ma1079-ca-dac-san,Cá trê đồng Hấp xôi dẻo nước cốt dừa đặc sản Quảng Nam
+983,ma1199-ca-dac-san,Cá diêu hồng Hấp xôi dẻo nước cốt dừa đặc sản Quảng Nam
+983,ma1319-oc-dac-san,Ốc bươu Hấp xôi dẻo nước cốt dừa đặc sản Quảng Nam
+983,ma1439-muc-dac-san,Mực lá Hấp xôi dẻo nước cốt dừa đặc sản Quảng Nam
+984,ma1080-luon-dac-san,Lươn đồng Kho tộ nước dừa đặc sản Hà Nội
+984,ma1200-ca-dac-san,Cá nục Kho tộ nước dừa đặc sản Hà Nội
+984,ma1320-cahoi-dac-san,Cá hồi Na Uy Kho tộ nước dừa đặc sản Hà Nội
+984,ma1440-muc-dac-san,Bạch tuộc Kho tộ nước dừa đặc sản Hà Nội
+985,ma1081-chay-dac-san,Đậu hũ non Kho tiêu gừng cay ấm đặc sản Đà Nẵng
+985,ma1201-ca-dac-san,Cá thu Kho tiêu gừng cay ấm đặc sản Đà Nẵng
+985,ma1321-ca-dac-san,Cá lóc đồng Kho tiêu gừng cay ấm đặc sản Đà Nẵng
+985,ma1441-cua-dac-san,Cua biển Kho tiêu gừng cay ấm đặc sản Đà Nẵng
+986,ma1082-nam-dac-san,Nấm đùi gà Kho sả ớt đậm vị đặc sản Huế
+986,ma1114-nam-dac-san,Nấm rơm & Nấm hương Kho thơm chua ngọt đặc sản Huế
+986,ma1202-ca-dac-san,Cá kèo Kho sả ớt đậm vị đặc sản Huế
+986,ma1234-ca-dac-san,Cá trê đồng Kho thơm chua ngọt đặc sản Huế
+986,ma1322-ca-dac-san,Cá basa tươi Kho sả ớt đậm vị đặc sản Huế
+986,ma1354-ca-dac-san,Cá diêu hồng Kho thơm chua ngọt đặc sản Huế
+986,ma1442-haisan-dac-san,Nghêu biển Kho sả ớt đậm vị đặc sản Huế
+986,ma1474-oc-dac-san,Ốc bươu Kho thơm chua ngọt đặc sản Huế
+987,ma1083-nam-dac-san,Nấm rơm & Nấm hương Kho riềng mẻ thơm nức đặc sản Sài Gòn
+987,ma1203-ca-dac-san,Cá trê đồng Kho riềng mẻ thơm nức đặc sản Sài Gòn
+987,ma1323-ca-dac-san,Cá diêu hồng Kho riềng mẻ thơm nức đặc sản Sài Gòn
+987,ma1443-oc-dac-san,Ốc bươu Kho riềng mẻ thơm nức đặc sản Sài Gòn
+988,ma1093-ga-dac-san,Đùi gà Chiên nước mắm tỏi ớt giòn rụm đặc sản Nha Trang
+988,ma1213-heo-dac-san,Thịt nạc vai Chiên nước mắm tỏi ớt giòn rụm đặc sản Nha Trang
+988,ma1333-bo-dac-san,Thịt bò Chiên nước mắm tỏi ớt giòn rụm đặc sản Nha Trang
+988,ma1453-chay-dac-san,Đậu hũ non Chiên nước mắm tỏi ớt giòn rụm đặc sản Nha Trang
+989,ma1094-vit-dac-san,Thịt vịt cỏ Nướng muối ớt cay giòn đặc sản Hải Phòng
+989,ma1214-heo-dac-san,Chân giò heo Nướng muối ớt cay giòn đặc sản Hải Phòng
+989,ma1334-bo-dac-san,Bắp bò Nướng muối ớt cay giòn đặc sản Hải Phòng
+989,ma1454-nam-dac-san,Nấm đùi gà Nướng muối ớt cay giòn đặc sản Hải Phòng
+990,ma1095-tom-dac-san,Tôm sú tươi Nướng mật ong óng vàng đặc sản Quảng Nam
+990,ma1215-ga-dac-san,Thịt gà ta Nướng mật ong óng vàng đặc sản Quảng Nam
+990,ma1335-heo-dac-san,Sườn non heo Nướng mật ong óng vàng đặc sản Quảng Nam
+990,ma1455-nam-dac-san,Nấm rơm & Nấm hương Nướng mật ong óng vàng đặc sản Quảng Nam
+991,ma1096-tom-dac-san,Tôm càng xanh Lăn bột chiên xù giòn tan đặc sản Hà Nội
+991,ma1216-ga-dac-san,Cánh gà Lăn bột chiên xù giòn tan đặc sản Hà Nội
+991,ma1336-heo-dac-san,Thịt ba chỉ Lăn bột chiên xù giòn tan đặc sản Hà Nội
+991,ma1456-trung-dac-san,Trứng gà ta Lăn bột chiên xù giòn tan đặc sản Hà Nội
+992,ma1097-muc-dac-san,Mực ống Nướng phô mai béo ngậy đặc sản Đà Nẵng
+992,ma1217-ga-dac-san,Đùi gà Nướng phô mai béo ngậy đặc sản Đà Nẵng
+992,ma1337-heo-dac-san,Thịt nạc vai Nướng phô mai béo ngậy đặc sản Đà Nẵng
+992,ma1457-bo-dac-san,Thịt bò Nướng phô mai béo ngậy đặc sản Đà Nẵng
+993,ma1098-muc-dac-san,Mực lá Áp chảo sốt bơ chanh đặc sản Huế
+993,ma1218-vit-dac-san,Thịt vịt cỏ Áp chảo sốt bơ chanh đặc sản Huế
+993,ma1338-heo-dac-san,Chân giò heo Áp chảo sốt bơ chanh đặc sản Huế
+993,ma1458-bo-dac-san,Bắp bò Áp chảo sốt bơ chanh đặc sản Huế
+994,ma1099-muc-dac-san,Bạch tuộc Nấu canh chua dọc mùng thanh mát đặc sản Sài Gòn
+994,ma1219-tom-dac-san,Tôm sú tươi Nấu canh chua dọc mùng thanh mát đặc sản Sài Gòn
+994,ma1339-ga-dac-san,Thịt gà ta Nấu canh chua dọc mùng thanh mát đặc sản Sài Gòn
+994,ma1459-heo-dac-san,Sườn non heo Nấu canh chua dọc mùng thanh mát đặc sản Sài Gòn
+995,ma1100-cua-dac-san,Cua biển Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Cần Thơ
+995,ma1220-tom-dac-san,Tôm càng xanh Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Cần Thơ
+995,ma1340-ga-dac-san,Cánh gà Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Cần Thơ
+995,ma1460-heo-dac-san,Thịt ba chỉ Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Cần Thơ
+996,ma1101-haisan-dac-san,Nghêu biển Nấu canh rau ngót thanh nhiệt đặc sản Nha Trang
+996,ma1221-muc-dac-san,Mực ống Nấu canh rau ngót thanh nhiệt đặc sản Nha Trang
+996,ma1341-ga-dac-san,Đùi gà Nấu canh rau ngót thanh nhiệt đặc sản Nha Trang
+996,ma1461-heo-dac-san,Thịt nạc vai Nấu canh rau ngót thanh nhiệt đặc sản Nha Trang
+997,ma1102-oc-dac-san,Ốc bươu Hầm khoai tây cà rốt bổ dưỡng đặc sản Hải Phòng
+997,ma1222-muc-dac-san,Mực lá Hầm khoai tây cà rốt bổ dưỡng đặc sản Hải Phòng
+997,ma1342-vit-dac-san,Thịt vịt cỏ Hầm khoai tây cà rốt bổ dưỡng đặc sản Hải Phòng
+997,ma1462-heo-dac-san,Chân giò heo Hầm khoai tây cà rốt bổ dưỡng đặc sản Hải Phòng
+998,ma1103-cahoi-dac-san,Cá hồi Na Uy Nấu lẩu Thái chua cay đậm vị đặc sản Quảng Nam
+998,ma1223-muc-dac-san,Bạch tuộc Nấu lẩu Thái chua cay đậm vị đặc sản Quảng Nam
+998,ma1343-tom-dac-san,Tôm sú tươi Nấu lẩu Thái chua cay đậm vị đặc sản Quảng Nam
+998,ma1463-ga-dac-san,Thịt gà ta Nấu lẩu Thái chua cay đậm vị đặc sản Quảng Nam
+999,ma1104-ca-dac-san,Cá lóc đồng Hầm hạt sen táo đỏ an thần đặc sản Hà Nội
+999,ma1224-cua-dac-san,Cua biển Hầm hạt sen táo đỏ an thần đặc sản Hà Nội
+999,ma1344-tom-dac-san,Tôm càng xanh Hầm hạt sen táo đỏ an thần đặc sản Hà Nội
+999,ma1464-ga-dac-san,Cánh gà Hầm hạt sen táo đỏ an thần đặc sản Hà Nội
+1000,ma1105-ca-dac-san,Cá basa tươi Hấp gừng hành thơm nức đặc sản Đà Nẵng
+1000,ma1225-haisan-dac-san,Nghêu biển Hấp gừng hành thơm nức đặc sản Đà Nẵng
+1000,ma1345-muc-dac-san,Mực ống Hấp gừng hành thơm nức đặc sản Đà Nẵng
+1000,ma1465-ga-dac-san,Đùi gà Hấp gừng hành thơm nức đặc sản Đà Nẵng
+1001,ma1106-ca-dac-san,Cá diêu hồng Hấp bia sả ớt ấm bụng đặc sản Huế
+1001,ma1226-oc-dac-san,Ốc bươu Hấp bia sả ớt ấm bụng đặc sản Huế
+1001,ma1346-muc-dac-san,Mực lá Hấp bia sả ớt ấm bụng đặc sản Huế
+1001,ma1466-vit-dac-san,Thịt vịt cỏ Hấp bia sả ớt ấm bụng đặc sản Huế
+1002,ma1107-ca-dac-san,Cá nục Rang cơm giòn hạt dưa bò thơm đặc sản Sài Gòn
+1002,ma1227-cahoi-dac-san,Cá hồi Na Uy Rang cơm giòn hạt dưa bò thơm đặc sản Sài Gòn
+1002,ma1347-muc-dac-san,Bạch tuộc Rang cơm giòn hạt dưa bò thơm đặc sản Sài Gòn
+1002,ma1467-tom-dac-san,Tôm sú tươi Rang cơm giòn hạt dưa bò thơm đặc sản Sài Gòn
+1003,ma1109-ca-dac-san,Cá kèo Hấp xôi dẻo nước cốt dừa đặc sản Nha Trang
+1003,ma1229-ca-dac-san,Cá basa tươi Hấp xôi dẻo nước cốt dừa đặc sản Nha Trang
+1003,ma1349-haisan-dac-san,Nghêu biển Hấp xôi dẻo nước cốt dừa đặc sản Nha Trang
+1003,ma1469-muc-dac-san,Mực ống Hấp xôi dẻo nước cốt dừa đặc sản Nha Trang
+1004,ma1110-ca-dac-san,Cá trê đồng Kho tộ nước dừa đặc sản Hải Phòng
+1004,ma1230-ca-dac-san,Cá diêu hồng Kho tộ nước dừa đặc sản Hải Phòng
+1004,ma1350-oc-dac-san,Ốc bươu Kho tộ nước dừa đặc sản Hải Phòng
+1004,ma1470-muc-dac-san,Mực lá Kho tộ nước dừa đặc sản Hải Phòng
+1005,ma1111-luon-dac-san,Lươn đồng Kho tiêu gừng cay ấm đặc sản Quảng Nam
+1005,ma1231-ca-dac-san,Cá nục Kho tiêu gừng cay ấm đặc sản Quảng Nam
+1005,ma1351-cahoi-dac-san,Cá hồi Na Uy Kho tiêu gừng cay ấm đặc sản Quảng Nam
+1005,ma1471-muc-dac-san,Bạch tuộc Kho tiêu gừng cay ấm đặc sản Quảng Nam
+1006,ma1112-chay-dac-san,Đậu hũ non Kho sả ớt đậm vị đặc sản Hà Nội
+1006,ma1144-nam-dac-san,Nấm đùi gà Kho thơm chua ngọt đặc sản Hà Nội
+1006,ma1232-ca-dac-san,Cá thu Kho sả ớt đậm vị đặc sản Hà Nội
+1006,ma1264-ca-dac-san,Cá kèo Kho thơm chua ngọt đặc sản Hà Nội
+1006,ma1352-ca-dac-san,Cá lóc đồng Kho sả ớt đậm vị đặc sản Hà Nội
+1006,ma1384-ca-dac-san,Cá basa tươi Kho thơm chua ngọt đặc sản Hà Nội
+1006,ma1472-cua-dac-san,Cua biển Kho sả ớt đậm vị đặc sản Hà Nội
+1007,ma1113-nam-dac-san,Nấm đùi gà Kho riềng mẻ thơm nức đặc sản Đà Nẵng
+1007,ma1233-ca-dac-san,Cá kèo Kho riềng mẻ thơm nức đặc sản Đà Nẵng
+1007,ma1353-ca-dac-san,Cá basa tươi Kho riềng mẻ thơm nức đặc sản Đà Nẵng
+1007,ma1473-haisan-dac-san,Nghêu biển Kho riềng mẻ thơm nức đặc sản Đà Nẵng
+1008,ma1123-ga-dac-san,Cánh gà Chiên nước mắm tỏi ớt giòn rụm đặc sản Sài Gòn
+1008,ma1243-heo-dac-san,Thịt ba chỉ Chiên nước mắm tỏi ớt giòn rụm đặc sản Sài Gòn
+1008,ma1363-trung-dac-san,Trứng gà ta Chiên nước mắm tỏi ớt giòn rụm đặc sản Sài Gòn
+1008,ma1483-luon-dac-san,Lươn đồng Chiên nước mắm tỏi ớt giòn rụm đặc sản Sài Gòn
+1009,ma1124-ga-dac-san,Đùi gà Nướng muối ớt cay giòn đặc sản Cần Thơ
+1009,ma1244-heo-dac-san,Thịt nạc vai Nướng muối ớt cay giòn đặc sản Cần Thơ
+1009,ma1364-bo-dac-san,Thịt bò Nướng muối ớt cay giòn đặc sản Cần Thơ
+1009,ma1484-chay-dac-san,Đậu hũ non Nướng muối ớt cay giòn đặc sản Cần Thơ
+1010,ma1125-vit-dac-san,Thịt vịt cỏ Nướng mật ong óng vàng đặc sản Nha Trang
+1010,ma1245-heo-dac-san,Chân giò heo Nướng mật ong óng vàng đặc sản Nha Trang
+1010,ma1365-bo-dac-san,Bắp bò Nướng mật ong óng vàng đặc sản Nha Trang
+1010,ma1485-nam-dac-san,Nấm đùi gà Nướng mật ong óng vàng đặc sản Nha Trang
+1011,ma1126-tom-dac-san,Tôm sú tươi Lăn bột chiên xù giòn tan đặc sản Hải Phòng
+1011,ma1246-ga-dac-san,Thịt gà ta Lăn bột chiên xù giòn tan đặc sản Hải Phòng
+1011,ma1366-heo-dac-san,Sườn non heo Lăn bột chiên xù giòn tan đặc sản Hải Phòng
+1011,ma1486-nam-dac-san,Nấm rơm & Nấm hương Lăn bột chiên xù giòn tan đặc sản Hải Phòng
+1012,ma1127-tom-dac-san,Tôm càng xanh Nướng phô mai béo ngậy đặc sản Quảng Nam
+1012,ma1247-ga-dac-san,Cánh gà Nướng phô mai béo ngậy đặc sản Quảng Nam
+1012,ma1367-heo-dac-san,Thịt ba chỉ Nướng phô mai béo ngậy đặc sản Quảng Nam
+1012,ma1487-trung-dac-san,Trứng gà ta Nướng phô mai béo ngậy đặc sản Quảng Nam
+1013,ma1128-muc-dac-san,Mực ống Áp chảo sốt bơ chanh đặc sản Hà Nội
+1013,ma1248-ga-dac-san,Đùi gà Áp chảo sốt bơ chanh đặc sản Hà Nội
+1013,ma1368-heo-dac-san,Thịt nạc vai Áp chảo sốt bơ chanh đặc sản Hà Nội
+1013,ma1488-bo-dac-san,Thịt bò Áp chảo sốt bơ chanh đặc sản Hà Nội
+1014,ma1129-muc-dac-san,Mực lá Nấu canh chua dọc mùng thanh mát đặc sản Đà Nẵng
+1014,ma1249-vit-dac-san,Thịt vịt cỏ Nấu canh chua dọc mùng thanh mát đặc sản Đà Nẵng
+1014,ma1369-heo-dac-san,Chân giò heo Nấu canh chua dọc mùng thanh mát đặc sản Đà Nẵng
+1014,ma1489-bo-dac-san,Bắp bò Nấu canh chua dọc mùng thanh mát đặc sản Đà Nẵng
+1015,ma1130-muc-dac-san,Bạch tuộc Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Huế
+1015,ma1250-tom-dac-san,Tôm sú tươi Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Huế
+1015,ma1370-ga-dac-san,Thịt gà ta Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Huế
+1015,ma1490-heo-dac-san,Sườn non heo Nấu canh bí đỏ đậu phộng ngọt bùi đặc sản Huế
+1016,ma1131-cua-dac-san,Cua biển Nấu canh rau ngót thanh nhiệt đặc sản Sài Gòn
+1016,ma1251-tom-dac-san,Tôm càng xanh Nấu canh rau ngót thanh nhiệt đặc sản Sài Gòn
+1016,ma1371-ga-dac-san,Cánh gà Nấu canh rau ngót thanh nhiệt đặc sản Sài Gòn
+1016,ma1491-heo-dac-san,Thịt ba chỉ Nấu canh rau ngót thanh nhiệt đặc sản Sài Gòn
+1017,ma1132-haisan-dac-san,Nghêu biển Hầm khoai tây cà rốt bổ dưỡng đặc sản Cần Thơ
+1017,ma1252-muc-dac-san,Mực ống Hầm khoai tây cà rốt bổ dưỡng đặc sản Cần Thơ
+1017,ma1372-ga-dac-san,Đùi gà Hầm khoai tây cà rốt bổ dưỡng đặc sản Cần Thơ
+1017,ma1492-heo-dac-san,Thịt nạc vai Hầm khoai tây cà rốt bổ dưỡng đặc sản Cần Thơ
+1018,ma1133-oc-dac-san,Ốc bươu Nấu lẩu Thái chua cay đậm vị đặc sản Nha Trang
+1018,ma1253-muc-dac-san,Mực lá Nấu lẩu Thái chua cay đậm vị đặc sản Nha Trang
+1018,ma1373-vit-dac-san,Thịt vịt cỏ Nấu lẩu Thái chua cay đậm vị đặc sản Nha Trang
+1018,ma1493-heo-dac-san,Chân giò heo Nấu lẩu Thái chua cay đậm vị đặc sản Nha Trang
+1019,ma1134-cahoi-dac-san,Cá hồi Na Uy Hầm hạt sen táo đỏ an thần đặc sản Hải Phòng
+1019,ma1254-muc-dac-san,Bạch tuộc Hầm hạt sen táo đỏ an thần đặc sản Hải Phòng
+1019,ma1374-tom-dac-san,Tôm sú tươi Hầm hạt sen táo đỏ an thần đặc sản Hải Phòng
+1019,ma1494-ga-dac-san,Thịt gà ta Hầm hạt sen táo đỏ an thần đặc sản Hải Phòng
+1020,ma1135-ca-dac-san,Cá lóc đồng Hấp gừng hành thơm nức đặc sản Quảng Nam
+1020,ma1255-cua-dac-san,Cua biển Hấp gừng hành thơm nức đặc sản Quảng Nam
+1020,ma1375-tom-dac-san,Tôm càng xanh Hấp gừng hành thơm nức đặc sản Quảng Nam
+1020,ma1495-ga-dac-san,Cánh gà Hấp gừng hành thơm nức đặc sản Quảng Nam
+1021,ma1136-ca-dac-san,Cá basa tươi Hấp bia sả ớt ấm bụng đặc sản Hà Nội
+1021,ma1256-haisan-dac-san,Nghêu biển Hấp bia sả ớt ấm bụng đặc sản Hà Nội
+1021,ma1376-muc-dac-san,Mực ống Hấp bia sả ớt ấm bụng đặc sản Hà Nội
+1021,ma1496-ga-dac-san,Đùi gà Hấp bia sả ớt ấm bụng đặc sản Hà Nội
+1022,ma1137-ca-dac-san,Cá diêu hồng Rang cơm giòn hạt dưa bò thơm đặc sản Đà Nẵng
+1022,ma1257-oc-dac-san,Ốc bươu Rang cơm giòn hạt dưa bò thơm đặc sản Đà Nẵng
+1022,ma1377-muc-dac-san,Mực lá Rang cơm giòn hạt dưa bò thơm đặc sản Đà Nẵng
+1022,ma1497-vit-dac-san,Thịt vịt cỏ Rang cơm giòn hạt dưa bò thơm đặc sản Đà Nẵng
+1023,ma1139-ca-dac-san,Cá thu Hấp xôi dẻo nước cốt dừa đặc sản Sài Gòn
+1023,ma1259-ca-dac-san,Cá lóc đồng Hấp xôi dẻo nước cốt dừa đặc sản Sài Gòn
+1023,ma1379-cua-dac-san,Cua biển Hấp xôi dẻo nước cốt dừa đặc sản Sài Gòn
+1023,ma1499-tom-dac-san,Tôm càng xanh Hấp xôi dẻo nước cốt dừa đặc sản Sài Gòn
+1024,ma1140-ca-dac-san,Cá kèo Kho tộ nước dừa đặc sản Cần Thơ
+1024,ma1260-ca-dac-san,Cá basa tươi Kho tộ nước dừa đặc sản Cần Thơ
+1024,ma1380-haisan-dac-san,Nghêu biển Kho tộ nước dừa đặc sản Cần Thơ
+1024,ma1500-muc-dac-san,Mực ống Kho tộ nước dừa đặc sản Cần Thơ
+1025,ma1141-ca-dac-san,Cá trê đồng Kho tiêu gừng cay ấm đặc sản Nha Trang
+1025,ma1261-ca-dac-san,Cá diêu hồng Kho tiêu gừng cay ấm đặc sản Nha Trang
+1025,ma1381-oc-dac-san,Ốc bươu Kho tiêu gừng cay ấm đặc sản Nha Trang
+1026,ma1143-chay-dac-san,Đậu hũ non Kho riềng mẻ thơm nức đặc sản Quảng Nam
+1026,ma1263-ca-dac-san,Cá thu Kho riềng mẻ thơm nức đặc sản Quảng Nam
+1026,ma1383-ca-dac-san,Cá lóc đồng Kho riềng mẻ thơm nức đặc sản Quảng Nam

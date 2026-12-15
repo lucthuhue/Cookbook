@@ -1,0 +1,127 @@
+[
+  {
+    "id": "ma2333-nom-rau-muong-chay",
+    "code": "MA2333",
+    "title": "Nộm rau muống chay",
+    "category": "mon-chay",
+    "categoryName": "Món Chay Thanh Tịnh",
+    "cuisine": "vietnam",
+    "cuisineName": "Ẩm Thực Toàn quốc",
+    "difficulty": "Trung bình",
+    "difficultyLevel": "medium",
+    "prepTime": 15,
+    "cookTime": 35,
+    "defaultServings": 4,
+    "device": "Bếp gas / Chảo chống dính",
+    "deviceName": "Chảo chống dính",
+    "rating": 5,
+    "ratingCount": 133,
+    "image": "https://img-global.cpcdn.com/recipes/fbfdda916c577528/120x160f0.5_0.5_1.0q50/n%E1%BB%99m-rau-mu%E1%BB%91ng-chay-recipe-main-photo.jpg",
+    "description": "Món ngon 'Nộm rau muống chay' do chủ bếp QUÂN NGUYỄN chia sẻ trên Cookpad Việt Nam.",
+    "ingredients": [
+      {
+        "name": "rau muống",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "nấm hải sản",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "chả lụa chay",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "cà rốt",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "mè trắng",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "rau răm",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "chanh",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "Nước mắm chay",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "Đường",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "chanh",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      },
+      {
+        "name": "ớt",
+        "amount": 1,
+        "unit": "phần",
+        "note": ""
+      }
+    ],
+    "steps": [
+      {
+        "step": 1,
+        "title": "Sơ chế các nguyên liệu",
+        "desc": "rau muống, nấm hải sản, chả lụa chay, cà rốt.",
+        "instruction": "rau muống, nấm hải sản, chả lụa chay, cà rốt."
+      },
+      {
+        "step": 2,
+        "title": "Bước 2",
+        "desc": "Nấu và nêm nếm gia vị vừa miệng theo khẩu vị gia đình.",
+        "instruction": "Nấu và nêm nếm gia vị vừa miệng theo khẩu vị gia đình."
+      },
+      {
+        "step": 3,
+        "title": "Bước 3",
+        "desc": "Trình bày ra đĩa hoặc tô, dùng nóng cùng cơm trắng.",
+        "instruction": "Trình bày ra đĩa hoặc tô, dùng nóng cùng cơm trắng."
+      }
+    ],
+    "tips": [
+      "Sơ chế nguyên liệu tươi sạch và nêm nếm gia vị vừa miệng theo khẩu vị gia đình.",
+      "Kiểm soát ngọn lửa vừa phải giúp món Nộm rau muống chay ngấm trọn vị đậm đà."
+    ],
+    "nutrition": {
+      "calories": 428,
+      "protein": 20,
+      "carbs": 19,
+      "fat": 14
+    },
+    "tags": [
+      "Món Chay Thanh Tịnh",
+      "Chảo chống dính",
+      "món ngon mỗi ngày",
+      "chuẩn vị việt"
+    ],
+    "source": "Cookpad (QUÂN NGUYỄN)"
+  }
+]
