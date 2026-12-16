@@ -138,3 +138,54 @@ body {
     background: none !important;
   }
 }
+
+/* Compact responsive header: keep all controls within the viewport. */
+#header-row { min-height: 64px; gap: 12px; }
+#header-brand img { height: 36px; width: 36px; }
+#header-brand .font-title { font-size: 20px; }
+#header-brand p, #header-brand .font-title + span { display: none; }
+#header-actions { gap: 8px; min-width: 0; }
+#main-tab-nav { gap: 2px; padding: 4px; }
+#main-tab-nav .main-tab-btn { padding: 8px 10px; gap: 5px; font-size: 12px; }
+#header-actions > button { padding: 8px 10px; flex-shrink: 0; }
+#mobile-nav { gap: 6px; }
+#mobile-nav button { min-width: 0; text-align: center; }
+@media (min-width: 1024px) and (max-width: 1199px) {
+  #main-tab-nav { display: none; }
+  #mobile-nav { display: flex; }
+}
+@media (max-width: 480px) {
+  #header-row { min-height: 58px; gap: 6px; }
+  #header-brand { gap: 4px; }
+  #header-brand img { display: none; }
+  #header-brand .font-title { font-size: 18px; }
+  #header-actions { gap: 5px; }
+  #header-actions > button { padding: 7px; }
+  #mobile-nav { font-size: 10px; gap: 3px; }
+}
+
+/* Responsive account and tablet navigation */
+#account-methods button[aria-pressed="true"] { background: #d9653b; color: white; border-color: #d9653b; }
+#tab-account input { font-size: 16px; min-width: 0; }
+#tab-account button { min-height: 44px; }
+#tab-account button:disabled { opacity: .55; }
+#account-status, #account-message { overflow-wrap: anywhere; }
+@media (max-width: 1366px) {
+  #main-tab-nav { display: none; }
+  #mobile-nav { display: flex; }
+  #mobile-nav button { flex: 1; min-height: 44px; }
+}
+@media (max-width: 600px) {
+  #tab-account > div { padding: 16px; margin: 0 8px; }
+  #mobile-nav { flex-wrap: wrap; }
+  #mobile-nav button { flex: 1 0 30%; }
+}
+/* Account stays visible; navigation gets its own row when space is limited. */
+#header-row {display:flex; align-items:center; justify-content:space-between; width:100%;}
+#header-actions {display:flex; align-items:center; margin-left:auto; flex:0 1 auto; min-width:0;}
+#account-nav {display:inline-flex !important; align-items:center; flex:none; white-space:nowrap; color:var(--primary); border:1px solid var(--primary); border-radius:10px; padding:8px 10px; font-weight:700; font-size:12px; background:var(--card-bg);}
+#account-nav-label {display:inline !important;}
+.tab-content.hidden {display:none !important;}
+#tab-account .hidden {display:none !important;}
+@media(max-width:1500px){#main-tab-nav{display:none !important;} #mobile-nav{display:flex !important;}}
+@media(max-width:480px){#header-row{gap:4px;} #header-actions{gap:4px;} #open-add-modal-btn span{display:none;} #account-nav{padding:7px;}}
