@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CookBook - Vào Bếp Nấu Ăn Ngon Mỗi Ngày Chuẩn Chuyên Gia</title>
-  <meta name="description" content="CookBook - Cẩm nang công thức nấu ăn ngon mỗi ngày, mẹo vặt vào bếp, cách dùng nồi chiên không dầu, ước tính chi phí và gợi ý món từ tủ lạnh thông minh.">
+  <meta name="description" content="CookBook - Cẩm nang công thức nấu ăn ngon mỗi ngày, mẹo vặt vào bếp, cách dùng nồi chiên không dầu, ước tính chi phí.">
   <link rel="icon" type="image/jpeg" href="assets/cookbook-logo.jpg">
 
   <!-- Google Fonts: Montserrat & Be Vietnam Pro -->
@@ -40,17 +40,17 @@
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=fix2">
 </head>
 <body class="min-h-screen flex flex-col bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-600 selection:text-white">
 
   <!-- Header / Navigation -->
-  <header class="sticky top-0 z-40 glass-nav transition-colors">
-    <div class="w-full px-4 sm:px-6 lg:px-8 xl:px-12">
-      <div class="flex items-center justify-between h-20 w-full gap-4">
+  <header class="sticky top-0 z-40 glass-nav transition-colors" id="site-header">
+    <div class="w-full px-4 sm:px-6">
+      <div class="flex items-center justify-between w-full gap-3" id="header-row">
         
         <!-- Logo with CookBook Branding - KÉO HẾT BÊN TRÁI -->
-        <a href="#" onclick="switchMainTab('home'); return false;" class="flex items-center gap-3 group flex-shrink-0">
+        <a href="#" onclick="switchMainTab('home'); return false;" class="flex items-center gap-2 group flex-shrink-0" id="header-brand">
           <img src="assets/cookbook-logo.jpg" alt="CookBook Logo" class="h-12 w-auto object-contain rounded-xl shadow-md border border-slate-200 dark:border-slate-700 group-hover:scale-105 transition-transform duration-200" onerror="this.onerror=null; this.src='assets/cookbook-logo.jpg';">
           <div>
             <div class="flex items-center gap-2">
@@ -62,8 +62,8 @@
         </a>
 
         <!-- CÁC MỤC MÓN & ĐĂNG MÓN - KÉO ĐẾN HẾT BÊN PHẢI -->
-        <div class="flex items-center gap-2.5 sm:gap-3.5 ml-auto flex-shrink-0">
-          <!-- Main Navigation Tabs (Món Ngon Mỗi Ngày, Thiết Bị, Mẹo Vặt, Tủ Lạnh, Sổ Tay) -->
+        <div class="flex items-center gap-2 ml-auto" id="header-actions">
+          <!-- Main Navigation Tabs (Món ngon, Thiết bị, Mẹo vào bếp, Vùng miền, Sổ tay) -->
           <nav class="hidden lg:flex items-center gap-1 bg-slate-100 dark:bg-slate-800/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-700/60 flex-nowrap whitespace-nowrap overflow-x-auto no-scrollbar" id="main-tab-nav">
             <button onclick="switchMainTab('home')" class="main-tab-btn active px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-white bg-orange-600 shadow-sm shadow-orange-600/30 whitespace-nowrap flex-shrink-0" data-tab="home">
               <i data-lucide="home" class="w-4 h-4"></i>
@@ -71,19 +71,19 @@
             </button>
             <button onclick="switchMainTab('categories')" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0" data-tab="categories">
               <i data-lucide="utensils" class="w-4 h-4"></i>
-              <span>Món Ngon Mỗi Ngày</span>
+              <span>Món ngon</span>
             </button>
             <button onclick="switchMainTab('devices')" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0" data-tab="devices">
               <i data-lucide="cpu" class="w-4 h-4"></i>
-              <span>Nấu Cùng Thiết Bị</span>
+              <span>Thiết bị</span>
             </button>
             <button onclick="switchMainTab('tips')" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0" data-tab="tips">
               <i data-lucide="lightbulb" class="w-4 h-4"></i>
-              <span>Mẹo Vào Bếp</span>
+              <span>Mẹo vào bếp</span>
             </button>
-            <button onclick="switchMainTab('fridge')" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0" data-tab="fridge">
-              <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span>Tủ Lạnh</span>
+            <button onclick="switchMainTab('regions')" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0" data-tab="regions">
+              <i data-lucide="map" class="w-4 h-4"></i>
+              <span>Vùng miền</span>
             </button>
             <button onclick="switchMainTab('profile')" class="main-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold transition-all flex items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-orange-600 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 whitespace-nowrap flex-shrink-0" data-tab="profile">
               <i data-lucide="bookmark" class="w-4 h-4"></i>
@@ -103,13 +103,18 @@
             <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
             <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
           </button>
+          <!-- Tài khoản: nút cuối cùng bên phải thanh điều hướng -->
+          <button id="account-nav" onclick="openCookbookAccount()" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2.5 rounded-xl border border-orange-300 text-orange-600 dark:text-orange-400 hover:bg-orange-50 dark:hover:bg-slate-800 font-bold text-xs whitespace-nowrap flex-shrink-0" title="Đăng nhập / Tài khoản">
+            <i data-lucide="user-circle" class="w-4 h-4"></i>
+            <span id="account-nav-label">Đăng nhập</span>
+          </button>
         </div>
 
       </div>
     </div>
 
     <!-- Mobile Nav Bar -->
-    <div class="lg:hidden flex items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 py-2 px-2 text-[11px] font-bold">
+    <div id="mobile-nav" class="lg:hidden flex items-center justify-around border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 py-2 px-2 text-[11px] font-bold">
       <button onclick="switchMainTab('home')" class="mobile-tab-btn active flex flex-col items-center gap-1 text-orange-600" data-tab="home">
         <i data-lucide="home" class="w-4 h-4"></i>
         <span>Trang Chủ</span>
@@ -126,9 +131,9 @@
         <i data-lucide="lightbulb" class="w-4 h-4"></i>
         <span>Mẹo Vặt</span>
       </button>
-      <button onclick="switchMainTab('fridge')" class="mobile-tab-btn flex flex-col items-center gap-1 text-slate-500" data-tab="fridge">
-        <i data-lucide="sparkles" class="w-4 h-4"></i>
-        <span>Tủ Lạnh</span>
+      <button onclick="switchMainTab('regions')" class="mobile-tab-btn flex flex-col items-center gap-1 text-slate-500" data-tab="regions">
+        <i data-lucide="map" class="w-4 h-4"></i>
+        <span>Vùng miền</span>
       </button>
       <button onclick="switchMainTab('profile')" class="mobile-tab-btn flex flex-col items-center gap-1 text-slate-500" data-tab="profile">
         <i data-lucide="bookmark" class="w-4 h-4"></i>
@@ -524,106 +529,10 @@
   </section>
 
   <!-- ================= TAB 5: TỦ LẠNH THÔNG MINH (FRIDGE) ================= -->
-  <section id="tab-fridge" class="tab-content hidden flex-1 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <!-- Intro Card (Sạch đẹp, độ tương phản cao, không bao giờ mất chữ) -->
-      <div class="p-6 sm:p-10 rounded-3xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 mb-8 shadow-sm">
-        <div class="max-w-3xl">
-          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-100 text-orange-800 dark:bg-orange-950/80 dark:text-orange-300 dark:border dark:border-orange-800/50 text-xs font-bold mb-3">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-orange-600 dark:text-orange-400"></i>
-            <span>GỢI Ý MÓN ĂN THÔNG MINH</span>
-          </div>
-          <h2 class="font-title text-2xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">
-            Tủ Lạnh Nhà Bạn Đang Có Gì Hôm Nay?
-          </h2>
-          <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">
-            Chỉ cần bấm chọn các nguyên liệu có sẵn trong nhà. CookBook sẽ phân tích và xếp hạng chính xác những món ăn bạn <strong class="text-orange-600 dark:text-orange-400 font-bold">có thể nấu được ngay lập tức</strong> mà không cần đi chợ mua thêm!
-          </p>
-        </div>
+  
 
-        <!-- Ingredient Quick-Pick Matrix -->
-        <div class="mt-8 space-y-4">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
-              Chọn nguyên liệu sẵn có (Bấm để chọn/bỏ):
-            </span>
-            <button id="clear-fridge-btn" class="text-xs text-orange-600 hover:text-orange-700 dark:text-orange-400 dark:hover:text-orange-300 font-bold underline">
-              Bỏ chọn tất cả
-            </button>
-          </div>
-
-          <!-- Buttons Group -->
-          <div class="flex flex-wrap gap-2" id="fridge-ingredients-selector">
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Thịt ba chỉ">
-              🥩 Thịt ba chỉ heo
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Thịt bò">
-              🥩 Thịt bò
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Cánh gà">
-              🍗 Cánh gà / Thịt gà
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Cá lóc">
-              🐟 Cá lóc / Cá chẽm
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Trứng">
-              🥚 Trứng vịt / Trứng gà
-            </button>
-            
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Cà chua">
-              🍅 Cà chua
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Đậu bắp">
-              🥒 Đậu bắp / Bạc hà
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Dứa">
-              🍍 Dứa (thơm)
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Măng cụt">
-              🍇 Măng cụt
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Đậu xanh">
-              🌱 Đậu xanh / Nha đam
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Tỏi">
-              🧄 Tỏi / Gừng / Hành
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Tôm">
-              🦐 Tôm tươi
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Nấm">
-              🍄 Nấm rơm / Mộc nhĩ
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Chuối">
-              🍌 Chuối / Xoài
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Nước dừa">
-              🥥 Nước dừa xiêm
-            </button>
-            <button class="fridge-item-btn px-3.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 transition-all flex items-center gap-1.5" data-ing="Mì Spaghetti">
-              🍝 Mì Ý Spaghetti
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="flex items-center justify-between mb-6">
-        <div>
-          <h3 class="font-title text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
-            <i data-lucide="check-check" class="w-5 h-5 text-emerald-500"></i>
-            <span>Kết Quả Gợi Ý Món Ăn Phù Hợp</span>
-          </h3>
-          <p id="fridge-results-summary" class="text-xs text-slate-500 mt-0.5">Đã chọn 0 nguyên liệu. Hãy chọn nguyên liệu ở trên để xem món nấu được.</p>
-        </div>
-      </div>
-
-      <div id="fridge-recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Rendered by app.js -->
-      </div>
-    </div>
-  </section>
-
+<section id="tab-regions" class="tab-content hidden flex-1 py-8"><div class="max-w-7xl mx-auto px-4"><h2 class="font-title text-3xl font-bold">Khám phá ẩm thực Việt Nam</h2><p class="my-3 text-slate-500">Hương vị và văn hóa ẩm thực theo từng vùng.</p><div class="flex flex-wrap gap-2 my-5" id="region-buttons"></div><p id="region-intro" class="mb-5"></p><div id="region-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div></section>
+<section id="tab-account" class="tab-content hidden flex-1 py-8"><div class="max-w-md mx-auto p-6 rounded-3xl border border-slate-200 dark:border-slate-700"><h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4"></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><button id="account-logout" class="hidden text-orange-600 underline">Đăng xuất</button><p id="account-message" role="status" class="my-3 text-sm"></p><p class="text-xs text-slate-500">Tài khoản xác thực qua Supabase. Món yêu thích vẫn lưu trên thiết bị.</p></div></section>
   <!-- ================= TAB 6: SỔ TAY CỦA TÔI (PROFILE) ================= -->
   <section id="tab-profile" class="tab-content hidden flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1081,7 +990,6 @@
           <button onclick="switchMainTab('categories')" class="hover:text-[#ea580c]">Món Ngon</button>
           <button onclick="switchMainTab('devices')" class="hover:text-[#ea580c]">Thiết Bị</button>
           <button onclick="switchMainTab('tips')" class="hover:text-[#ea580c]">Mẹo Vào Bếp</button>
-          <button onclick="switchMainTab('fridge')" class="hover:text-[#ea580c]">Tủ Lạnh</button>
         </div>
       </div>
 
@@ -1098,7 +1006,11 @@
 
   <!-- Scripts -->
   <script src="recipes.js"></script>
-  <script src="app.js"></script>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="auth-config.js"></script>
+  <script src="regional-account.js?v=fix2"></script>
+  <script src="app.js?v=fix2"></script>
 
   
 
