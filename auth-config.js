@@ -1,6 +1,5 @@
-// Điền Project URL và Publishable Key của Supabase để bật đăng nhập thật.
-// KHÔNG đưa service_role, secret key hoặc mật khẩu SMTP vào file công khai.
+// Supabase public client configuration. Never include secret or service_role keys.
 window.COOKBOOK_AUTH_CONFIG = {
-  url: "",
-  key: ""
+  url: "https://jkzrvnyytifwmktzkzso.supabase.co",
+  key: "sb_publishable_GIhiGVdioMWFC4TxCGGJNg_4sVAcoUS"
 };
