@@ -94,7 +94,7 @@ function playTimerChime() {
 // Storage Helpers
 function getFavorites() {
   try {
-    const data = localStorage.getItem('cookbook_favorites');
+    const data = localStorage.getItem(accountKey('cookbook_favorites'));
     return data ? JSON.parse(data) : [];
   } catch (e) {
     return [];
@@ -102,7 +102,7 @@ function getFavorites() {
 }
 
 function saveFavorites(favs) {
-  localStorage.setItem('cookbook_favorites', JSON.stringify(favs));
+  localStorage.setItem(accountKey('cookbook_favorites'), JSON.stringify(favs));
   updateFavoritesCount();
 }
 
@@ -135,7 +135,7 @@ function updateFavoritesCount() {
 
 function getCustomRecipes() {
   try {
-    const data = localStorage.getItem('cookbook_custom_recipes');
+    const data = localStorage.getItem(accountKey('cookbook_custom_recipes'));
     return data ? JSON.parse(data) : [];
   } catch (e) {
     return [];
@@ -145,7 +145,7 @@ function getCustomRecipes() {
 function saveCustomRecipe(recipe) {
   const custom = getCustomRecipes();
   custom.unshift(recipe);
-  localStorage.setItem('cookbook_custom_recipes', JSON.stringify(custom));
+  localStorage.setItem(accountKey('cookbook_custom_recipes'), JSON.stringify(custom));
   updateCustomCount();
 }
 
@@ -178,7 +178,7 @@ document.addEventListener('DOMContentLoaded', () => {
   renderHomeView();
   updateFavoritesCount();
   updateCustomCount();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 });
 
 function initTheme() {
@@ -204,7 +204,7 @@ function toggleTheme() {
     document.documentElement.classList.remove('light');
     localStorage.setItem('cookbook_theme', 'dark');
   }
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function initRecipesData() {
@@ -222,7 +222,7 @@ function initRecipesData() {
 function switchMainTab(tabName) {
   currentMainTab = tabName;
 
-  const tabs = ['home', 'categories', 'devices', 'tips', 'fridge', 'profile'];
+  const tabs = ['home', 'categories', 'devices', 'tips', 'profile', 'regions', 'account'];
   tabs.forEach(t => {
     const section = document.getElementById(`tab-${t}`);
     if (section) {
@@ -259,11 +259,12 @@ function switchMainTab(tabName) {
   else if (tabName === 'categories') renderCatalogView();
   else if (tabName === 'devices') renderDevicesView();
   else if (tabName === 'tips') renderTipsView();
-  else if (tabName === 'fridge') runFridgeMatcher();
+  else if (tabName === 'regions') renderRegions();
+  else if (tabName === 'account') renderAccount();
   else if (tabName === 'profile') renderProfileView();
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function refreshActiveView() {
@@ -271,7 +272,7 @@ function refreshActiveView() {
   else if (currentMainTab === 'categories') renderCatalogView();
   else if (currentMainTab === 'devices') renderDevicesView();
   else if (currentMainTab === 'tips') renderTipsView();
-  else if (currentMainTab === 'fridge') runFridgeMatcher();
+  else if (currentMainTab === 'regions') renderRegions();
   else if (currentMainTab === 'profile') renderProfileView();
 }
 
@@ -436,27 +437,6 @@ function setupEventListeners() {
       devicesCurrentPage = 1;
       renderDevicesView();
     });
-  });
-
-  // Smart Fridge ingredient buttons
-  document.querySelectorAll('.fridge-item-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const ing = btn.dataset.ing;
-      if (selectedFridgeItems.has(ing)) {
-        selectedFridgeItems.delete(ing);
-        btn.classList.remove('selected');
-      } else {
-        selectedFridgeItems.add(ing);
-        btn.classList.add('selected');
-      }
-      runFridgeMatcher();
-    });
-  });
-
-  document.getElementById('clear-fridge-btn').addEventListener('click', () => {
-    selectedFridgeItems.clear();
-    document.querySelectorAll('.fridge-item-btn').forEach(btn => btn.classList.remove('selected'));
-    runFridgeMatcher();
   });
 
   // Profile subtabs
@@ -657,12 +637,12 @@ function renderRecipeGridToContainer(containerId, list) {
         <p class="text-xs text-slate-400 mt-1">Hãy thử đổi tiêu chí tìm kiếm hoặc kiểm tra lại bộ lọc.</p>
       </div>
     `;
-    lucide.createIcons();
+  window.lucide?.createIcons();
     return;
   }
 
   container.innerHTML = list.map(r => createRecipeCardHTML(r)).join('');
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 // Function to filter Home recipes based on currentCategory, time, diff, sort & search
@@ -941,7 +921,7 @@ function renderHomeView() {
     `).join('');
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function clearSearchFilter() {
@@ -990,7 +970,7 @@ function renderCatalogView() {
     });
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 // Tab 3: Render Devices View (Nấu cùng thiết bị - 1,500 recipes with pagination & filtering)
@@ -1034,7 +1014,7 @@ function renderDevicesView() {
     });
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function renderTipsView() {
@@ -1101,7 +1081,7 @@ function renderTipsView() {
     </div>
   `).join('');
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function setTipCategory(cat) {
@@ -1109,67 +1089,6 @@ function setTipCategory(cat) {
   renderTipsView();
 }
 
-function runFridgeMatcher() {
-  const container = document.getElementById('fridge-recipes-grid');
-  const summaryEl = document.getElementById('fridge-results-summary');
-  if (!container) return;
-
-  if (selectedFridgeItems.size === 0) {
-    summaryEl.textContent = "Bạn chưa chọn nguyên liệu nào. Hãy tích chọn các nguyên liệu ở trên!";
-    const suggestions = allRecipes.slice(0, 3);
-    container.innerHTML = suggestions.map(r => createRecipeCardHTML(r)).join('');
-    lucide.createIcons();
-    return;
-  }
-
-  const selectedArr = Array.from(selectedFridgeItems);
-  summaryEl.textContent = `Đang phân tích với ${selectedArr.length} nguyên liệu đã chọn: [${selectedArr.join(', ')}]`;
-
-  const scoredRecipes = allRecipes.map(recipe => {
-    let matchCount = 0;
-    const totalIngredients = recipe.ingredients.length;
-
-    recipe.ingredients.forEach(ing => {
-      const ingNameLower = ing.name.toLowerCase();
-      const matched = selectedArr.some(sel => {
-        const selLower = sel.toLowerCase();
-        return ingNameLower.includes(selLower) || selLower.includes(ingNameLower);
-      });
-      if (matched) matchCount++;
-    });
-
-    const matchPercent = Math.round((matchCount / Math.min(totalIngredients, 5)) * 100);
-    return {
-      recipe,
-      matchCount,
-      matchPercent: Math.min(matchPercent, 100)
-    };
-  });
-
-  scoredRecipes.sort((a, b) => b.matchPercent - a.matchPercent);
-
-  container.innerHTML = scoredRecipes.map(item => {
-    let matchBadgeColor = "bg-slate-200 text-slate-700";
-    let matchBadgeText = `Khớp ${item.matchPercent}%`;
-
-    if (item.matchPercent >= 80) {
-      matchBadgeColor = "bg-emerald-600 text-white font-extrabold";
-      matchBadgeText = `⚡ Nấu được ngay (${item.matchPercent}%)`;
-    } else if (item.matchPercent >= 40) {
-      matchBadgeColor = "bg-amber-500 text-white font-bold";
-      matchBadgeText = `Thiếu ít gia vị (${item.matchPercent}%)`;
-    }
-
-    const badge = `
-      <span class="px-2.5 py-0.5 rounded-full text-[10px] ${matchBadgeColor} shadow-md backdrop-blur">
-        ${matchBadgeText}
-      </span>
-    `;
-    return createRecipeCardHTML(item.recipe, badge);
-  }).join('');
-
-  lucide.createIcons();
-}
 
 // Tab 6: Profile View (Món yêu thích & Công thức của tôi)
 function renderProfileView() {
@@ -1189,7 +1108,7 @@ function renderProfileView() {
           <p class="text-xs text-slate-400 mt-1">Hãy bấm vào biểu tượng trái tim ❤️ ở bất kỳ món ăn nào để lưu lại tại đây.</p>
         </div>
       `;
-      lucide.createIcons();
+  window.lucide?.createIcons();
       return;
     }
     renderRecipeGridToContainer('profile-recipes-grid', favList);
@@ -1205,7 +1124,7 @@ function renderProfileView() {
           <p class="text-xs text-slate-400 mt-1">Bấm nút "Đăng món mới" ở góc trên để chia sẻ món ngon của riêng bạn.</p>
         </div>
       `;
-      lucide.createIcons();
+  window.lucide?.createIcons();
       return;
     }
     renderRecipeGridToContainer('profile-recipes-grid', customList);
@@ -1251,7 +1170,7 @@ function openRecipeModal(recipeId) {
   document.getElementById('recipe-modal').classList.remove('hidden');
   document.body.style.overflow = 'hidden';
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function closeModal() {
@@ -1266,7 +1185,7 @@ function updateModalFavButton() {
   const btn = document.getElementById('modal-fav-btn');
   btn.innerHTML = `<i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>`;
   btn.onclick = () => toggleFavorite(activeRecipe.id);
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function updateServingsAndCostDisplay() {
@@ -1449,7 +1368,7 @@ function updateStarPickerUI(selectedStars) {
       btn.innerHTML = `<i data-lucide="star" class="w-4 h-4 text-slate-300 dark:text-slate-600"></i>`;
     }
   });
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function handleReviewSubmit(e) {
@@ -1492,7 +1411,7 @@ function openCookingModeOverlay() {
   overlay.classList.remove('hidden');
   document.body.style.overflow = 'hidden';
   renderCurrentCookingStep();
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function exitCookingMode() {
@@ -1546,7 +1465,7 @@ function renderCurrentCookingStep() {
     nextBtn.classList.add('bg-[#ea580c]', 'hover:bg-[#c2410c]');
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function changeCookingStep(delta) {
@@ -1590,7 +1509,7 @@ function updateTimerToggleButton(running) {
     toggleBtn.classList.replace('bg-amber-600', 'bg-[#ea580c]');
     display.classList.remove('timer-active');
   }
-  lucide.createIcons();
+  window.lucide?.createIcons();
 }
 
 function toggleCookingTimer() {
@@ -1754,7 +1673,7 @@ function showToast(message, type = "info") {
     toastIcon.className = "w-5 h-5 text-sky-400";
   }
 
-  lucide.createIcons();
+  window.lucide?.createIcons();
   toast.classList.remove('hidden');
   toast.classList.add('flex');
 
