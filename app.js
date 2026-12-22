@@ -42,6 +42,7 @@ let selectedFridgeItems = new Set();
 
 // Profile Subtab
 let currentTipCategory = 'all';
+let tipSearchQuery = '';
 let profileActiveSubtab = 'fav'; // 'fav' | 'my'
 
 // Active Recipe Modal State
@@ -589,8 +590,8 @@ function createRecipeCardHTML(recipe, extraBadge = '') {
           <div class="flex items-center justify-between gap-2 mb-2 text-xs">
             <div class="flex items-center gap-1 text-amber-500 font-bold">
               <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
-              <span>${recipe.rating || 4.9}</span>
-              <span class="text-slate-400 font-normal">(${recipe.ratingCount || 100})</span>
+              <span>${recipe.ratingCount === 0 ? "Chưa có đánh giá" : (recipe.rating || 4.9)}</span>
+              ${recipe.ratingCount === 0 ? "" : `<span class="text-slate-400 font-normal">(${recipe.ratingCount || 100})</span>`}
             </div>
             <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${
               recipe.difficulty === 'Dễ' 
@@ -691,7 +692,7 @@ function getFilteredHomeRecipes() {
       return ((a.prepTime || 0) + (a.cookTime || 0)) - ((b.prepTime || 0) + (b.cookTime || 0));
     }
     if (homeSortFilter === 'rating-desc') {
-      return (b.rating || 5) - (a.rating || 5);
+      return (b.rating ?? 5) - (a.rating ?? 5);
     }
     if (homeSortFilter === 'name-asc') {
       return (a.title || '').localeCompare(b.title || '', 'vi');
@@ -1032,7 +1033,10 @@ function renderTipsView() {
       { id: 'xào', label: '🥬 Xào Rau Xanh Mướt' },
       { id: 'thiết bị', label: '⚡ Nồi Chiên & Chảo' },
       { id: 'bảo quản', label: '🧊 Bảo Quản Thực Phẩm' },
-      { id: 'gia vị', label: '🌶️ Gia Vị & Nước Chấm' }
+      { id: 'gia vị', label: '🌶️ Gia Vị & Nước Chấm' },
+      { id: 'nấu cơm', label: '🍚 Cơm & Xôi' },
+      { id: 'cứu cánh', label: '🍲 Cứu Món Ăn' },
+      { id: 'vệ sinh', label: '🧽 Vệ Sinh Bếp' }
     ];
 
     pillsContainer.innerHTML = tipCats.map(tc => `
@@ -1043,13 +1047,20 @@ function renderTipsView() {
   }
 
   const filteredTips = kitchenTips.filter(tip => {
-    if (currentTipCategory === 'all') return true;
     const catNorm = removeVietnameseTones(tip.category || '');
     const titleNorm = removeVietnameseTones(tip.title || '');
     const filterNorm = removeVietnameseTones(currentTipCategory);
-    return catNorm.includes(filterNorm) || titleNorm.includes(filterNorm);
+    if (currentTipCategory !== 'all' && !catNorm.includes(filterNorm) && !titleNorm.includes(filterNorm)) return false;
+    const haystack = removeVietnameseTones([tip.title, tip.category, tip.desc, ...(tip.points || tip.steps || [])].join(' '));
+    return removeVietnameseTones(tipSearchQuery).split(/\s+/).filter(Boolean).every(word => haystack.includes(word));
   });
 
+  const count = document.getElementById('tips-result-count');
+  if (count) count.textContent = filteredTips.length + ' / ' + kitchenTips.length + ' mẹo';
+  if (!filteredTips.length) {
+    container.innerHTML = '<p class="col-span-full text-center text-slate-500 dark:text-slate-400 py-12">Không tìm thấy mẹo phù hợp. Hãy thử từ khóa khác hoặc chọn tất cả mẹo.</p>';
+    return;
+  }
   container.innerHTML = filteredTips.map(tip => `
     <div class="p-6 rounded-3xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 shadow-sm flex flex-col justify-between space-y-4 hover:shadow-md transition-all">
       <div>
@@ -1077,11 +1088,17 @@ function renderTipsView() {
             </li>
           `).join('')}
         </ul>
+        ${tip.source ? `<a href="${tip.source}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-orange-600 dark:text-orange-400 underline inline-block mt-3">Nguồn hướng dẫn an toàn</a>` : ''}
       </div>
     </div>
   `).join('');
 
   window.lucide?.createIcons();
+}
+
+function setTipSearch(query) {
+  tipSearchQuery = query;
+  renderTipsView();
 }
 
 function setTipCategory(cat) {
@@ -1158,8 +1175,20 @@ function openRecipeModal(recipeId) {
   document.getElementById('modal-cooktime').textContent = `${recipe.cookTime} phút`;
 
   // Rating badge
-  document.getElementById('modal-rating-val').textContent = recipe.rating || 4.9;
-  document.getElementById('modal-rating-count').textContent = recipe.ratingCount || 100;
+  document.getElementById('modal-rating-val').textContent = recipe.ratingCount === 0 ? 'Mới' : (recipe.rating || 4.9);
+  document.getElementById('modal-rating-count').textContent = recipe.ratingCount ?? 100;
+
+  // Chỉ hiển thị nguồn và ghi chú ảnh của dữ liệu vùng miền được biên soạn.
+  const sourceBox = document.getElementById('modal-recipe-source');
+  const sourceLink = document.getElementById('modal-source-link');
+  const isNewRegional = newRegionalRecipes.includes(recipe);
+  sourceBox.classList.toggle('hidden', !isNewRegional);
+  if (isNewRegional) {
+    sourceLink.href = recipe.source;
+    document.getElementById('modal-image-credit').textContent = recipe.imageCredit + ' · Công thức phiên bản gia đình · Chi phí và thời gian tham khảo';
+  } else {
+    sourceLink.removeAttribute('href');
+  }
 
   updateModalFavButton();
   updateServingsAndCostDisplay();

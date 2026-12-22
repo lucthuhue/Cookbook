@@ -516,6 +516,11 @@
           Bí kíp khử tanh cá thịt, giữ rau củ xanh mướt, pha nước mắm chuẩn vị và mẹo sử dụng nồi chiên, chảo chống dính bền bỉ
         </p>
 
+        <div class="mt-5 flex flex-wrap items-center gap-3">
+          <label for="tip-search" class="sr-only">Tìm kiếm mẹo vặt</label>
+          <input id="tip-search" type="search" oninput="setTipSearch(this.value)" placeholder="Tìm mẹo: xào rau, nêm gia vị, rang mắc khén..." class="w-full sm:max-w-md px-4 py-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-orange-500">
+          <span id="tips-result-count" class="text-sm text-slate-500 dark:text-slate-400" aria-live="polite"></span>
+        </div>
         <!-- Tip Category Filter Pills -->
         <div class="mt-6 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="tips-category-pills">
           <!-- Rendered by app.js -->
@@ -619,6 +624,10 @@
 
       <!-- Modal Body Content (WITHOUT KCAL!) -->
       <div class="p-5 sm:p-8 space-y-8">
+        <div id="modal-recipe-source" class="hidden rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
+          <p id="modal-image-credit"></p>
+          <a id="modal-source-link" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 text-orange-600 dark:text-orange-400 underline">Tìm hiểu thêm về món ăn và nguồn tham khảo</a>
+        </div>
         
         <!-- Quick Stats (Prep time, Cook time, Cost, Device) NO KCAL! -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#fff7ed]/80 dark:bg-slate-700/50 border border-[#e2e8f0] dark:border-slate-600 text-xs">
@@ -1006,11 +1015,12 @@
 
   <!-- Scripts -->
   <script src="recipes.js"></script>
+  <script src="content-expansion.js?v=1"></script>
   
   
   
-  <script src="regional-account.js?v=demo1"></script>
-  <script src="app.js?v=fix2"></script>
+  <script src="regional-account.js?v=regional2"></script>
+  <script src="app.js?v=recipes3"></script>
 
   
 
