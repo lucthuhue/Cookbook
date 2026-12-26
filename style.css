@@ -901,3 +901,76 @@ body { background: var(--cookbook-paper); }
 #global-search-row[hidden] { display: none !important; }
 #account-nav[aria-current="page"] { background: var(--premium-action); border-color: var(--premium-action); color: #fffaf3; }
 .dark #account-nav[aria-current="page"] { background: #315f44; border-color: #72947b; color: #fffaf3; }
+
+/* Full-height photographic side rails. The middle remains a quiet reading
+   surface, and the current view supplies a different themed image pair. */
+body { position: relative; isolation: isolate; --rail-width: clamp(55px,calc((100vw - 1280px)/2 + 26px),360px); }
+#page-side-art {
+  position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background: var(--cookbook-paper);
+  --rail-left: url("assets/backgrounds/scrolling-table.webp");
+  --rail-right: url("assets/backgrounds/scrolling-table.webp");
+  --rail-left-align: left center; --rail-right-align: right center;
+}
+body[data-cookbook-view="categories"] #page-side-art {
+  --rail-left: url("assets/backgrounds/vietnamese-feast.webp"); --rail-right: url("assets/backgrounds/vietnamese-feast.webp");
+}
+body[data-cookbook-view="search"] #page-side-art {
+  --rail-left: url("assets/backgrounds/herbs.webp"); --rail-right: url("assets/backgrounds/rice.webp");
+  --rail-left-align: left center; --rail-right-align: right center;
+}
+body[data-cookbook-view="devices"] #page-side-art {
+  --rail-left: url("assets/devices/air-fryer.webp"); --rail-right: url("assets/devices/microwave.webp");
+  --rail-left-align: center center; --rail-right-align: center center;
+}
+body[data-cookbook-view="tips"] #page-side-art {
+  --rail-left: url("assets/backgrounds/spices.webp"); --rail-right: url("assets/devices/knife-board.webp");
+  --rail-left-align: left center; --rail-right-align: center center;
+}
+body[data-cookbook-view="regions"] #page-side-art {
+  --rail-left: url("assets/regional/pa-pinh-top.webp"); --rail-right: url("assets/regional/lau-mam.webp");
+  --rail-left-align: center center; --rail-right-align: center center;
+}
+body[data-cookbook-view="profile"] #page-side-art {
+  --rail-left: url("assets/backgrounds/tea.webp"); --rail-right: url("assets/regional/xoi-vo-dau-xanh.webp");
+  --rail-left-align: right center; --rail-right-align: center center;
+}
+body[data-cookbook-view="account"] #page-side-art {
+  --rail-left: url("assets/backgrounds/kitchen-page.webp"); --rail-right: url("assets/backgrounds/tea.webp");
+  --rail-left-align: left center; --rail-right-align: right center;
+}
+.page-art-rail { position: absolute; top: 0; bottom: 0; width: var(--rail-width); overflow: hidden; opacity: .92; }
+.page-art-left { left: 0; -webkit-mask-image: linear-gradient(to right,#000 0%,#000 73%,transparent 100%); mask-image: linear-gradient(to right,#000 0%,#000 73%,transparent 100%); }
+.page-art-right { right: 0; -webkit-mask-image: linear-gradient(to left,#000 0%,#000 73%,transparent 100%); mask-image: linear-gradient(to left,#000 0%,#000 73%,transparent 100%); }
+.page-art-rail::before { content:""; position:absolute; inset:-3%; background-repeat:no-repeat; background-size:auto 112%; will-change:transform; animation: rail-pan 28s ease-in-out infinite alternate; }
+.page-art-left::before { background-image:var(--rail-left); background-position:var(--rail-left-align); }
+.page-art-right::before { background-image:var(--rail-right); background-position:var(--rail-right-align); animation-direction:alternate-reverse; }
+@keyframes rail-pan { from { transform:translate3d(0,-1.5%,0) scale(1.01); } to { transform:translate3d(0,1.5%,0) scale(1.045); } }
+.dark .page-art-rail { opacity:.38; }
+.background-motion-paused .page-art-rail::before { animation-play-state:paused; }
+.recipe-surface { background:transparent; }
+.recipe-surface::before, #tab-home::before, .dark #tab-home::before { background-image:none; animation:none; }
+.recipe-surface > .max-w-7xl { position:relative; }
+/* Keep side imagery unobstructed even at the lower home tips and footer. */
+#tab-home .home-tips-section { background: transparent; }
+body > footer { background: transparent; }
+@media (min-width: 901px) {
+  .recipe-surface .max-w-7xl, .home-hero-wrap, .featured-dishes-section, body > footer .max-w-7xl {
+    max-width: min(1280px, calc(100vw - 2 * var(--rail-width) + 28px));
+    margin-inline: auto;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  body { --rail-width: 30px; }
+}
+@media (max-width: 760px) {
+  body { --rail-width: 11px; }
+  .page-art-rail {opacity:.8;}
+}
+@media(prefers-reduced-motion:reduce) { .page-art-rail::before {animation:none;will-change:auto;} }
+/* Make the framed content feel richer, without adding clutter. */
+.recipe-card { box-shadow: 0 11px 26px -17px rgba(35,60,42,.33),0 0 0 1px rgba(173,136,76,.12); }
+.home-category-tile, .account-settings-card, .recipe-step-card { border-color:var(--premium-line); box-shadow:0 5px 15px -13px rgba(45,45,23,.35); }
+.featured-dish-card, .hero-dish { border-color:#c29c61; }
+#account-import-demo[hidden] {display:none!important;}
+#account-import-demo {margin-top:8px;max-width:100%;white-space:normal;text-align:left;}

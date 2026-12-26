@@ -1210,8 +1210,10 @@ const newKitchenTips = [
   }
 ];
 
-initialRecipes.unshift(...newRegionalRecipes);
-kitchenTips.unshift(...newKitchenTips);
+if (typeof cookbookCatalogFromSQLite === 'undefined') {
+  initialRecipes.unshift(...newRegionalRecipes);
+  kitchenTips.unshift(...newKitchenTips);
+}
 
 // Nội dung bổ sung 26/12/2026: công thức vùng cao, bếp gia đình, dụng cụ.
 // Nội dung biên soạn riêng; nguồn tham khảo văn hóa và an toàn được lưu theo món.
@@ -3448,5 +3450,12 @@ const cookingDeviceGuides = [
   }
 ];
 
-initialRecipes.unshift(...newCookbookRecipes);
-kitchenTips.unshift(...additionalKitchenTips);
+if (typeof cookbookCatalogFromSQLite === 'undefined') {
+  initialRecipes.unshift(...newCookbookRecipes);
+  kitchenTips.unshift(...additionalKitchenTips);
+}
+
+
+if (typeof cookbookDevicesFromSQLite !== "undefined") {
+  cookingDeviceGuides.splice(0, cookingDeviceGuides.length, ...cookbookDevicesFromSQLite);
+}

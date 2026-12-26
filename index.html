@@ -40,9 +40,11 @@
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=account6">
+  <link rel="stylesheet" href="style.css?v=sqlite7">
 </head>
-<body class="min-h-screen flex flex-col bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-600 selection:text-white">
+<body data-cookbook-view="home" class="min-h-screen flex flex-col bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-600 selection:text-white">
+
+  <div id="page-side-art" aria-hidden="true"><div class="page-art-rail page-art-left"></div><div class="page-art-rail page-art-right"></div></div>
 
   <!-- Header / Navigation -->
   <header class="sticky top-0 z-40 glass-nav transition-colors" id="site-header">
@@ -394,7 +396,7 @@
     </div>
 
     <!-- Kitchen Tips Teaser Section (Chuyên mục mẹo vặt vào bếp) -->
-    <div class="bg-[#fff7ed]/80 dark:bg-slate-900/60 py-12 border-y border-[#e2e8f0] dark:border-slate-800">
+    <div class="home-tips-section bg-[#fff7ed]/80 dark:bg-slate-900/60 py-12 border-y border-[#e2e8f0] dark:border-slate-800">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between mb-6">
           <div>
@@ -572,7 +574,7 @@
 <section id="tab-regions" class="tab-content recipe-surface hidden flex-1 py-8"><div class="max-w-7xl mx-auto px-4"><h2 class="font-title text-3xl font-bold">Khám phá ẩm thực Việt Nam</h2><p class="my-3 text-slate-500">Hương vị và văn hóa ẩm thực theo từng vùng.</p><div class="flex flex-wrap gap-2 my-5" id="region-buttons"></div><p id="region-intro" class="mb-5"></p><div id="region-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div></section>
 <section id="tab-account" class="tab-content recipe-surface hidden flex-1 py-8">
     <div id="account-auth-panel" class="account-auth-panel">
-      <h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4"></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><p id="account-message" role="status" class="my-3 text-sm"></p><p class="account-demo-note">Tài khoản demo chỉ lưu trên trình duyệt. Không sử dụng mật khẩu thật.</p>
+      <h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4"></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" disabled class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><p id="account-message" role="status" class="my-3 text-sm"></p><p class="account-demo-note">Tài khoản CookBook được lưu trong SQLite khi máy chủ đã kết nối. Email và số điện thoại chỉ dùng làm tên đăng nhập, chưa xác thực OTP.</p>
     </div>
     <div id="account-dashboard" class="account-dashboard hidden">
       <header class="account-dashboard-head">
@@ -612,7 +614,8 @@
                 <input type="checkbox" id="account-motion-enabled" class="account-toggle">
               </div>
             </div>
-            <p class="account-demo-note"><i data-lucide="info" aria-hidden="true"></i> Đây là tài khoản demo. Hồ sơ, lịch sử nấu ăn và cài đặt lưu trên trình duyệt này; chưa đồng bộ sang thiết bị khác.</p>
+            <button type="button" id="account-import-demo" class="account-primary-button" hidden><i data-lucide="download" aria-hidden="true"></i> Nhập lịch sử và yêu thích từ tài khoản demo cũ</button>
+            <p class="account-demo-note"><i data-lucide="info" aria-hidden="true"></i> Hồ sơ, lịch sử nấu ăn, sổ tay và cài đặt được lưu trong cơ sở dữ liệu SQLite trên máy chủ. Đăng nhập cùng tài khoản để sử dụng trên thiết bị khác.</p>
           </div>
           <section id="account-history-panel" class="account-history-panel hidden" aria-labelledby="account-history-title">
             <div class="account-history-heading">
@@ -620,7 +623,7 @@
               <button type="button" id="cooking-history-clear" class="account-secondary-button" hidden><i data-lucide="trash-2" aria-hidden="true"></i> Xóa lịch sử</button>
             </div>
             <div id="cooking-history-list" class="account-history-list"></div>
-            <p class="account-demo-note">Lưu tối đa 200 lần nấu gần đây, khi bạn chọn Hoàn thành món ăn trong chế độ vào bếp.</p>
+            <p class="account-demo-note">SQLite lưu tối đa 200 lần nấu gần đây, khi bạn chọn Hoàn thành món ăn trong chế độ vào bếp.</p>
           </section>
           <p id="account-dashboard-message" role="status" class="account-dashboard-message"></p>
         </div>
@@ -1117,12 +1120,12 @@
 
   <!-- Scripts -->
   <script src="recipes.js"></script>
-  <script src="content-expansion.js?v=2"></script>
+  <script src="content-expansion.js?v=sqlite7"></script>
   
   
   
-  <script src="regional-account.js?v=account5"></script>
-  <script src="app.js?v=account6"></script>
+  <script src="regional-account.js?v=sqlite7"></script>
+  <script src="app.js?v=sqlite7"></script>
 
   
 

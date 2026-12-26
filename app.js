@@ -110,6 +110,7 @@ function playTimerChime() {
 
 // Storage Helpers
 function getFavorites() {
+  if (authUser) return [...(serverAccountData.favorites || [])];
   try {
     const data = localStorage.getItem(accountKey('cookbook_favorites'));
     return data ? JSON.parse(data) : [];
@@ -127,19 +128,18 @@ function isFavorite(id) {
   return getFavorites().includes(id);
 }
 
-function toggleFavorite(id, e) {
+async function toggleFavorite(id, e) {
   if (e) e.stopPropagation();
-  let favs = getFavorites();
-  if (favs.includes(id)) {
-    favs = favs.filter(item => item !== id);
-    showToast("Đã bỏ khỏi danh sách yêu thích", "info");
-  } else {
-    favs.push(id);
-    showToast("Đã lưu vào sổ tay yêu thích ❤️", "success");
-  }
-  saveFavorites(favs);
-  refreshActiveView();
-  updateModalFavButton();
+  const favorite = !getFavorites().includes(id);
+  try {
+    if (authUser) await accountMutation('favorites', {recipeId:id,favorite});
+    else {
+      const favs=getFavorites();
+      saveFavorites(favorite ? [...favs,id] : favs.filter(item=>item!==id));
+    }
+    showToast(favorite ? "Đã lưu vào sổ tay yêu thích ❤️" : "Đã bỏ khỏi danh sách yêu thích",favorite?'success':'info');
+    refreshActiveView();updateModalFavButton();
+  } catch(err){showToast(err.message,'error');}
 }
 
 function updateFavoritesCount() {
@@ -151,6 +151,7 @@ function updateFavoritesCount() {
 }
 
 function getCustomRecipes() {
+  if (authUser) return [...(serverAccountData.customRecipes || [])];
   try {
     const data = localStorage.getItem(accountKey('cookbook_custom_recipes'));
     return data ? JSON.parse(data) : [];
@@ -159,7 +160,8 @@ function getCustomRecipes() {
   }
 }
 
-function saveCustomRecipe(recipe) {
+async function saveCustomRecipe(recipe) {
+  if (authUser) { await accountMutation('custom-recipes', {recipe}); return; }
   const custom = getCustomRecipes();
   custom.unshift(recipe);
   localStorage.setItem(accountKey('cookbook_custom_recipes'), JSON.stringify(custom));
@@ -173,6 +175,7 @@ function updateCustomCount() {
 }
 
 function getLocalReviews(recipeId) {
+  if (authUser) return [...(serverAccountData.reviews?.[recipeId] || [])];
   try {
     const data = localStorage.getItem('cookbook_reviews_' + recipeId);
     return data ? JSON.parse(data) : [];
@@ -181,7 +184,8 @@ function getLocalReviews(recipeId) {
   }
 }
 
-function saveLocalReview(recipeId, review) {
+async function saveLocalReview(recipeId, review) {
+  if (authUser) { await accountMutation('reviews', {recipeId,rating:review.rating,text:review.text}); return; }
   const reviews = getLocalReviews(recipeId);
   reviews.unshift(review);
   localStorage.setItem('cookbook_reviews_' + recipeId, JSON.stringify(reviews));
@@ -223,6 +227,7 @@ function toggleTheme() {
     localStorage.setItem('cookbook_theme', 'dark');
   }
   if (typeof syncAccountPreferences === 'function') syncAccountPreferences();
+  if (typeof persistAccountPreference === 'function') persistAccountPreference({theme:document.documentElement.classList.contains('dark')?'dark':'light'});
   window.lucide?.createIcons();
 }
 
@@ -249,6 +254,7 @@ function toggleBackgroundMotion() {
   const paused = !document.documentElement.classList.contains('background-motion-paused');
   applyBackgroundMotion(paused);
   try { localStorage.setItem('cookbook_background_motion_paused', String(paused)); } catch {}
+  if (typeof persistAccountPreference === 'function') persistAccountPreference({motionPaused:paused});
 }
 
 function initRecipesData() {
@@ -286,6 +292,7 @@ function switchMainTab(tabName, { fromHistory = false } = {}) {
     searchCurrentPage = 1;
   }
   currentMainTab = tabName;
+  document.body.dataset.cookbookView = tabName;
 
   // Account screens (login, signup, settings and cooking history) are a
   // separate workspace. Keep the shared search DOM mounted for recipe views,
@@ -1665,9 +1672,9 @@ function renderModalIngredients() {
           onchange="toggleIngredientCheck(${idx}, this.checked)"
         >
         <span class="text-xs sm:text-sm text-slate-800 dark:text-slate-200 leading-snug flex-1">
-          <strong class="font-bold text-[#ea580c]">${scaledQty} ${ing.unit}</strong> 
-          <span class="font-medium">${ing.name}</span>
-          ${ing.note ? `<span class="block text-[11px] text-slate-400 font-normal italic">(${ing.note})</span>` : ''}
+          <strong class="font-bold text-[#ea580c]">${scaledQty} ${photoAttr(ing.unit)}</strong> 
+          <span class="font-medium">${photoAttr(ing.name)}</span>
+          ${ing.note ? `<span class="block text-[11px] text-slate-400 font-normal italic">(${photoAttr(ing.note)})</span>` : ''}
         </span>
       </label>
     `;
@@ -1733,7 +1740,7 @@ function renderModalTips() {
   list.innerHTML = activeRecipe.tips.map(tip => `
     <li class="flex items-start gap-2">
       <i data-lucide="check" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
-      <span>${tip}</span>
+      <span>${photoAttr(tip)}</span>
     </li>
   `).join('');
 }
@@ -1752,7 +1759,7 @@ function renderModalSteps() {
         <div class="flex-1 space-y-1">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h4 class="font-title font-bold text-slate-900 dark:text-white text-sm sm:text-base">
-              ${st.title}
+              ${photoAttr(st.title)}
             </h4>
             ${st.timer ? `
               <button type="button" onclick="startCookingModeAtStep(${idx})" class="recipe-step-timer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/50 text-[#ea580c] border border-orange-200 dark:border-orange-800 hover:bg-orange-100 transition-colors">
@@ -1762,7 +1769,7 @@ function renderModalSteps() {
             ` : ''}
           </div>
           <p class="text-xs sm:text-sm text-[#64748b] dark:text-slate-300 leading-relaxed font-normal">
-            ${st.desc}
+            ${photoAttr(st.desc)}
           </p>
         </div>
       </div>
@@ -1788,13 +1795,13 @@ function renderModalReviews() {
   container.innerHTML = allComments.map(c => `
     <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-700/30 border border-slate-100 dark:border-slate-700/60">
       <div class="flex items-center justify-between text-xs mb-1">
-        <span class="font-bold text-slate-800 dark:text-slate-200">${c.author}</span>
+        <span class="font-bold text-slate-800 dark:text-slate-200">${photoAttr(c.author)}</span>
         <div class="flex items-center gap-1 text-amber-500 font-bold">
-          ${'★'.repeat(c.rating || 5)}${'☆'.repeat(5 - (c.rating || 5))}
-          <span class="text-slate-400 font-normal ml-1">${c.date || 'Gần đây'}</span>
+          ${'★'.repeat(Math.max(1,Math.min(5,Math.trunc(Number(c.rating)||5))))}${'☆'.repeat(5-Math.max(1,Math.min(5,Math.trunc(Number(c.rating)||5))))}
+          <span class="text-slate-400 font-normal ml-1">${photoAttr(c.date || 'Gần đây')}</span>
         </div>
       </div>
-      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${c.text}</p>
+      <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${photoAttr(c.text)}</p>
     </div>
   `).join('');
 }
@@ -1811,7 +1818,7 @@ function updateStarPickerUI(selectedStars) {
   window.lucide?.createIcons();
 }
 
-function handleReviewSubmit(e) {
+async function handleReviewSubmit(e) {
   e.preventDefault();
   if (!activeRecipe) return;
 
@@ -1826,10 +1833,16 @@ function handleReviewSubmit(e) {
     text
   };
 
-  saveLocalReview(activeRecipe.id, newReview);
-  document.getElementById('review-text').value = '';
-  renderModalReviews();
-  showToast("Cảm ơn bạn đã gửi đánh giá cho món ăn!", "success");
+  const recipeId = activeRecipe.id;
+  const submit = e.submitter;
+  if (submit) submit.disabled = true;
+  try {
+    await saveLocalReview(recipeId, newReview);
+    document.getElementById('review-text').value = '';
+    if (activeRecipe?.id === recipeId) renderModalReviews();
+    showToast(authUser ? "Đã lưu nhận xét cá nhân trên SQLite." : "Đã lưu nhận xét trên thiết bị.", "success");
+  } catch(err){showToast(err.message,'error');}
+  finally{if(submit)submit.disabled=false;}
 }
 
 // Dedicated Cooking Mode (Chế độ vào bếp)
@@ -1902,17 +1915,18 @@ function renderCurrentCookingStep() {
   window.lucide?.createIcons();
 }
 
-function changeCookingStep(delta) {
+async function changeCookingStep(delta) {
   if (!currentCookingRecipe) return;
   const steps = currentCookingRecipe.steps;
   const newIndex = currentCookingStepIndex + delta;
 
   if (newIndex >= steps.length) {
-    const saved = typeof saveCookingHistory === 'function' && saveCookingHistory(currentCookingRecipe, currentCookingServings);
+    const recipe = currentCookingRecipe, servings = currentCookingServings, signedIn=!!authUser;
+    exitCookingMode(); // Clear the active recipe before awaiting to prevent duplicate completions.
     playTimerChime();
-    const feedback = saved ? 'Đã lưu vào lịch sử nấu ăn!' : (typeof authUser !== 'undefined' && authUser ? 'Không thể lưu lịch sử trên trình duyệt.' : 'Đăng nhập trước khi nấu để lưu lịch sử.');
-    showToast("Bạn đã hoàn thành món ăn! " + feedback, "success");
-    exitCookingMode();
+    const saved = signedIn && await saveCookingHistory(recipe, servings);
+    const feedback = saved ? 'Đã lưu lịch sử trên SQLite!' : (signedIn ? 'Chưa lưu được lịch sử lên máy chủ.' : 'Đăng nhập trước khi nấu để lưu lịch sử.');
+    showToast("Bạn đã hoàn thành món ăn! " + feedback, saved || !signedIn ? "success" : "error");
     return;
   }
 
@@ -2008,7 +2022,7 @@ function resetCookingTimer() {
 
 
 // Add Custom Recipe Handler
-function handleAddRecipeSubmit(e) {
+async function handleAddRecipeSubmit(e) {
   e.preventDefault();
 
   const title = document.getElementById('new-title').value.trim();
@@ -2083,25 +2097,26 @@ function handleAddRecipeSubmit(e) {
     difficultyLevel: 'easy',
     defaultServings: servings,
     estimatedCost,
-    rating: 5.0,
-    ratingCount: 1,
+    rating: 0,
+    ratingCount: 0,
     tags: ["Món tự tạo", "Gia truyền"],
     tips: ["Nêm nếm gia vị từ từ theo khẩu vị gia đình."],
     ingredients,
     steps,
-    comments: [
-      { author: "Bạn (Tác giả)", rating: 5, date: "Vừa xong", text: "Công thức độc quyền của mình!" }
-    ]
+    comments: []
   };
 
-  saveCustomRecipe(newRecipe);
-  allRecipes.unshift(newRecipe);
-
-  document.getElementById('add-recipe-modal').classList.add('hidden');
-  document.getElementById('add-recipe-form').reset();
-
-  refreshActiveView();
-  showToast("Đã lưu và chia sẻ công thức thành công!", "success");
+  const submit=e.submitter;
+  if(submit)submit.disabled=true;
+  try{
+    await saveCustomRecipe(newRecipe);
+    initRecipesData();
+    document.getElementById('add-recipe-modal').classList.add('hidden');
+    document.getElementById('add-recipe-form').reset();
+    refreshActiveView();
+    showToast(authUser?"Đã lưu công thức cá nhân trên SQLite!":"Đã lưu công thức trên thiết bị.","success");
+  }catch(err){showToast(err.message,'error');}
+  finally{if(submit)submit.disabled=false;}
 }
 
 // Toast helper

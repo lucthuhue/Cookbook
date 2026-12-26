@@ -274,3 +274,8 @@ Mỗi ảnh trỏ đến tệp tương ứng trên Wikimedia Commons; trang tệ
 
 - `assets/backgrounds/vietnamese-feast.webp`: ảnh minh họa AI trang trí mâm món Việt; được chuyển động bằng CSS. Đây là hình nền tổng hợp, không đại diện cho công thức riêng lẻ.
 - Dãy đặc sản trang chủ sử dụng đúng ảnh minh họa đã có của Pa pỉnh tộp, Bún cá ngừ miền Trung, Bánh hồng Bình Định và Lẩu mắm.
+
+## Ảnh nền dọc hai bên
+
+- `assets/backgrounds/scrolling-table.webp`: hình minh họa AI mâm món Việt cho nền dọc trang chủ.
+- Các mục còn lại dùng lại hình nền gia vị, ảnh thiết bị và ảnh minh họa đặc sản tương ứng đã có. Đây là đồ họa nền, không thay thế ảnh riêng của công thức.

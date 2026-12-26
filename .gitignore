@@ -11,3 +11,15 @@ desktop.ini
 # Node dependencies (if any)
 node_modules/
 package-lock.json
+
+# Private backend state: never commit real account data
+.venv/
+__pycache__/
+.env
+instance/
+runtime/
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db-wal
+*.db-shm
