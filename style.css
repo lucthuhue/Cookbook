@@ -189,3 +189,29 @@ body {
 #tab-account .hidden {display:none !important;}
 @media(max-width:1500px){#main-tab-nav{display:none !important;} #mobile-nav{display:flex !important;}}
 @media(max-width:480px){#header-row{gap:4px;} #header-actions{gap:4px;} #open-add-modal-btn span{display:none;} #account-nav{padding:7px;}}
+
+
+/* Accurate, dish-specific photos and neutral missing-image states. */
+.recipe-photo[hidden], .recipe-photo-placeholder[hidden], .recipe-photo-label[hidden],
+#modal-image-link[hidden], #modal-source-link[hidden], .device-guide-photo img[hidden], .basic-device-photo[hidden] { display: none !important; }
+.recipe-photo-placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: .45rem; padding: 2rem 1rem 3rem;
+  text-align: center; background: linear-gradient(145deg,#f5ebe0,#e8dacb);
+  color: #72533a; font-size: .75rem; font-weight: 600;
+}
+.dark .recipe-photo-placeholder { background: linear-gradient(145deg,#334155,#1e293b); color: #e2e8f0; }
+.recipe-photo-symbol { font-size: 2.5rem; line-height: 1; }
+.modal-photo-placeholder { padding-bottom: 6rem; }
+.recipe-photo-label {
+  position: absolute; bottom: 2.8rem; right: .75rem; z-index: 1;
+  color: #fff; background: rgba(15,23,42,.68); padding: .2rem .5rem;
+  border-radius: .4rem; font-size: .625rem; font-weight: 600;
+}
+.device-guide-layout { display: grid; grid-template-columns: minmax(0,180px) minmax(0,1fr); gap: 1rem; align-items: start; }
+.device-guide-photo { margin: 0; }
+.device-guide-photo img, .basic-device-photo { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: .75rem; }
+.device-guide-photo figcaption { margin-top: .35rem; font-size: .65rem; color: #64748b; }
+.dark .device-guide-photo figcaption { color: #cbd5e1; }
+.basic-device-photo { margin-bottom: .5rem; }
+@media (max-width: 640px) { .device-guide-layout { grid-template-columns: 1fr; } .device-guide-photo { max-width: 240px; } }

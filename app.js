@@ -539,6 +539,144 @@ function handleSearchSubmit() {
   }
 }
 
+// Exact-ID photo overrides; each local illustration is reviewed against the recipe title.
+const recipePhotoOverrides = Object.freeze({
+  "ma014-com-ga-hoi-an": "assets/recipes/com-ga-hoi-an.webp",
+  "ma015-com-ga-xoi-mo": "assets/recipes/com-ga-xoi-mo.webp",
+  "ma019-com-chien-trung-muoi": "assets/recipes/com-chien-trung-muoi.webp",
+  "ma020-com-chien-chay": "assets/recipes/com-chien-chay.webp",
+  "ma023-ca-kho-rieng": "assets/recipes/ca-kho-rieng.webp",
+  "ma024-ca-basa-kho-thom": "assets/recipes/ca-basa-kho-thom.webp",
+  "ma025-ca-nuc-kho-ca": "assets/recipes/ca-nuc-kho-ca.webp",
+  "ma027-tom-rim-man-ngot": "assets/recipes/tom-rim-man-ngot.webp",
+  "ma030-nam-kho-tieu": "assets/recipes/nam-kho-tieu.webp",
+  "ma032-mi-xao-bo": "assets/recipes/mi-xao-bo.webp",
+  "ma034-bo-xao-hanh-tay": "assets/recipes/bo-xao-hanh-tay.webp",
+  "ma035-bo-xao-bong-cai": "assets/recipes/bo-xao-bong-cai.webp",
+  "ma037-dau-que-xao-thit-bo": "assets/recipes/dau-que-xao-thit-bo.webp",
+  "ma039-muop-xao-trung": "assets/recipes/muop-xao-trung.webp",
+  "ma040-mi-xao-chay": "assets/recipes/mi-xao-chay.webp",
+  "ma042-canh-bi-do-nau-tom": "assets/recipes/canh-bi-do-nau-tom.webp",
+  "ma043-canh-rau-ngot-thit-bam": "assets/recipes/canh-rau-ngot-thit-bam.webp",
+  "ma044-canh-cai-nau-thit-bam": "assets/recipes/canh-cai-nau-thit-bam.webp",
+  "ma045-canh-ca-chua-trung": "assets/recipes/canh-ca-chua-trung.webp",
+  "ma047-canh-bi-xanh-nau-tom": "assets/recipes/canh-bi-xanh-nau-tom.webp",
+  "ma048-canh-suon-khoai-tay-ca-rot": "assets/recipes/canh-suon-khoai-tay-ca-rot.webp",
+  "ma049-canh-rong-bien-dau-phu": "assets/recipes/canh-rong-bien-dau-phu.webp",
+  "ma050-canh-nam-chay": "assets/recipes/canh-nam-chay.webp",
+  "ma053-ca-chien-gion": "assets/recipes/ca-chien-gion.webp",
+  "ma054-cha-la-lot": "assets/recipes/cha-la-lot.webp",
+  "ma055-suon-nuong-mat-ong": "assets/recipes/suon-nuong-mat-ong.webp",
+  "ma056-ga-nuong-muoi-ot": "assets/recipes/ga-nuong-muoi-ot.webp",
+  "ma057-tom-hap-bia": "assets/recipes/tom-hap-bia.webp",
+  "ma058-cha-muc-ha-long": "assets/recipes/cha-muc-ha-long.webp",
+  "ma059-banh-tom-ho-tay": "assets/recipes/banh-tom-ho-tay.webp",
+  "ma060-banh-khoai-lang-chien": "assets/recipes/banh-khoai-lang-chien.webp",
+  "ma061-dau-phu-sot-ca-chua": "assets/recipes/dau-phu-sot-ca-chua.webp",
+  "ma063-dau-hu-kho-nam": "assets/recipes/dau-hu-kho-nam.webp",
+  "ma064-ca-tim-om-dau": "assets/recipes/ca-tim-om-dau.webp",
+  "ma065-bun-mang-chay": "assets/recipes/bun-mang-chay.webp",
+  "ma066-canh-chua-chay": "assets/recipes/canh-chua-chay.webp",
+  "ma067-bun-gao-xao-chay": "assets/recipes/bun-gao-xao-chay.webp",
+  "ma070-dau-phu-hap-nam": "assets/recipes/dau-phu-hap-nam.webp",
+  "ma077-banh-flan": "assets/recipes/banh-flan.webp",
+  "ma079-che-dau-xanh": "assets/recipes/che-dau-xanh.webp",
+  "ma080-che-khoai-deo": "assets/recipes/che-khoai-deo.webp",
+  "ma081-sua-ngo": "assets/recipes/sua-ngo.webp",
+  "ma083-tra-dao-cam-sa": "assets/recipes/tra-dao-cam-sa.webp",
+  "ma084-nuoc-chanh-mat-ong": "assets/recipes/nuoc-chanh-mat-ong.webp",
+  "ma085-sua-dau-nanh": "assets/recipes/sua-dau-nanh.webp",
+  "ma092-ga-rang-gung": "assets/recipes/ga-rang-gung.webp",
+  "ma093-canh-mong-toi-nau-tom": "assets/recipes/canh-mong-toi-nau-tom.webp",
+  "ma096-tom-sot-bo-toi": "assets/recipes/tom-sot-bo-toi.webp",
+  "ma2524-xoi-ngu-sac-son-la": "assets/recipes/xoi-ngu-sac-son-la.webp",
+  "ma2534-com-lam": "assets/recipes/com-lam.webp",
+  "ma002-bun-bo-hue": "assets/recipes/bun-bo-hue.webp",
+  "ma2598-mi-quang": "assets/recipes/mi-quang.webp",
+  "ma2502-cao-lau": "assets/recipes/cao-lau.webp",
+  "ma074-banh-beo-chen": "assets/recipes/banh-beo-chen.webp",
+  "ma2513-banh-bot-loc-hue": "assets/recipes/banh-bot-loc-hue.webp",
+  "ma2510-bun-mam-nem-da-nang": "assets/recipes/bun-mam-nem-da-nang.webp",
+  "ma013-com-tam-suon-nuong": "assets/recipes/com-tam-suon-nuong.webp",
+  "ma004-hu-tieu-nam-vang": "assets/recipes/hu-tieu-nam-vang.webp",
+  "ma071-banh-xeo": "assets/recipes/banh-xeo.webp",
+  "ma041-canh-chua-ca": "assets/recipes/canh-chua-ca.webp",
+  "ma022-ca-kho-to": "assets/recipes/ca-kho-to.webp",
+  "ma2501-bun-mam": "assets/recipes/bun-mam.webp",
+  "ma2596-goi-cuon": "assets/recipes/goi-cuon.webp",
+  "ma001-pho-bo": "assets/recipes/pho-bo.webp"
+});
+// Original named Wikimedia images whose filename corresponds to the older recipe.
+const trustedLegacyPhotoCodes = new Set([3,5,6,7,8,9,10,12,21,26,28,29,31,33,36,38,46,51,52,72,73,75,76,78,82,86,91]);
+const noPhoto = Object.freeze({src:'', backup:'', credit:'Chưa có ảnh đúng món', label:''});
+const unavailablePhoto = 'Ảnh chưa tải được';
+const illustrativePhotoCredit = 'Ảnh minh họa tạo bằng AI, không phải ảnh chụp thực tế.';
+function photoAttr(value) {
+  return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function validPhotoUrl(value) {
+  try {
+    const u = new URL(value);
+    return u.protocol === 'https:' ? u : null;
+  } catch { return null; }
+}
+function recipeImageInfo(recipe) {
+  const local = Object.prototype.hasOwnProperty.call(recipePhotoOverrides, recipe.id) ? recipePhotoOverrides[recipe.id] : '';
+  if (local) return {src:local, backup:'', credit:illustrativePhotoCredit, label:'Ảnh minh họa AI'};
+  if (/^assets\/regional\/[a-z0-9-]+\.webp$/.test(recipe.image || '') && recipe.imageCredit === 'Ảnh minh họa tạo bằng AI') {
+    return {src:recipe.image, backup:'', credit:illustrativePhotoCredit,label:'Ảnh minh họa AI'};
+  }
+  if (String(recipe.id).startsWith('custom-')) return noPhoto;
+  const url = validPhotoUrl(recipe.image);
+  if (!url) return noPhoto;
+  const code = Number(String(recipe.code || '').replace(/^MA/, ''));
+  // Preserve recipe-specific Cookpad source images. Generic stock photos and generated
+  // legacy variations (MA0101–MA1500 and MA2426–MA2500) are not dish-specific.
+  if (url.hostname === 'img-global.cpcdn.com' && url.pathname.startsWith('/recipes/') && String(recipe.source || '').startsWith('Cookpad')) {
+    return {src:url.href, backup:'', credit:'Ảnh nguồn công thức: ' + recipe.source, label:''};
+  }
+  const wiki = ['thumb.wikimedia.org','upload.wikimedia.org','commons.wikimedia.org'].includes(url.hostname);
+  const exact = trustedLegacyPhotoCodes.has(code) || code === 2425 || (code >= 2501 && code <= 2607 && ![2521,2528,2560,2561,2562,2567,2571,2573,2583,2603].includes(code));
+  if (!wiki || !exact) return noPhoto;
+  let backup = '';
+  // Retry only the original file for the SAME photo (never a different dish).
+  if (url.hostname === 'thumb.wikimedia.org') url.hostname = 'upload.wikimedia.org';
+  const thumb = url.pathname.match(/^\/wikipedia\/commons\/thumb\/(.+)\/[^/]+$/);
+  if (thumb) backup = 'https://upload.wikimedia.org/wikipedia/commons/' + thumb[1];
+  const credit = [recipe.imageCredit || 'Wikimedia Commons', recipe.imageLicense].filter(Boolean).join(' · ');
+  let link = validPhotoUrl(recipe.imageAttributionUrl)?.href || '';
+  if (!link && backup) link = 'https://commons.wikimedia.org/wiki/File:' + thumb[1].split('/').pop();
+  return {src:url.href, backup, credit, label:'', link};
+}
+function recipePhotoMarkup(recipe) {
+  const photo = recipeImageInfo(recipe);
+  return `<div class="recipe-photo-placeholder"${photo.src ? ' hidden' : ''}><span class="recipe-photo-symbol" aria-hidden="true">🍽</span><span>${noPhoto.credit}</span></div>
+    ${photo.src ? `<img src="${photoAttr(photo.src)}" data-backup="${photoAttr(photo.backup)}" alt="${photoAttr(recipe.title)}" loading="lazy" decoding="async" onerror="handleRecipeImageError(this)" class="recipe-photo w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
+    ${photo.label ? `<span class="recipe-photo-label">${photo.label}</span>` : ''}`;
+}
+function handleRecipeImageError(img) {
+  const backup = img.dataset.backup;
+  if (backup) {
+    img.dataset.backup = '';
+    img.src = backup;
+    return;
+  }
+  img.hidden = true;
+  const placeholder = img.parentElement.querySelector('.recipe-photo-placeholder');
+  if (placeholder) {
+    placeholder.hidden = false;
+    placeholder.querySelector('span:last-child').textContent = unavailablePhoto;
+  }
+  const label = img.parentElement.querySelector('.recipe-photo-label');
+  if (label) label.hidden = true;
+  if (img.id === 'modal-img') {
+    document.getElementById('modal-image-credit').textContent = unavailablePhoto + ' — không dùng ảnh thay thế của món khác.';
+    const link = document.getElementById('modal-image-link');
+    link.hidden = true;
+    link.removeAttribute('href');
+  }
+}
+
 function createRecipeCardHTML(recipe, extraBadge = '') {
   const isFav = isFavorite(recipe.id);
   const totalTime = (recipe.prepTime || 15) + (recipe.cookTime || 20);
@@ -547,7 +685,7 @@ function createRecipeCardHTML(recipe, extraBadge = '') {
     <div class="recipe-card group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-[#e2e8f0] dark:border-slate-700 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col" onclick="openRecipeModal('${recipe.id}')">
       <!-- Thumbnail -->
       <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100 dark:bg-slate-700">
-        <img src="${recipe.image}" alt="${recipe.title}" loading="lazy" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1546793665-c74683f339c1?auto=format&fit=crop&w=900&q=80';" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        ${recipePhotoMarkup(recipe)}
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
         
         <!-- Category & Device Badges -->
@@ -1003,13 +1141,15 @@ function renderCookingDeviceControls(counts, guide) {
   const box = document.getElementById('device-guide');
   if (box) {
     box.classList.toggle('hidden', !guide);
-    box.innerHTML = guide ? `<div class="flex items-center gap-3 mb-3"><span class="text-2xl" aria-hidden="true">${guide.icon}</span><h3 class="font-title text-lg font-bold text-slate-900 dark:text-white">${guide.label}</h3></div>
+    box.innerHTML = guide ? `<div class="device-guide-layout">
+      <figure class="device-guide-photo"><img src="assets/devices/${guide.id === 'rice-cooker' ? 'rice' : guide.id}.webp" alt="${photoAttr(guide.id === 'oven' ? 'Lò nướng điện' : guide.label)}" loading="lazy" decoding="async" onerror="this.hidden=true"><figcaption>Ảnh thiết bị minh họa AI</figcaption></figure>
+      <div><div class="flex items-center gap-3 mb-3"><span class="text-2xl" aria-hidden="true">${guide.icon}</span><h3 class="font-title text-lg font-bold text-slate-900 dark:text-white">${guide.label}</h3></div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600 dark:text-slate-300">
         <div><h4 class="font-bold text-xs text-orange-700 dark:text-orange-400 mb-1">Dùng để</h4>${guide.use}</div>
         <div><h4 class="font-bold text-xs text-orange-700 dark:text-orange-400 mb-1">Cách sử dụng</h4>${guide.how}</div>
         <div><h4 class="font-bold text-xs text-orange-700 dark:text-orange-400 mb-1">Lưu ý an toàn</h4>${guide.safety}</div>
       </div>
-      ${guide.source ? `<a href="${guide.source}" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-xs text-orange-600 dark:text-orange-400 underline">Nguồn hướng dẫn tham khảo</a>` : ''}` : '';
+      ${guide.source ? `<a href="${guide.source}" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-xs text-orange-600 dark:text-orange-400 underline">Nguồn hướng dẫn tham khảo</a>` : ''}</div></div>` : '';
   }
 }
 
@@ -1194,12 +1334,17 @@ function openRecipeModal(recipeId) {
   checkedIngredients.clear();
   userSelectedStar = 5;
 
+  const photo = recipeImageInfo(recipe);
   const modalImg = document.getElementById('modal-img');
-  modalImg.onerror = function() {
-    this.onerror = null;
-    this.src = 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=900&q=80';
-  };
-  modalImg.src = recipe.image;
+  const placeholder = document.getElementById('modal-image-placeholder');
+  placeholder.hidden = !!photo.src;
+  placeholder.querySelector('span:last-child').textContent = noPhoto.credit;
+  modalImg.hidden = !photo.src;
+  modalImg.alt = recipe.title;
+  modalImg.dataset.backup = photo.backup || '';
+  modalImg.onerror = photo.src ? () => handleRecipeImageError(modalImg) : null;
+  if (photo.src) modalImg.src = photo.src;
+  else modalImg.removeAttribute('src');
   document.getElementById('modal-category').textContent = recipe.categoryName;
   document.getElementById('modal-device-name').textContent = recipe.deviceName || recipe.device || 'Bếp gia đình';
   document.getElementById('modal-device-badge').textContent = recipe.deviceName || recipe.device || 'Bếp gia đình';
@@ -1214,19 +1359,22 @@ function openRecipeModal(recipeId) {
   document.getElementById('modal-rating-val').textContent = recipe.ratingCount === 0 ? 'Mới' : (recipe.rating || 4.9);
   document.getElementById('modal-rating-count').textContent = recipe.ratingCount ?? 100;
 
-  // Chỉ hiển thị nguồn và ghi chú ảnh của dữ liệu vùng miền được biên soạn.
+  // Photo provenance is independent of the recipe's cultural/cooking sources.
   const sourceBox = document.getElementById('modal-recipe-source');
   const sourceLink = document.getElementById('modal-source-link');
+  const imageLink = document.getElementById('modal-image-link');
   const isCurated = (typeof newRegionalRecipes !== 'undefined' && newRegionalRecipes.includes(recipe)) ||
     (typeof newCookbookRecipes !== 'undefined' && newCookbookRecipes.includes(recipe));
-  sourceBox.classList.toggle('hidden', !isCurated);
+  sourceBox.classList.remove('hidden');
+  document.getElementById('modal-image-credit').textContent = photo.credit + (isCurated ? ' · Công thức phiên bản gia đình · Chi phí và thời gian tham khảo' : '');
+  sourceLink.hidden = !isCurated;
   if (isCurated) {
     sourceLink.href = recipe.source;
     sourceLink.textContent = recipe.sourceLabel || 'Tìm hiểu thêm về món ăn và nguồn tham khảo';
-    document.getElementById('modal-image-credit').textContent = recipe.imageCredit + ' · Công thức phiên bản gia đình · Chi phí và thời gian tham khảo';
-  } else {
-    sourceLink.removeAttribute('href');
-  }
+  } else sourceLink.removeAttribute('href');
+  imageLink.hidden = !photo.link;
+  if (photo.link) imageLink.href = photo.link;
+  else imageLink.removeAttribute('href');
 
   updateModalFavButton();
   updateServingsAndCostDisplay();
@@ -1687,7 +1835,7 @@ function handleAddRecipeSubmit(e) {
     categoryName: catMap[category] || 'Món Gia Đình',
     device,
     deviceName: device,
-    image: 'https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=80',
+    image: '',
     description: desc,
     prepTime,
     cookTime,
@@ -1749,3 +1897,4 @@ function showToast(message, type = "info") {
 
 
 // ============================================================================
+

@@ -68,3 +68,93 @@ Mỗi ảnh trỏ đến tệp tương ứng trên Wikimedia Commons; trang tệ
 - **Đậu phụ áp chảo sả ớt** — [assets/regional/dau-phu-ap-chao-sa-ot.webp](assets/regional/dau-phu-ap-chao-sa-ot.webp); [nguồn tham khảo](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
 - **Sườn nướng mật ong bằng lò nướng** — [assets/regional/suon-nuong-mat-ong-lo-nuong.webp](assets/regional/suon-nuong-mat-ong-lo-nuong.webp); [nguồn tham khảo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
 - **Bánh bao nhân nấm hấp** — [assets/regional/banh-bao-nhan-nam-hap.webp](assets/regional/banh-bao-nhan-nam-hap.webp); [nguồn tham khảo](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
+
+
+
+## Kiểm tra và cập nhật ảnh món ăn, dụng cụ (26/12/2026)
+
+64 ảnh minh họa món ăn bổ sung và 16 ảnh dụng cụ minh họa được tạo bằng AI riêng cho CookBook, không phải ảnh chụp món thực tế hoặc ảnh sản phẩm của hãng. Mỗi ảnh món được gắn theo ID riêng trong app.js; ảnh thiết bị gắn theo nhóm thiết bị. Không dùng ảnh ngẫu nhiên thay cho ảnh bị lỗi. Món chưa có ảnh tương ứng hiển thị trạng thái chưa có ảnh; dữ liệu công thức gốc vẫn được giữ nguyên. Các ảnh nguồn Cookpad và Wikimedia đã ghi nhận riêng trong dữ liệu được giữ ở nơi phù hợp nhưng mạng bên ngoài có thể không tải được.
+
+- **Cơm gà Hội An** (`ma014-com-ga-hoi-an`) — [assets/recipes/com-ga-hoi-an.webp](assets/recipes/com-ga-hoi-an.webp).
+- **Cơm gà xối mỡ** (`ma015-com-ga-xoi-mo`) — [assets/recipes/com-ga-xoi-mo.webp](assets/recipes/com-ga-xoi-mo.webp).
+- **Cơm chiên trứng muối** (`ma019-com-chien-trung-muoi`) — [assets/recipes/com-chien-trung-muoi.webp](assets/recipes/com-chien-trung-muoi.webp).
+- **Cơm chiên chay** (`ma020-com-chien-chay`) — [assets/recipes/com-chien-chay.webp](assets/recipes/com-chien-chay.webp).
+- **Cá kho riềng** (`ma023-ca-kho-rieng`) — [assets/recipes/ca-kho-rieng.webp](assets/recipes/ca-kho-rieng.webp).
+- **Cá basa kho thơm** (`ma024-ca-basa-kho-thom`) — [assets/recipes/ca-basa-kho-thom.webp](assets/recipes/ca-basa-kho-thom.webp).
+- **Cá nục kho cà** (`ma025-ca-nuc-kho-ca`) — [assets/recipes/ca-nuc-kho-ca.webp](assets/recipes/ca-nuc-kho-ca.webp).
+- **Tôm rim mặn ngọt** (`ma027-tom-rim-man-ngot`) — [assets/recipes/tom-rim-man-ngot.webp](assets/recipes/tom-rim-man-ngot.webp).
+- **Nấm kho tiêu** (`ma030-nam-kho-tieu`) — [assets/recipes/nam-kho-tieu.webp](assets/recipes/nam-kho-tieu.webp).
+- **Mì xào bò** (`ma032-mi-xao-bo`) — [assets/recipes/mi-xao-bo.webp](assets/recipes/mi-xao-bo.webp).
+- **Bò xào hành tây** (`ma034-bo-xao-hanh-tay`) — [assets/recipes/bo-xao-hanh-tay.webp](assets/recipes/bo-xao-hanh-tay.webp).
+- **Bò xào bông cải** (`ma035-bo-xao-bong-cai`) — [assets/recipes/bo-xao-bong-cai.webp](assets/recipes/bo-xao-bong-cai.webp).
+- **Đậu que xào thịt bò** (`ma037-dau-que-xao-thit-bo`) — [assets/recipes/dau-que-xao-thit-bo.webp](assets/recipes/dau-que-xao-thit-bo.webp).
+- **Mướp xào trứng** (`ma039-muop-xao-trung`) — [assets/recipes/muop-xao-trung.webp](assets/recipes/muop-xao-trung.webp).
+- **Mì xào chay** (`ma040-mi-xao-chay`) — [assets/recipes/mi-xao-chay.webp](assets/recipes/mi-xao-chay.webp).
+- **Canh bí đỏ nấu tôm** (`ma042-canh-bi-do-nau-tom`) — [assets/recipes/canh-bi-do-nau-tom.webp](assets/recipes/canh-bi-do-nau-tom.webp).
+- **Canh rau ngót thịt bằm** (`ma043-canh-rau-ngot-thit-bam`) — [assets/recipes/canh-rau-ngot-thit-bam.webp](assets/recipes/canh-rau-ngot-thit-bam.webp).
+- **Canh cải nấu thịt bằm** (`ma044-canh-cai-nau-thit-bam`) — [assets/recipes/canh-cai-nau-thit-bam.webp](assets/recipes/canh-cai-nau-thit-bam.webp).
+- **Canh cà chua trứng** (`ma045-canh-ca-chua-trung`) — [assets/recipes/canh-ca-chua-trung.webp](assets/recipes/canh-ca-chua-trung.webp).
+- **Canh bí xanh nấu tôm** (`ma047-canh-bi-xanh-nau-tom`) — [assets/recipes/canh-bi-xanh-nau-tom.webp](assets/recipes/canh-bi-xanh-nau-tom.webp).
+- **Canh sườn khoai tây cà rốt** (`ma048-canh-suon-khoai-tay-ca-rot`) — [assets/recipes/canh-suon-khoai-tay-ca-rot.webp](assets/recipes/canh-suon-khoai-tay-ca-rot.webp).
+- **Canh rong biển đậu phụ** (`ma049-canh-rong-bien-dau-phu`) — [assets/recipes/canh-rong-bien-dau-phu.webp](assets/recipes/canh-rong-bien-dau-phu.webp).
+- **Canh nấm chay** (`ma050-canh-nam-chay`) — [assets/recipes/canh-nam-chay.webp](assets/recipes/canh-nam-chay.webp).
+- **Cá chiên giòn** (`ma053-ca-chien-gion`) — [assets/recipes/ca-chien-gion.webp](assets/recipes/ca-chien-gion.webp).
+- **Chả lá lốt** (`ma054-cha-la-lot`) — [assets/recipes/cha-la-lot.webp](assets/recipes/cha-la-lot.webp).
+- **Sườn nướng mật ong** (`ma055-suon-nuong-mat-ong`) — [assets/recipes/suon-nuong-mat-ong.webp](assets/recipes/suon-nuong-mat-ong.webp).
+- **Gà nướng muối ớt** (`ma056-ga-nuong-muoi-ot`) — [assets/recipes/ga-nuong-muoi-ot.webp](assets/recipes/ga-nuong-muoi-ot.webp).
+- **Tôm hấp bia** (`ma057-tom-hap-bia`) — [assets/recipes/tom-hap-bia.webp](assets/recipes/tom-hap-bia.webp).
+- **Chả mực Hạ Long** (`ma058-cha-muc-ha-long`) — [assets/recipes/cha-muc-ha-long.webp](assets/recipes/cha-muc-ha-long.webp).
+- **Bánh tôm Hồ Tây** (`ma059-banh-tom-ho-tay`) — [assets/recipes/banh-tom-ho-tay.webp](assets/recipes/banh-tom-ho-tay.webp).
+- **Bánh khoai lang chiên** (`ma060-banh-khoai-lang-chien`) — [assets/recipes/banh-khoai-lang-chien.webp](assets/recipes/banh-khoai-lang-chien.webp).
+- **Đậu phụ sốt cà chua** (`ma061-dau-phu-sot-ca-chua`) — [assets/recipes/dau-phu-sot-ca-chua.webp](assets/recipes/dau-phu-sot-ca-chua.webp).
+- **Đậu hũ kho nấm** (`ma063-dau-hu-kho-nam`) — [assets/recipes/dau-hu-kho-nam.webp](assets/recipes/dau-hu-kho-nam.webp).
+- **Cà tím om đậu** (`ma064-ca-tim-om-dau`) — [assets/recipes/ca-tim-om-dau.webp](assets/recipes/ca-tim-om-dau.webp).
+- **Bún măng chay** (`ma065-bun-mang-chay`) — [assets/recipes/bun-mang-chay.webp](assets/recipes/bun-mang-chay.webp).
+- **Canh chua chay** (`ma066-canh-chua-chay`) — [assets/recipes/canh-chua-chay.webp](assets/recipes/canh-chua-chay.webp).
+- **Bún gạo xào chay** (`ma067-bun-gao-xao-chay`) — [assets/recipes/bun-gao-xao-chay.webp](assets/recipes/bun-gao-xao-chay.webp).
+- **Đậu phụ hấp nấm** (`ma070-dau-phu-hap-nam`) — [assets/recipes/dau-phu-hap-nam.webp](assets/recipes/dau-phu-hap-nam.webp).
+- **Bánh flan** (`ma077-banh-flan`) — [assets/recipes/banh-flan.webp](assets/recipes/banh-flan.webp).
+- **Chè đậu xanh** (`ma079-che-dau-xanh`) — [assets/recipes/che-dau-xanh.webp](assets/recipes/che-dau-xanh.webp).
+- **Chè khoai dẻo** (`ma080-che-khoai-deo`) — [assets/recipes/che-khoai-deo.webp](assets/recipes/che-khoai-deo.webp).
+- **Sữa ngô** (`ma081-sua-ngo`) — [assets/recipes/sua-ngo.webp](assets/recipes/sua-ngo.webp).
+- **Trà đào cam sả** (`ma083-tra-dao-cam-sa`) — [assets/recipes/tra-dao-cam-sa.webp](assets/recipes/tra-dao-cam-sa.webp).
+- **Nước chanh mật ong** (`ma084-nuoc-chanh-mat-ong`) — [assets/recipes/nuoc-chanh-mat-ong.webp](assets/recipes/nuoc-chanh-mat-ong.webp).
+- **Sữa đậu nành** (`ma085-sua-dau-nanh`) — [assets/recipes/sua-dau-nanh.webp](assets/recipes/sua-dau-nanh.webp).
+- **Gà rang gừng** (`ma092-ga-rang-gung`) — [assets/recipes/ga-rang-gung.webp](assets/recipes/ga-rang-gung.webp).
+- **Canh mồng tơi nấu tôm** (`ma093-canh-mong-toi-nau-tom`) — [assets/recipes/canh-mong-toi-nau-tom.webp](assets/recipes/canh-mong-toi-nau-tom.webp).
+- **Tôm sốt bơ tỏi** (`ma096-tom-sot-bo-toi`) — [assets/recipes/tom-sot-bo-toi.webp](assets/recipes/tom-sot-bo-toi.webp).
+- **Xôi ngũ sắc Sơn La** (`ma2524-xoi-ngu-sac-son-la`) — [assets/recipes/xoi-ngu-sac-son-la.webp](assets/recipes/xoi-ngu-sac-son-la.webp).
+- **Cơm lam** (`ma2534-com-lam`) — [assets/recipes/com-lam.webp](assets/recipes/com-lam.webp).
+- **Bún bò Huế** (`ma002-bun-bo-hue`) — [assets/recipes/bun-bo-hue.webp](assets/recipes/bun-bo-hue.webp).
+- **Mì Quảng** (`ma2598-mi-quang`) — [assets/recipes/mi-quang.webp](assets/recipes/mi-quang.webp).
+- **Cao lầu Hội An** (`ma2502-cao-lau`) — [assets/recipes/cao-lau.webp](assets/recipes/cao-lau.webp).
+- **Bánh bèo chén** (`ma074-banh-beo-chen`) — [assets/recipes/banh-beo-chen.webp](assets/recipes/banh-beo-chen.webp).
+- **Bánh bột lọc Huế** (`ma2513-banh-bot-loc-hue`) — [assets/recipes/banh-bot-loc-hue.webp](assets/recipes/banh-bot-loc-hue.webp).
+- **Bún mắm nêm Đà Nẵng** (`ma2510-bun-mam-nem-da-nang`) — [assets/recipes/bun-mam-nem-da-nang.webp](assets/recipes/bun-mam-nem-da-nang.webp).
+- **Cơm tấm sườn nướng** (`ma013-com-tam-suon-nuong`) — [assets/recipes/com-tam-suon-nuong.webp](assets/recipes/com-tam-suon-nuong.webp).
+- **Hủ tiếu Nam Vang** (`ma004-hu-tieu-nam-vang`) — [assets/recipes/hu-tieu-nam-vang.webp](assets/recipes/hu-tieu-nam-vang.webp).
+- **Bánh xèo** (`ma071-banh-xeo`) — [assets/recipes/banh-xeo.webp](assets/recipes/banh-xeo.webp).
+- **Canh chua cá** (`ma041-canh-chua-ca`) — [assets/recipes/canh-chua-ca.webp](assets/recipes/canh-chua-ca.webp).
+- **Cá kho tộ** (`ma022-ca-kho-to`) — [assets/recipes/ca-kho-to.webp](assets/recipes/ca-kho-to.webp).
+- **Bún mắm** (`ma2501-bun-mam`) — [assets/recipes/bun-mam.webp](assets/recipes/bun-mam.webp).
+- **Gỏi cuốn** (`ma2596-goi-cuon`) — [assets/recipes/goi-cuon.webp](assets/recipes/goi-cuon.webp).
+- **Phở bò** (`ma001-pho-bo`) — [assets/recipes/pho-bo.webp](assets/recipes/pho-bo.webp).
+
+### Thiết bị và dụng cụ
+
+- **Nồi chiên không dầu** — [assets/devices/air-fryer.webp](assets/devices/air-fryer.webp).
+- **Lò vi sóng** — [assets/devices/microwave.webp](assets/devices/microwave.webp).
+- **Nồi cơm điện** — [assets/devices/rice.webp](assets/devices/rice.webp).
+- **Nồi áp suất** — [assets/devices/pressure.webp](assets/devices/pressure.webp).
+- **Nồi inox** — [assets/devices/pot.webp](assets/devices/pot.webp).
+- **Nồi đất** — [assets/devices/clay.webp](assets/devices/clay.webp).
+- **Nồi hấp** — [assets/devices/steamer.webp](assets/devices/steamer.webp).
+- **Chảo inox** — [assets/devices/pan.webp](assets/devices/pan.webp).
+- **Chảo chống dính** — [assets/devices/nonstick.webp](assets/devices/nonstick.webp).
+- **Chảo sâu lòng** — [assets/devices/wok.webp](assets/devices/wok.webp).
+- **Chảo gang** — [assets/devices/cast-iron.webp](assets/devices/cast-iron.webp).
+- **Lò nướng điện** — [assets/devices/oven.webp](assets/devices/oven.webp).
+- **Máy xay sinh tố** — [assets/devices/blender.webp](assets/devices/blender.webp).
+- **Ấm đun nước** — [assets/devices/kettle.webp](assets/devices/kettle.webp).
+- **Dao và thớt** — [assets/devices/knife-board.webp](assets/devices/knife-board.webp).
+- **Cốc và thìa đong** — [assets/devices/measuring-cups.webp](assets/devices/measuring-cups.webp).
