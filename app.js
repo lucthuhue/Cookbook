@@ -60,6 +60,7 @@ let userSelectedStar = 5;
 // Cooking Mode State
 let currentCookingRecipe = null;
 let currentCookingStepIndex = 0;
+let currentCookingServings = 4;
 let cookingTimerInterval = null;
 let cookingTimerRemainingMs = 0;
 let cookingTimerDeadline = null;
@@ -189,6 +190,7 @@ function saveLocalReview(recipeId, review) {
 // App Initialization
 document.addEventListener('DOMContentLoaded', () => {
   initTheme();
+  initBackgroundMotion();
   initRecipesData();
   setupEventListeners();
   restoreCookbookRoute();
@@ -220,7 +222,33 @@ function toggleTheme() {
     document.documentElement.classList.remove('light');
     localStorage.setItem('cookbook_theme', 'dark');
   }
+  if (typeof syncAccountPreferences === 'function') syncAccountPreferences();
   window.lucide?.createIcons();
+}
+
+// Keep decorative motion optional and remember the user's choice.
+function applyBackgroundMotion(paused) {
+  document.documentElement.classList.toggle('background-motion-paused', paused);
+  const button = document.getElementById('background-motion-toggle');
+  if (!button) return;
+  const motionSetting = document.getElementById('account-motion-enabled');
+  if (motionSetting) motionSetting.checked = !paused;
+  button.setAttribute('aria-pressed', String(paused));
+  button.title = paused ? 'Bật chuyển động nền' : 'Tạm dừng chuyển động nền';
+  button.innerHTML = `<i data-lucide="${paused ? 'play' : 'pause'}" class="w-3.5 h-3.5" aria-hidden="true"></i> <span>${paused ? 'Nền tĩnh' : 'Nền động'}</span>`;
+  window.lucide?.createIcons();
+}
+
+function initBackgroundMotion() {
+  let paused = false;
+  try { paused = localStorage.getItem('cookbook_background_motion_paused') === 'true'; } catch {}
+  applyBackgroundMotion(paused);
+}
+
+function toggleBackgroundMotion() {
+  const paused = !document.documentElement.classList.contains('background-motion-paused');
+  applyBackgroundMotion(paused);
+  try { localStorage.setItem('cookbook_background_motion_paused', String(paused)); } catch {}
 }
 
 function initRecipesData() {
@@ -393,6 +421,7 @@ function filterByQuickCategory(cat) {
 // Setup Event Listeners
 function setupEventListeners() {
   document.getElementById('theme-toggle-btn').addEventListener('click', toggleTheme);
+  document.getElementById('background-motion-toggle')?.addEventListener('click', toggleBackgroundMotion);
 
   // One persistent form, shared by every tab. Live search keeps keyboard focus.
   const searchInput = document.getElementById('search-input');
@@ -929,84 +958,55 @@ function handleRecipeImageError(img) {
 
 function createRecipeCardHTML(recipe, extraBadge = '') {
   const isFav = isFavorite(recipe.id);
-  const totalTime = (recipe.prepTime || 15) + (recipe.cookTime || 20);
+  const totalTime = (Number(recipe.prepTime) || 15) + (Number(recipe.cookTime) || 20);
+  const category = photoAttr(recipe.categoryName || recipe.category);
+  const device = photoAttr(recipe.deviceName || recipe.device || 'Bếp gia đình');
+  const difficulty = photoAttr(recipe.difficulty || 'Dễ làm');
+  const level = recipe.difficulty === 'Dễ' || recipe.difficulty === 'Dễ làm' ? 'easy' : recipe.difficulty === 'Kỳ công' ? 'hard' : 'medium';
+  const title = photoAttr(recipe.title);
+  const description = photoAttr(recipe.description);
+  const servingCount = photoAttr(recipe.defaultServings || 4);
+  const ingredientCount = (recipe.ingredients || []).length;
+  const rating = Number(recipe.rating);
+  const ratingCount = Number(recipe.ratingCount);
+  const hasRating = Number.isFinite(rating) && Number.isFinite(ratingCount) && ratingCount > 0;
 
   return `
-    <div class="recipe-card group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-[#e2e8f0] dark:border-slate-700 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col" onclick="openRecipeModal('${recipe.id}')">
-      <!-- Thumbnail -->
-      <div class="recipe-card-media relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100 dark:bg-slate-700">
+    <article class="recipe-card group" onclick="openRecipeModal('${recipe.id}')">
+      <div class="recipe-card-media">
         ${recipePhotoMarkup(recipe)}
-        <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
-        
-        <!-- Category & Device Badges -->
-        <div class="recipe-card-badges absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#ea580c] text-white shadow-sm backdrop-blur">
-            ${recipe.categoryName || recipe.category}
-          </span>
-          ${recipe.deviceName ? `
-            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#0f172a] text-white backdrop-blur shadow-sm">
-              ${recipe.deviceName}
-            </span>
-          ` : ''}
+        <div class="recipe-card-shade" aria-hidden="true"></div>
+        <div class="recipe-card-badges">
+          <span class="recipe-card-category">${category}</span>
           ${extraBadge}
         </div>
-
-        <!-- Favorite button -->
-        <button onclick="toggleFavorite('${recipe.id}', event)" class="absolute top-3 right-3 p-2.5 rounded-full bg-white/90 dark:bg-slate-900/90 text-slate-700 dark:text-slate-200 hover:text-red-500 shadow-md backdrop-blur transition-transform active:scale-90" title="Lưu vào sổ tay">
-          <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-red-500 text-red-500' : ''}"></i>
+        <button type="button" onclick="toggleFavorite('${recipe.id}', event)" class="recipe-card-favorite ${isFav ? 'is-favorite' : ''}" aria-label="${isFav ? 'Bỏ lưu' : 'Lưu'} ${title}" aria-pressed="${isFav}" title="${isFav ? 'Bỏ lưu món ăn' : 'Lưu vào sổ tay'}">
+          <i data-lucide="heart" class="w-5 h-5 ${isFav ? 'fill-red-500 text-red-500' : ''}" aria-hidden="true"></i>
         </button>
-
-        <!-- Time & Servings quick info (KHÔNG HIỆN GIÁ TIỀN & TIẾT KIỆM) -->
-        <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white text-xs font-semibold drop-shadow">
-          <div class="flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm">
-            <i data-lucide="clock" class="w-3.5 h-3.5 text-orange-400"></i>
-            <span>${totalTime} phút</span>
-          </div>
-          <div class="flex items-center gap-1.5 bg-black/50 px-2.5 py-1 rounded-full backdrop-blur-sm">
-            <i data-lucide="users" class="w-3.5 h-3.5 text-orange-200"></i>
-            <span>${recipe.defaultServings || 4} phần ăn</span>
-          </div>
-        </div>
       </div>
-
-      <!-- Card Body -->
-      <div class="recipe-card-body p-5 flex-1 flex flex-col justify-between">
-        <div>
-          <!-- Rating & Difficulty -->
-          <div class="flex items-center justify-between gap-2 mb-2 text-xs">
-            <div class="flex items-center gap-1 text-amber-500 font-bold">
-              <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-400"></i>
-              <span>${recipe.ratingCount === 0 ? "Chưa có đánh giá" : (recipe.rating || 4.9)}</span>
-              ${recipe.ratingCount === 0 ? "" : `<span class="text-slate-400 font-normal">(${recipe.ratingCount || 100})</span>`}
-            </div>
-            <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold ${
-              recipe.difficulty === 'Dễ' 
-                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-400' 
-                : recipe.difficulty === 'Kỳ công' 
-                  ? 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-400'
-                  : 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-400'
-            }">
-              ${recipe.difficulty || 'Dễ làm'}
-            </span>
-          </div>
-
-          <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#ea580c] transition-colors line-clamp-2 recipe-card-title">
-            ${recipe.title}
-          </h3>
-
-          <p class="mt-2 text-xs text-[#64748b] dark:text-slate-400 line-clamp-2 leading-relaxed font-normal">
-            ${recipe.description}
-          </p>
+      <div class="recipe-card-body">
+        <div class="recipe-card-meta">
+          <span class="recipe-card-rating ${hasRating ? '' : 'no-rating'}">
+            <i data-lucide="star" class="w-4 h-4 ${hasRating ? 'fill-amber-400' : ''}" aria-hidden="true"></i>
+            ${hasRating ? `<strong>${photoAttr(rating)}</strong><span class="recipe-card-rating-count">(${photoAttr(ratingCount)})</span>` : '<span>Chưa có đánh giá</span>'}
+          </span>
+          <span class="recipe-card-level level-${level}">${difficulty}</span>
         </div>
-
-        <div class="mt-4 pt-3 border-t border-[#e2e8f0]/70 dark:border-slate-700/60 flex items-center justify-between text-xs">
-          <span class="text-slate-400 font-medium">${(recipe.ingredients || []).length} nguyên liệu</span>
-          <button type="button" class="recipe-card-cta font-bold flex items-center gap-1" onclick="event.stopPropagation();openRecipeModal('${recipe.id}')">
-            Xem công thức <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-          </button>
+        <h3 class="font-title recipe-card-title" title="${title}">${title}</h3>
+        <p class="recipe-card-description">${description}</p>
+        <div class="recipe-card-facts">
+          <div class="recipe-card-fact"><i data-lucide="clock-3" aria-hidden="true"></i><div><small>Thời gian</small><strong>${totalTime} phút</strong></div></div>
+          <div class="recipe-card-fact"><i data-lucide="users" aria-hidden="true"></i><div><small>Khẩu phần</small><strong>${servingCount} người</strong></div></div>
         </div>
+        <div class="recipe-card-device">
+          <span><i data-lucide="cooking-pot" aria-hidden="true"></i><span>${device}</span></span>
+          <span class="recipe-card-ingredient-count">${ingredientCount} nguyên liệu</span>
+        </div>
+        <button type="button" class="recipe-card-cta" onclick="event.stopPropagation();openRecipeModal('${recipe.id}')">
+          <span>Xem công thức</span><i data-lucide="arrow-up-right" class="w-4 h-4" aria-hidden="true"></i>
+        </button>
       </div>
-    </div>
+    </article>
   `;
 }
 
@@ -1732,8 +1732,8 @@ function renderModalSteps() {
 
   container.innerHTML = activeRecipe.steps.map((st, idx) => {
     return `
-      <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-start gap-3.5">
-        <div class="w-9 h-9 rounded-2xl bg-orange-100 dark:bg-orange-950 text-[#ea580c] font-extrabold flex items-center justify-center shrink-0 text-sm border border-orange-200 dark:border-orange-900">
+      <div class="recipe-step-card p-4 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-start gap-3.5">
+        <div class="recipe-step-number w-9 h-9 rounded-2xl bg-orange-100 dark:bg-orange-950 text-[#ea580c] font-extrabold flex items-center justify-center shrink-0 text-sm border border-orange-200 dark:border-orange-900">
           ${st.step || (idx + 1)}
         </div>
 
@@ -1743,7 +1743,7 @@ function renderModalSteps() {
               ${st.title}
             </h4>
             ${st.timer ? `
-              <button onclick="startCookingModeAtStep(${idx})" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/50 text-[#ea580c] border border-orange-200 dark:border-orange-800 hover:bg-orange-100 transition-colors">
+              <button type="button" onclick="startCookingModeAtStep(${idx})" class="recipe-step-timer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-orange-50 dark:bg-orange-950/50 text-[#ea580c] border border-orange-200 dark:border-orange-800 hover:bg-orange-100 transition-colors">
                 <i data-lucide="timer" class="w-3.5 h-3.5"></i>
                 <span>Hẹn giờ: ${st.timer} phút</span>
               </button>
@@ -1823,6 +1823,7 @@ function handleReviewSubmit(e) {
 // Dedicated Cooking Mode (Chế độ vào bếp)
 function startCookingMode(recipe) {
   currentCookingRecipe = recipe;
+  currentCookingServings = Number(currentServings) || Number(recipe.defaultServings) || 4;
   currentCookingStepIndex = 0;
   openCookingModeOverlay();
 }
@@ -1830,6 +1831,7 @@ function startCookingMode(recipe) {
 function startCookingModeAtStep(stepIndex) {
   if (!activeRecipe) return;
   currentCookingRecipe = activeRecipe;
+  currentCookingServings = Number(currentServings) || Number(activeRecipe.defaultServings) || 4;
   currentCookingStepIndex = stepIndex;
   openCookingModeOverlay();
 }
@@ -1844,6 +1846,7 @@ function openCookingModeOverlay() {
 
 function exitCookingMode() {
   stopCookingTimer();
+  currentCookingRecipe = null;
   document.getElementById('cooking-mode-overlay').classList.add('hidden');
   if (!activeRecipe) {
     document.body.style.overflow = 'auto';
@@ -1893,8 +1896,10 @@ function changeCookingStep(delta) {
   const newIndex = currentCookingStepIndex + delta;
 
   if (newIndex >= steps.length) {
+    const saved = typeof saveCookingHistory === 'function' && saveCookingHistory(currentCookingRecipe, currentCookingServings);
     playTimerChime();
-    showToast("Chúc mừng bạn đã hoàn thành món ăn! Chúc cả nhà ngon miệng ❤️", "success");
+    const feedback = saved ? 'Đã lưu vào lịch sử nấu ăn!' : (typeof authUser !== 'undefined' && authUser ? 'Không thể lưu lịch sử trên trình duyệt.' : 'Đăng nhập trước khi nấu để lưu lịch sử.');
+    showToast("Bạn đã hoàn thành món ăn! " + feedback, "success");
     exitCookingMode();
     return;
   }

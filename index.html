@@ -40,7 +40,7 @@
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=visual3">
+  <link rel="stylesheet" href="style.css?v=motion5">
 </head>
 <body class="min-h-screen flex flex-col bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-600 selection:text-white">
 
@@ -180,7 +180,12 @@
     <div class="home-hero-wrap">
       <div class="home-hero" id="home-hero">
         <div class="hero-copy">
-          <p class="hero-eyebrow">Ẩm thực Việt Nam</p>
+          <div class="hero-kicker">
+            <p class="hero-eyebrow">Ẩm thực Việt Nam</p>
+            <button type="button" id="background-motion-toggle" class="background-motion-toggle" title="Tạm dừng chuyển động nền" aria-label="Tạm dừng chuyển động nền" aria-pressed="false">
+              <i data-lucide="pause" class="w-3.5 h-3.5" aria-hidden="true"></i><span>Nền động</span>
+            </button>
+          </div>
           <h1 class="font-title hero-title">Hôm nay ăn gì?<span>Nấu ngon, chuẩn vị Việt.</span></h1>
           <p class="hero-description">Khám phá <span id="home-intro-count">2.631</span> công thức, đặc sản vùng miền và cách nấu ngon cùng thiết bị gia đình.</p>
           <div class="hero-actions">
@@ -277,6 +282,35 @@
         </button>
       </div>
     </div>
+
+    <section class="featured-dishes-section" aria-labelledby="featured-dishes-title">
+      <div class="featured-dishes-header">
+        <h2 id="featured-dishes-title" class="font-title">Đặc sản dọc miền Việt Nam</h2>
+        <button type="button" onclick="switchMainTab('regions')" class="featured-dishes-link">Khám phá vùng miền <i data-lucide="arrow-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="featured-dishes-grid">
+          <button type="button" class="featured-dish-card" onclick="openRecipeModal('regional-2026-pa-pinh-top')">
+            <img src="assets/regional/pa-pinh-top.webp" alt="Pa pỉnh tộp" loading="lazy" width="506" height="336">
+            <span class="featured-dish-info"><span class="featured-dish-region">Tây Bắc</span><strong>Pa pỉnh tộp</strong><small>Ảnh minh họa AI</small></span>
+            <span class="featured-dish-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+          </button>
+          <button type="button" class="featured-dish-card" onclick="openRecipeModal('regional-2026-bun-ca-ngu-mien-trung')">
+            <img src="assets/regional/bun-ca-ngu-mien-trung.webp" alt="Bún cá ngừ miền Trung" loading="lazy" width="506" height="336">
+            <span class="featured-dish-info"><span class="featured-dish-region">Miền Trung</span><strong>Bún cá ngừ miền Trung</strong><small>Ảnh minh họa AI</small></span>
+            <span class="featured-dish-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+          </button>
+          <button type="button" class="featured-dish-card" onclick="openRecipeModal('regional-2026-banh-hong-binh-dinh')">
+            <img src="assets/regional/banh-hong-binh-dinh.webp" alt="Bánh hồng Bình Định" loading="lazy" width="506" height="336">
+            <span class="featured-dish-info"><span class="featured-dish-region">Miền Trung</span><strong>Bánh hồng Bình Định</strong><small>Ảnh minh họa AI</small></span>
+            <span class="featured-dish-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+          </button>
+          <button type="button" class="featured-dish-card" onclick="openRecipeModal('regional-2026-lau-mam')">
+            <img src="assets/regional/lau-mam.webp" alt="Lẩu mắm" loading="lazy" width="506" height="336">
+            <span class="featured-dish-info"><span class="featured-dish-region">Miền Nam</span><strong>Lẩu mắm</strong><small>Ảnh minh họa AI</small></span>
+            <span class="featured-dish-arrow" aria-hidden="true"><i data-lucide="arrow-up-right"></i></span>
+          </button>
+      </div>
+    </section>
 
     <!-- Featured Recipes Grid & Pagination for 1500 recipes -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-14" id="home-recipes-section">
@@ -536,7 +570,63 @@
   
 
 <section id="tab-regions" class="tab-content recipe-surface hidden flex-1 py-8"><div class="max-w-7xl mx-auto px-4"><h2 class="font-title text-3xl font-bold">Khám phá ẩm thực Việt Nam</h2><p class="my-3 text-slate-500">Hương vị và văn hóa ẩm thực theo từng vùng.</p><div class="flex flex-wrap gap-2 my-5" id="region-buttons"></div><p id="region-intro" class="mb-5"></p><div id="region-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div></section>
-<section id="tab-account" class="tab-content hidden flex-1 py-8"><div class="max-w-md mx-auto p-6 rounded-3xl border border-slate-200 dark:border-slate-700"><h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4"></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><button id="account-logout" class="hidden text-orange-600 underline">Đăng xuất</button><p id="account-message" role="status" class="my-3 text-sm"></p><p class="text-xs text-slate-500">Tài khoản demo chỉ lưu trên trình duyệt. Không sử dụng mật khẩu thật.</p></div></section>
+<section id="tab-account" class="tab-content recipe-surface hidden flex-1 py-8">
+    <div id="account-auth-panel" class="account-auth-panel">
+      <h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4"></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><p id="account-message" role="status" class="my-3 text-sm"></p><p class="account-demo-note">Tài khoản demo chỉ lưu trên trình duyệt. Không sử dụng mật khẩu thật.</p>
+    </div>
+    <div id="account-dashboard" class="account-dashboard hidden">
+      <header class="account-dashboard-head">
+        <div class="account-avatar" id="account-avatar" aria-hidden="true">C</div>
+        <div class="account-dashboard-identity">
+          <p class="account-dashboard-subtitle">Tài khoản CookBook</p>
+          <h1 id="account-display-name" class="font-title"></h1>
+          <p id="account-display-identity"></p>
+        </div>
+        <button type="button" id="account-logout" class="account-logout hidden"><i data-lucide="log-out" aria-hidden="true"></i> Đăng xuất</button>
+      </header>
+      <div class="account-dashboard-layout">
+        <nav class="account-sidebar" aria-label="Menu tài khoản">
+          <button type="button" id="account-settings-nav" data-account-view="settings" aria-current="page"><i data-lucide="settings" aria-hidden="true"></i><span>Hồ sơ & cài đặt</span></button>
+          <button type="button" id="account-history-nav" data-account-view="history"><i data-lucide="history" aria-hidden="true"></i><span>Lịch sử nấu ăn</span><span id="cooking-history-nav-count" class="account-count">0</span></button>
+          <button type="button" onclick="switchMainTab('profile')"><i data-lucide="bookmark" aria-hidden="true"></i><span>Sổ tay của tôi</span></button>
+        </nav>
+        <div class="account-dashboard-main">
+          <div id="account-settings-panel" class="account-settings-panel">
+            <h2 class="font-title account-section-title">Hồ sơ & cài đặt</h2>
+            <form id="account-profile-form" class="account-settings-card">
+              <h3>Thông tin cá nhân</h3>
+              <label for="account-profile-name">Họ và tên</label>
+              <input id="account-profile-name" type="text" maxlength="80" autocomplete="name" required>
+              <label for="account-profile-identity" id="account-profile-identity-label">Thông tin đăng nhập</label>
+              <input id="account-profile-identity" type="text" readonly>
+              <button type="submit" class="account-primary-button"><i data-lucide="save" aria-hidden="true"></i> Lưu thay đổi</button>
+            </form>
+            <div class="account-settings-card">
+              <h3>Giao diện</h3>
+              <div class="account-setting-row">
+                <label for="account-theme-choice"><strong>Chế độ hiển thị</strong><span>Chọn giao diện phù hợp với thiết bị.</span></label>
+                <select id="account-theme-choice"><option value="system">Theo hệ thống</option><option value="light">Sáng</option><option value="dark">Tối</option></select>
+              </div>
+              <div class="account-setting-row">
+                <label for="account-motion-enabled"><strong>Chuyển động nền</strong><span>Hiệu ứng ảnh nền nhẹ nhàng.</span></label>
+                <input type="checkbox" id="account-motion-enabled" class="account-toggle">
+              </div>
+            </div>
+            <p class="account-demo-note"><i data-lucide="info" aria-hidden="true"></i> Đây là tài khoản demo. Hồ sơ, lịch sử nấu ăn và cài đặt lưu trên trình duyệt này; chưa đồng bộ sang thiết bị khác.</p>
+          </div>
+          <section id="account-history-panel" class="account-history-panel hidden" aria-labelledby="account-history-title">
+            <div class="account-history-heading">
+              <div><h2 class="font-title account-section-title" id="account-history-title">Lịch sử nấu ăn</h2><p id="cooking-history-summary" class="account-history-summary"></p></div>
+              <button type="button" id="cooking-history-clear" class="account-secondary-button" hidden><i data-lucide="trash-2" aria-hidden="true"></i> Xóa lịch sử</button>
+            </div>
+            <div id="cooking-history-list" class="account-history-list"></div>
+            <p class="account-demo-note">Lưu tối đa 200 lần nấu gần đây, khi bạn chọn Hoàn thành món ăn trong chế độ vào bếp.</p>
+          </section>
+          <p id="account-dashboard-message" role="status" class="account-dashboard-message"></p>
+        </div>
+      </div>
+    </div>
+  </section>
   <!-- ================= TAB 6: SỔ TAY CỦA TÔI (PROFILE) ================= -->
   <section id="tab-profile" class="tab-content recipe-surface hidden flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -581,7 +671,7 @@
 
   <!-- ================= RECIPE DETAIL MODAL (NO KCAL!) ================= -->
   <div id="recipe-modal" class="fixed inset-0 z-50 hidden overflow-y-auto bg-slate-900/70 backdrop-blur-sm flex justify-center items-start p-2 sm:p-4 md:p-6 transition-all">
-    <div class="modal-container relative w-full max-w-4xl bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden my-4 sm:my-8 animate-in fade-in zoom-in-95 duration-200">
+    <div class="modal-container recipe-modal-shell relative w-full max-w-4xl bg-white dark:bg-slate-800 rounded-3xl shadow-2xl border border-slate-100 dark:border-slate-700 overflow-hidden my-4 sm:my-8 animate-in fade-in zoom-in-95 duration-200">
       
       <!-- Top Action Bar -->
       <div class="absolute top-4 right-4 z-20 flex items-center gap-2">
@@ -600,11 +690,11 @@
       </div>
 
       <!-- Hero Header -->
-      <div class="relative h-64 sm:h-80 w-full overflow-hidden bg-slate-200 dark:bg-slate-700">
+      <div class="recipe-modal-hero relative h-64 sm:h-80 w-full overflow-hidden bg-slate-200 dark:bg-slate-700">
         <div id="modal-image-placeholder" class="recipe-photo-placeholder modal-photo-placeholder" hidden><span class="recipe-photo-symbol" aria-hidden="true">🍽</span><span>Chưa có ảnh đúng món</span></div>
         <img id="modal-img" alt="Món ăn" class="recipe-photo w-full h-full object-cover" hidden>
         <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
-        <div class="absolute bottom-6 left-6 right-6 text-white">
+        <div class="recipe-modal-heading absolute bottom-6 left-6 right-6 text-white">
           <div class="flex items-center gap-2 mb-2 flex-wrap">
             <span id="modal-category" class="px-3 py-1 rounded-full text-xs font-bold bg-[#ea580c] text-white shadow-sm">Món Kho</span>
             <span id="modal-device" class="px-3 py-1 rounded-full text-xs font-bold bg-[#0f172a] text-white shadow-sm flex items-center gap-1">
@@ -623,7 +713,7 @@
       </div>
 
       <!-- Modal Body Content (WITHOUT KCAL!) -->
-      <div class="p-5 sm:p-8 space-y-8">
+      <div class="recipe-detail-content p-5 sm:p-8 space-y-8">
         <div id="modal-recipe-source" class="hidden rounded-xl border border-slate-200 dark:border-slate-700 px-4 py-3 text-xs text-slate-600 dark:text-slate-300">
           <p id="modal-image-credit"></p>
           <a id="modal-image-link" target="_blank" rel="noopener noreferrer" class="inline-block mt-1 mr-4 text-orange-600 dark:text-orange-400 underline" hidden>Xem tác giả và giấy phép ảnh</a>
@@ -631,7 +721,7 @@
         </div>
         
         <!-- Quick Stats (Prep time, Cook time, Cost, Device) NO KCAL! -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#fff7ed]/80 dark:bg-slate-700/50 border border-[#e2e8f0] dark:border-slate-600 text-xs">
+        <div class="recipe-detail-stats grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-[#fff7ed]/80 dark:bg-slate-700/50 border border-[#e2e8f0] dark:border-slate-600 text-xs">
           <div class="flex items-center gap-2.5">
             <div class="p-2 rounded-xl bg-orange-100 dark:bg-orange-950 text-[#ea580c]">
               <i data-lucide="clock" class="w-4 h-4"></i>
@@ -674,12 +764,12 @@
         </div>
 
         <!-- Serving Size Scaler & Grocery Checklist -->
-        <div class="bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 rounded-2xl p-5 shadow-sm">
+        <div class="recipe-ingredients-panel bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 rounded-2xl p-5 shadow-sm">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-700">
             <div>
               <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
                 <i data-lucide="shopping-bag" class="w-5 h-5 text-[#ea580c]"></i>
-                <span>Nguyên Liệu & Định Lượng Chuẩn</span>
+                <span>Nguyên liệu & định lượng</span>
               </h3>
               <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Tích chọn đồ đã có • Số lượng tự động co giãn theo khẩu phần</p>
             </div>
@@ -731,12 +821,12 @@
         </div>
 
         <!-- Chef's Golden Tips -->
-        <div class="p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60">
+        <div class="recipe-detail-tips p-5 rounded-2xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60">
           <div class="flex items-center gap-2.5 text-amber-800 dark:text-amber-300 font-bold text-sm sm:text-base mb-3">
             <div class="p-1.5 rounded-lg bg-amber-200 dark:bg-amber-900/80 text-amber-800 dark:text-amber-200">
               <i data-lucide="lightbulb" class="w-4 h-4"></i>
             </div>
-            <span>Mẹo Nấu Chuẩn Từ Chuyên Gia (Tuyệt đối không thất bại)</span>
+            <span>Mẹo nấu ngon</span>
           </div>
           <ul id="modal-tips-list" class="space-y-2 text-xs sm:text-sm text-amber-900 dark:text-amber-200/90 leading-relaxed">
             <!-- Rendered by app.js -->
@@ -748,7 +838,7 @@
           <div class="flex items-center justify-between mb-4">
             <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <i data-lucide="list-ordered" class="w-5 h-5 text-[#ea580c]"></i>
-              <span>Quy Trình Chế Biến Từng Bước</span>
+              <span>Các bước chế biến</span>
             </h3>
             <span class="text-xs text-slate-500 dark:text-slate-400 font-medium">Bấm giờ từng bước</span>
           </div>
@@ -800,7 +890,7 @@
       </div>
 
       <!-- Modal Footer -->
-      <div class="p-4 sm:p-6 bg-[#fff7ed]/80 dark:bg-slate-800 border-t border-[#e2e8f0] dark:border-slate-700 flex items-center justify-between gap-4">
+      <div class="recipe-modal-footer p-4 sm:p-6 bg-[#fff7ed]/80 dark:bg-slate-800 border-t border-[#e2e8f0] dark:border-slate-700 flex items-center justify-between gap-4">
         <button id="modal-bottom-close-btn" class="px-5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs sm:text-sm font-semibold hover:bg-white dark:hover:bg-slate-700 transition-colors">
           Đóng lại
         </button>
@@ -1031,8 +1121,8 @@
   
   
   
-  <script src="regional-account.js?v=regional3"></script>
-  <script src="app.js?v=timer4"></script>
+  <script src="regional-account.js?v=account5"></script>
+  <script src="app.js?v=motion5"></script>
 
   
 

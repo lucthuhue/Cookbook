@@ -269,3 +269,8 @@ Mỗi ảnh trỏ đến tệp tương ứng trên Wikimedia Commons; trang tệ
 - `assets/backgrounds/spices.webp`, `herbs.webp`, `rice.webp`, `tea.webp`: hình nền trang trí bàn bếp khi món chưa có ảnh hoặc ảnh chưa tải được.
 - Các nền này được tạo bằng AI, không phải ảnh chụp món ăn và không thay thế ảnh công thức đúng món.
 - Hai ảnh nổi bật ở trang chủ sử dụng lại ảnh minh họa của công thức Gà nướng mắc khén và Xôi vò đậu xanh.
+
+## Nền ẩm thực chuyển động
+
+- `assets/backgrounds/vietnamese-feast.webp`: ảnh minh họa AI trang trí mâm món Việt; được chuyển động bằng CSS. Đây là hình nền tổng hợp, không đại diện cho công thức riêng lẻ.
+- Dãy đặc sản trang chủ sử dụng đúng ảnh minh họa đã có của Pa pỉnh tộp, Bún cá ngừ miền Trung, Bánh hồng Bình Định và Lẩu mắm.
