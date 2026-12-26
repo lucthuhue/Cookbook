@@ -61,41 +61,50 @@ let userSelectedStar = 5;
 let currentCookingRecipe = null;
 let currentCookingStepIndex = 0;
 let cookingTimerInterval = null;
-let cookingTimerRemainingSeconds = 0;
+let cookingTimerRemainingMs = 0;
+let cookingTimerDeadline = null;
 let isCookingTimerRunning = false;
 
 // Web Audio API Context for Chimes
 let audioCtx = null;
 
-function playTimerChime() {
+// Unlock audio during the user's Start click, especially on iOS/iPadOS.
+function prepareTimerAudio() {
   try {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioCtx) audioCtx = new AudioContextClass();
     if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
+      return audioCtx.resume().then(() => audioCtx).catch(() => null);
     }
+    return Promise.resolve(audioCtx);
+  } catch (err) {
+    console.warn("Web Audio setup error:", err);
+    return null;
+  }
+}
 
-    const now = audioCtx.currentTime;
+function playTimerChime() {
+  const ready = prepareTimerAudio();
+  if (!ready) return;
+  ready.then(ctx => {
+    if (!ctx || ctx.state !== 'running') return;
+    const now = ctx.currentTime;
     const notes = [1046.50, 1318.51, 1567.98, 2093.00];
     notes.forEach((freq, index) => {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      const start = now + index * 0.14;
       osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + index * 0.14);
-      gain.gain.setValueAtTime(0.3, now + index * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + index * 0.14 + 0.6);
-      
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.3, start);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.6);
       osc.connect(gain);
-      gain.connect(audioCtx.destination);
-      
-      osc.start(now + index * 0.14);
-      osc.stop(now + index * 0.14 + 0.7);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.7);
     });
-  } catch (err) {
-    console.warn("Web Audio chime alert error:", err);
-  }
+  }).catch(err => console.warn("Web Audio chime alert error:", err));
 }
 
 // Storage Helpers
@@ -527,6 +536,9 @@ function setupEventListeners() {
   document.getElementById('cm-next-step-btn').addEventListener('click', () => changeCookingStep(1));
   document.getElementById('cm-timer-toggle-btn').addEventListener('click', toggleCookingTimer);
   document.getElementById('cm-timer-reset-btn').addEventListener('click', resetCookingTimer);
+  // Recalculate immediately after the browser throttles a background tab.
+  document.addEventListener('visibilitychange', syncCookingTimer);
+  window.addEventListener('pageshow', syncCookingTimer);
 
   // Add Custom Recipe Modal
   const addModal = document.getElementById('add-recipe-modal');
@@ -1831,8 +1843,7 @@ function openCookingModeOverlay() {
 }
 
 function exitCookingMode() {
-  clearInterval(cookingTimerInterval);
-  isCookingTimerRunning = false;
+  stopCookingTimer();
   document.getElementById('cooking-mode-overlay').classList.add('hidden');
   if (!activeRecipe) {
     document.body.style.overflow = 'auto';
@@ -1853,17 +1864,9 @@ function renderCurrentCookingStep() {
   document.getElementById('cm-step-desc').textContent = step.desc;
 
   const timerContainer = document.getElementById('cm-timer-container');
-  clearInterval(cookingTimerInterval);
-  isCookingTimerRunning = false;
-
-  if (step.timer && step.timer > 0) {
-    timerContainer.classList.remove('hidden');
-    cookingTimerRemainingSeconds = step.timer * 60;
-    updateCookingTimerDisplay();
-    updateTimerToggleButton(false);
-  } else {
-    timerContainer.classList.add('hidden');
-  }
+  const hasTimer = getCookingStepDurationMs() > 0;
+  timerContainer.classList.toggle('hidden', !hasTimer);
+  resetCookingTimer();
 
   const prevBtn = document.getElementById('cm-prev-step-btn');
   const nextBtn = document.getElementById('cm-next-step-btn');
@@ -1902,74 +1905,90 @@ function changeCookingStep(delta) {
   }
 }
 
+function getCookingStepDurationMs() {
+  const timer = Number(currentCookingRecipe?.steps?.[currentCookingStepIndex]?.timer);
+  return Number.isFinite(timer) && timer > 0 ? Math.round(timer * 60000) : 0;
+}
+
 function updateCookingTimerDisplay() {
-  const minutes = Math.floor(cookingTimerRemainingSeconds / 60);
-  const seconds = cookingTimerRemainingSeconds % 60;
+  const totalSeconds = Math.ceil(Math.max(0, cookingTimerRemainingMs) / 1000);
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
   const text = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
   document.getElementById('cm-timer-display').textContent = text;
 }
 
-function updateTimerToggleButton(running) {
+function updateTimerToggleButton(running, paused = false) {
   const toggleBtn = document.getElementById('cm-timer-toggle-btn');
-  const toggleText = document.getElementById('cm-timer-toggle-text');
   const display = document.getElementById('cm-timer-display');
+  const text = running ? 'Tạm dừng' : paused ? 'Tiếp tục' : 'Bắt đầu';
+  const icon = running ? 'pause' : 'play';
 
-  if (running) {
-    toggleText.textContent = "Tạm dừng";
-    toggleBtn.innerHTML = `<i data-lucide="pause" class="w-4 h-4 fill-white"></i> <span>Tạm dừng</span>`;
-    toggleBtn.classList.replace('bg-[#ea580c]', 'bg-amber-600');
-    display.classList.add('timer-active');
-  } else {
-    toggleText.textContent = "Bắt đầu";
-    toggleBtn.innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-white"></i> <span>Bắt đầu</span>`;
-    toggleBtn.classList.replace('bg-amber-600', 'bg-[#ea580c]');
-    display.classList.remove('timer-active');
-  }
+  // Preserve the label ID every time the icon changes; replacing it without
+  // the ID caused Start/Pause/Reset to throw after the first interaction.
+  toggleBtn.innerHTML = `<i data-lucide="${icon}" class="w-4 h-4 fill-white" aria-hidden="true"></i> <span id="cm-timer-toggle-text">${text}</span>`;
+  toggleBtn.classList.toggle('bg-[#ea580c]', !running);
+  toggleBtn.classList.toggle('bg-amber-600', running);
+  display.classList.toggle('timer-active', running);
   window.lucide?.createIcons();
+}
+
+function setCookingTimerStatus(text) {
+  document.getElementById('cm-timer-status').textContent = text;
+}
+
+function stopCookingTimer() {
+  if (cookingTimerInterval !== null) clearInterval(cookingTimerInterval);
+  cookingTimerInterval = null;
+  cookingTimerDeadline = null;
+  isCookingTimerRunning = false;
+}
+
+function syncCookingTimer() {
+  if (!isCookingTimerRunning || cookingTimerDeadline === null) return;
+  // Use the deadline rather than decrementing a counter; late ticks catch up.
+  cookingTimerRemainingMs = Math.max(0, cookingTimerDeadline - Date.now());
+  updateCookingTimerDisplay();
+  if (cookingTimerRemainingMs === 0) {
+    stopCookingTimer();
+    updateTimerToggleButton(false);
+    setCookingTimerStatus('Đã hết giờ! Kiểm tra món ăn.');
+    playTimerChime();
+    showToast("⏰ Hết giờ bước này! Kiểm tra món ăn ngay nhé.", "info");
+  }
 }
 
 function toggleCookingTimer() {
   if (isCookingTimerRunning) {
-    clearInterval(cookingTimerInterval);
-    isCookingTimerRunning = false;
-    updateTimerToggleButton(false);
-  } else {
-    if (cookingTimerRemainingSeconds <= 0) {
-      resetCookingTimer();
-    }
-    isCookingTimerRunning = true;
-    updateTimerToggleButton(true);
-
-    cookingTimerInterval = setInterval(() => {
-      if (cookingTimerRemainingSeconds > 0) {
-        cookingTimerRemainingSeconds--;
-        updateCookingTimerDisplay();
-
-        if (cookingTimerRemainingSeconds === 0) {
-          clearInterval(cookingTimerInterval);
-          isCookingTimerRunning = false;
-          updateTimerToggleButton(false);
-          playTimerChime();
-          showToast("⏰ Hết giờ bước này! Kiểm tra món ăn ngay nhé.", "info");
-        }
-      }
-    }, 1000);
+    syncCookingTimer();
+    if (!isCookingTimerRunning) return;
+    stopCookingTimer();
+    updateTimerToggleButton(false, true);
+    setCookingTimerStatus('Đã tạm dừng');
+    return;
   }
+
+  if (cookingTimerRemainingMs <= 0) resetCookingTimer();
+  if (cookingTimerRemainingMs <= 0) return;
+
+  // One click starts the timer and enables the optional sound alert.
+  prepareTimerAudio();
+  cookingTimerDeadline = Date.now() + cookingTimerRemainingMs;
+  isCookingTimerRunning = true;
+  setCookingTimerStatus('Đang đếm ngược');
+  updateTimerToggleButton(true);
+  syncCookingTimer();
+  if (isCookingTimerRunning) cookingTimerInterval = setInterval(syncCookingTimer, 200);
 }
 
 function resetCookingTimer() {
-  clearInterval(cookingTimerInterval);
-  isCookingTimerRunning = false;
-  if (!currentCookingRecipe) return;
-  const step = currentCookingRecipe.steps[currentCookingStepIndex];
-  if (step && step.timer) {
-    cookingTimerRemainingSeconds = step.timer * 60;
-  } else {
-    cookingTimerRemainingSeconds = 0;
-  }
+  stopCookingTimer();
+  cookingTimerRemainingMs = getCookingStepDurationMs();
+  setCookingTimerStatus('');
   updateCookingTimerDisplay();
   updateTimerToggleButton(false);
 }
+
 
 // Add Custom Recipe Handler
 function handleAddRecipeSubmit(e) {

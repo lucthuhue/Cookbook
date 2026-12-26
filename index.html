@@ -855,16 +855,17 @@
             <span>Đồng hồ bấm giờ</span>
           </div>
 
-          <div id="cm-timer-display" class="text-5xl sm:text-6xl font-mono font-black tracking-widest text-orange-400 my-2">
+          <div id="cm-timer-display" role="timer" aria-live="off" aria-label="Thời gian nấu còn lại" class="text-5xl sm:text-6xl font-mono font-black tracking-widest text-orange-400 my-2">
             00:00
           </div>
 
+          <p id="cm-timer-status" role="status" aria-live="polite" class="min-h-[1.25rem] text-sm font-semibold text-orange-200 text-center"></p>
           <div class="flex items-center gap-3 mt-4">
-            <button id="cm-timer-toggle-btn" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-sm shadow-lg shadow-orange-600/30 transition-transform active:scale-95">
+            <button type="button" id="cm-timer-toggle-btn" class="flex items-center gap-2 px-6 py-2.5 rounded-xl bg-[#ea580c] hover:bg-[#c2410c] text-white font-bold text-sm shadow-lg shadow-orange-600/30 transition-transform active:scale-95">
               <i data-lucide="play" class="w-4 h-4 fill-white"></i>
               <span id="cm-timer-toggle-text">Bắt đầu</span>
             </button>
-            <button id="cm-timer-reset-btn" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="Đặt lại">
+            <button type="button" id="cm-timer-reset-btn" class="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 transition-colors" title="Đặt lại">
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
             </button>
           </div>
@@ -1031,7 +1032,7 @@
   
   
   <script src="regional-account.js?v=regional3"></script>
-  <script src="app.js?v=visual3"></script>
+  <script src="app.js?v=timer4"></script>
 
   
 
