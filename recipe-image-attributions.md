@@ -36,3 +36,35 @@ Mỗi ảnh trỏ đến tệp tương ứng trên Wikimedia Commons; trang tệ
 - **Thắng cố Bắc Hà** — công thức: [https://dacsanhagiang.net/dac-san-3-mien/](https://dacsanhagiang.net/dac-san-3-mien/); ảnh: [Avlxyz](https://commons.wikimedia.org/wiki/File:Th%E1%BA%AFng_c%E1%BB%91.jpg), CC BY-SA 2.0.
 - **Khâu nhục Lạng Sơn** — công thức: [https://en.wikipedia.org/wiki/List_of_Vietnamese_culinary_specialities](https://en.wikipedia.org/wiki/List_of_Vietnamese_culinary_specialities); ảnh: [Leduong5004864](https://commons.wikimedia.org/wiki/File:Thit_Khau_Nhuc_ANSa_Hanoi.jpg), CC BY-SA 4.0.
 - **Bánh tét lá cẩm Cần Thơ** — công thức: [https://en.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t](https://en.wikipedia.org/wiki/B%C3%A1nh_t%C3%A9t); ảnh: [Tienduongproduction](https://commons.wikimedia.org/wiki/File:%C4%90%E1%BA%B7c_s%E1%BA%A3n_C%E1%BA%A7n_Th%C6%A1.jpg), CC BY-SA 4.0.
+
+## Ảnh minh họa AI lưu cục bộ (22 và 26/12/2026)
+
+27 ảnh dưới đây là ảnh minh họa tạo bằng AI riêng cho CookBook, không phải ảnh chụp thực tế hoặc ảnh lấy từ các nguồn công thức. Nguồn tham khảo văn hóa/an toàn của từng món được ghi riêng trong dữ liệu và giao diện chi tiết.
+
+- **Pa pỉnh tộp** — [assets/regional/pa-pinh-top.webp](assets/regional/pa-pinh-top.webp); [nguồn tham khảo](https://dantoc.vietnamtourism.gov.vn/en/pa-pinh-top-the-renowned-grilled-fish-specialty-in-the-culinary-culture-of-the-thai-people/).
+- **Chẩm chéo** — [assets/regional/cham-cheo.webp](assets/regional/cham-cheo.webp); [nguồn tham khảo](https://govietnam.travel/food/cham-cheo-cham-cheo-2-2/).
+- **Bê chao Mộc Châu** — [assets/regional/be-chao-moc-chau.webp](assets/regional/be-chao-moc-chau.webp); [nguồn tham khảo](https://govietnam.travel/food/be-chao-moc-chau-2/).
+- **Thịt trâu gác bếp** — [assets/regional/thit-trau-gac-bep.webp](assets/regional/thit-trau-gac-bep.webp); [nguồn tham khảo](https://nongthon.vietnamtourism.gov.vn/lai-chau-than-uyen-xay-dung-va-giu-vung-san-pham-ocop/).
+- **Don Quảng Ngãi** — [assets/regional/don-quang-ngai.webp](assets/regional/don-quang-ngai.webp); [nguồn tham khảo](https://tuoitre.vn/don-quang-ngai-20251014170056514.htm).
+- **Bánh hồng Bình Định** — [assets/regional/banh-hong-binh-dinh.webp](assets/regional/banh-hong-binh-dinh.webp); [nguồn tham khảo](https://vinpearl.com/vi/banh-hong-binh-dinh-dac-san-lam-qua-nuc-danh-xu-nau).
+- **Bún cá ngừ miền Trung** — [assets/regional/bun-ca-ngu-mien-trung.webp](assets/regional/bun-ca-ngu-mien-trung.webp); [nguồn tham khảo](https://vnexpress.net/nau-bun-ca-ngu-dung-kieu-mien-trung-3680119.html).
+- **Lẩu mắm** — [assets/regional/lau-mam.webp](assets/regional/lau-mam.webp); [nguồn tham khảo](https://vietnamtourism.vn/index.php/news/items/25791).
+- **Gỏi sầu đâu An Giang** — [assets/regional/goi-sau-dau.webp](assets/regional/goi-sau-dau.webp); [nguồn tham khảo](https://checkinangiang.vn/vi/detailnews/?id=cuisine_10350&t=goi-kho-ca-loc-sau-dau).
+- **Xôi vò đậu xanh** — [assets/regional/xoi-vo-dau-xanh.webp](assets/regional/xoi-vo-dau-xanh.webp); [nguồn tham khảo](https://vietnamnet.vn/huong-dan-nau-xoi-vo-va-ruou-nep-than-cho-ngay-tet-doan-ngo-308271.html).
+- **Gà nướng mắc khén** — [assets/regional/ga-nuong-mac-khen.webp](assets/regional/ga-nuong-mac-khen.webp); [nguồn tham khảo](https://dantoc.vietnamtourism.gov.vn/nhung-mon-am-thuc-dac-trung-vung-tay-bac/).
+- **Thịt lợn bản nướng riềng sả** — [assets/regional/lon-ban-nuong-rieng-sa.webp](assets/regional/lon-ban-nuong-rieng-sa.webp); [nguồn tham khảo](https://dantoc.vietnamtourism.gov.vn/nhung-mon-am-thuc-dac-trung-vung-tay-bac/).
+- **Mèn mén Hà Giang** — [assets/regional/men-men-ha-giang.webp](assets/regional/men-men-ha-giang.webp); [nguồn tham khảo](https://govietnam.travel/food/men-men-men-men-ngo-2/).
+- **Gà đen hầm nấm hương** — [assets/regional/ga-den-ham-nam-huong.webp](assets/regional/ga-den-ham-nam-huong.webp); [nguồn tham khảo](https://dantoc.vietnamtourism.gov.vn/ga-den-bo-duong-cua-dong-bao-mong-xu-tuyen/).
+- **Bánh tam giác mạch áp chảo** — [assets/regional/banh-tam-giac-mach-ap-chao.webp](assets/regional/banh-tam-giac-mach-ap-chao.webp); [nguồn tham khảo](https://nongthon.vietnamtourism.gov.vn/tu-hoa-tam-giac-mach-den-nhung-mon-ngon-lam-say-long-du-khach/).
+- **Khoai lang nướng nồi chiên không dầu** — [assets/regional/khoai-lang-nuong-noi-chien.webp](assets/regional/khoai-lang-nuong-noi-chien.webp); [nguồn tham khảo](https://extension.umaine.edu/food-health/2026/05/07/air-fryer-101/).
+- **Cá hồi tỏi bằng nồi chiên không dầu** — [assets/regional/ca-hoi-toi-noi-chien.webp](assets/regional/ca-hoi-toi-noi-chien.webp); [nguồn tham khảo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+- **Đùi gà ướp sữa chua nướng nồi chiên** — [assets/regional/dui-ga-sua-chua-noi-chien.webp](assets/regional/dui-ga-sua-chua-noi-chien.webp); [nguồn tham khảo](https://extension.umaine.edu/food-health/2026/05/07/air-fryer-101/).
+- **Khoai tây hấp bằng lò vi sóng** — [assets/regional/khoai-tay-hap-vi-song.webp](assets/regional/khoai-tay-hap-vi-song.webp); [nguồn tham khảo](https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens).
+- **Yến mạch chuối bằng lò vi sóng** — [assets/regional/yen-mach-chuoi-vi-song.webp](assets/regional/yen-mach-chuoi-vi-song.webp); [nguồn tham khảo](https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens).
+- **Bông cải xanh hấp lò vi sóng** — [assets/regional/bong-cai-hap-vi-song.webp](assets/regional/bong-cai-hap-vi-song.webp); [nguồn tham khảo](https://www.fda.gov/radiation-emitting-products/resources-you-radiation-emitting-products/microwave-ovens).
+- **Bò hầm khoai tây bằng nồi áp suất** — [assets/regional/bo-ham-khoai-tay-ap-suat.webp](assets/regional/bo-ham-khoai-tay-ap-suat.webp); [nguồn tham khảo](https://instantpot.com/pages/frequently-asked-questions/).
+- **Cơm gà nấm hương trộn bằng nồi cơm điện** — [assets/regional/com-ga-nam-noi-com.webp](assets/regional/com-ga-nam-noi-com.webp); [nguồn tham khảo](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
+- **Cá bống kho nghệ nồi đất** — [assets/regional/ca-bong-kho-nghe-noi-dat.webp](assets/regional/ca-bong-kho-nghe-noi-dat.webp); [nguồn tham khảo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+- **Đậu phụ áp chảo sả ớt** — [assets/regional/dau-phu-ap-chao-sa-ot.webp](assets/regional/dau-phu-ap-chao-sa-ot.webp); [nguồn tham khảo](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).
+- **Sườn nướng mật ong bằng lò nướng** — [assets/regional/suon-nuong-mat-ong-lo-nuong.webp](assets/regional/suon-nuong-mat-ong-lo-nuong.webp); [nguồn tham khảo](https://www.foodsafety.gov/food-safety-charts/safe-minimum-internal-temperatures).
+- **Bánh bao nhân nấm hấp** — [assets/regional/banh-bao-nhan-nam-hap.webp](assets/regional/banh-bao-nhan-nam-hap.webp); [nguồn tham khảo](https://www.foodsafety.gov/keep-food-safe/4-steps-to-food-safety).

@@ -159,7 +159,7 @@
         </h1>
 
         <p class="mt-3 sm:mt-4 text-sm sm:text-base text-[#64748b] dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Tra cứu hơn 2.505+ công thức món ngon mỗi ngày, cẩm nang mẹo vào bếp hữu ích, hướng dẫn nấu bằng nồi chiên không dầu và bộ tính toán nguyên liệu thông minh.
+          Tra cứu <span id="home-intro-count">2.631</span> công thức món ngon mỗi ngày, khám phá ẩm thực vùng cao và nấu ăn với các thiết bị gia đình.
         </p>
 
         <!-- Big Search Bar -->
@@ -273,10 +273,10 @@
         <div>
           <div class="flex items-center gap-2 mb-1.5">
             <span class="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest">Kho Tàng Ẩm Thực Việt</span>
-            <span id="home-recipe-badge" class="px-2.5 py-0.5 text-xs font-extrabold bg-orange-100 text-orange-700 dark:bg-orange-950/80 dark:text-orange-300 rounded-full">2,505 món ăn</span>
+            <span id="home-recipe-badge" class="px-2.5 py-0.5 text-xs font-extrabold bg-orange-100 text-orange-700 dark:bg-orange-950/80 dark:text-orange-300 rounded-full">2.631 món ăn</span>
           </div>
           <h2 class="font-title text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Toàn Bộ Công Thức Nấu Ăn Chuẩn Vị</h2>
-          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Lọc món ăn theo danh mục, thời gian nấu và chuyển trang để khám phá đầy đủ 2,505 món ăn</p>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Lọc món ăn theo danh mục, thời gian nấu và chuyển trang để khám phá đầy đủ <span id="home-total-caption">2.631</span> món ăn</p>
         </div>
         
         <!-- Filter dropdowns on Home -->
@@ -305,7 +305,7 @@
       <!-- Home Category Filter Pills -->
       <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-6 no-scrollbar" id="home-cat-pills">
         <button onclick="setHomeCategory('all')" class="home-cat-pill active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 whitespace-nowrap" data-cat="all">
-          🌟 Tất cả món (<span id="home-count-all">2.505</span>)
+          🌟 Tất cả món (<span id="home-count-all">2.631</span>)
         </button>
         <button onclick="setHomeCategory('mon-kho')" class="home-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap" data-cat="mon-kho">
           🥘 Món Kho Đậm Đà (604)
@@ -313,6 +313,7 @@
         <button onclick="setHomeCategory('mon-canh')" class="home-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap" data-cat="mon-canh">
           🍲 Món Canh Thanh Mát (566)
         </button>
+        <button onclick="setHomeCategory('mon-hap')" class="home-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap" data-cat="mon-hap">🥟 Món hấp</button>
         <button onclick="setHomeCategory('mon-nuong')" class="home-cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap" data-cat="mon-nuong">
           🍗 Chiên & Nướng Giòn (332)
         </button>
@@ -387,7 +388,7 @@
         <!-- Category Pills -->
         <div class="mt-6 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="cat-filter-pills">
           <button data-cat="all" class="cat-pill active px-4 py-2 rounded-xl text-xs font-bold transition-all bg-orange-600 text-white shadow-sm shadow-orange-600/30 whitespace-nowrap">
-            🌟 Tất Cả Món (<span id="cat-count-all">2.505</span>)
+            🌟 Tất Cả Món (<span id="cat-count-all">2.631</span>)
           </button>
           <button data-cat="mon-kho" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
             🥘 Món Kho Đậm Đà (604)
@@ -395,6 +396,7 @@
           <button data-cat="mon-canh" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
             🍲 Món Canh Thanh Mát (566)
           </button>
+          <button data-cat="mon-hap" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap">🥟 Món hấp</button>
           <button data-cat="mon-nuong" class="cat-pill px-4 py-2 rounded-xl text-xs font-bold transition-all bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-orange-50 border border-slate-200 dark:border-slate-700 whitespace-nowrap">
             🍗 Chiên & Nướng Giòn (332)
           </button>
@@ -460,38 +462,25 @@
           Vào Bếp Cùng Thiết Bị Gia Dụng Thông Minh
         </h2>
         <p class="text-sm text-[#64748b] dark:text-slate-400 mt-1">
-          Khám phá các món ăn tối ưu riêng cho Nồi chiên không dầu, Nồi cơm điện, Chảo chống dính, Bình siêu tốc...
+          Chọn thiết bị để xem công thức phù hợp, cách sử dụng và lưu ý an toàn khi nấu ăn.
         </p>
 
-        <!-- Device Filter Buttons -->
-        <div class="mt-6 flex items-center gap-2.5 overflow-x-auto pb-2 no-scrollbar" id="device-filter-tabs">
-          <button data-device="all" class="device-btn active px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 transition-all whitespace-nowrap">
-            🌟 Tất cả thiết bị (2.505)
-          </button>
-          <button data-device="Nồi chiên không dầu" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🍗 Nồi chiên không dầu (282)
-          </button>
-          <button data-device="Chảo chống dính" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🍳 Chảo chống dính (863)
-          </button>
-          <button data-device="hấp" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🥟 Xửng hấp đa năng (149)
-          </button>
-          <button data-device="Nồi đất" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🥘 Nồi đất / Nồi kho (316)
-          </button>
-          <button data-device="Nồi hầm" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🍲 Nồi hầm / Nồi canh (653)
-          </button>
-          <button data-device="Lò nướng" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🔥 Lò nướng / Bếp than (141)
-          </button>
-          <button data-device="Máy xay" class="device-btn px-4 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 transition-all whitespace-nowrap">
-            🍹 Máy xay sinh tố (12)
-          </button>
-        </div>
+        <div class="mt-5 flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="device-filter-tabs" aria-label="Lọc công thức theo dụng cụ"></div>
+
+        <div id="device-guide" class="hidden mt-4 rounded-2xl p-5 bg-orange-50 dark:bg-slate-800 border border-orange-100 dark:border-slate-700"></div>
+        <details class="mt-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 px-4 py-3 text-sm">
+          <summary class="font-semibold text-slate-800 dark:text-slate-100 cursor-pointer">Dụng cụ hỗ trợ cần có trong bếp</summary>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-3 mt-3 text-xs leading-relaxed text-slate-600 dark:text-slate-300">
+            <div><strong>Dao &amp; thớt</strong><p>Tách riêng thớt đồ sống và đồ chín.</p></div>
+            <div><strong>Cân &amp; cốc đong</strong><p>Đo nguyên liệu theo gram hoặc ml đúng công thức.</p></div>
+            <div><strong>Nhiệt kế thực phẩm</strong><p>Kiểm tra phần dày nhất của thịt, cá.</p></div>
+            <div><strong>Kẹp &amp; găng chịu nhiệt</strong><p>Gắp thực phẩm và cầm khay nóng an toàn.</p></div>
+            <div><strong>Bình đun siêu tốc</strong><p>Đun nước trong giới hạn vạch; không nấu thực phẩm nếu hãng không cho phép.</p></div>
+          </div>
+        </details>
       </div>
 
+      <p id="device-results-count" class="mb-4 text-sm font-semibold text-slate-600 dark:text-slate-300" aria-live="polite"></p>
       <div id="devices-recipes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         <!-- Rendered by app.js -->
       </div>
@@ -557,7 +546,7 @@
         <div class="flex items-center gap-4 border-t sm:border-t-0 sm:border-l border-[#e2e8f0] dark:border-slate-700 pt-4 sm:pt-0 sm:pl-6">
           <div>
             <span class="text-xs text-slate-400 block font-medium">Kho công thức chuẩn</span>
-            <span class="font-title font-extrabold text-orange-600 dark:text-orange-400 text-lg sm:text-xl">1.500+ Món</span>
+            <span class="font-title font-extrabold text-orange-600 dark:text-orange-400 text-lg sm:text-xl"><span id="footer-recipe-count">2.631</span> món</span>
             <span class="text-[10px] text-slate-400 block">Sẵn sàng vào bếp mỗi ngày</span>
           </div>
         </div>
@@ -916,6 +905,7 @@
               <option value="mon-kho">Món Kho Đậm Đà</option>
               <option value="mon-xao">Món Xào & Rang</option>
               <option value="mon-canh">Món Canh Thanh Mát</option>
+              <option value="mon-hap">Món Hấp</option>
               <option value="mon-nuong">Chiên & Nướng Giòn</option>
               <option value="mon-chay">Món Chay Thanh Tịnh</option>
               <option value="banh-anvat">Bánh & Tráng Miệng</option>
@@ -929,6 +919,15 @@
               <option value="Nồi chiên không dầu">Nồi chiên không dầu</option>
               <option value="Chảo chống dính">Chảo chống dính</option>
               <option value="Nồi hấp / Xửng hấp">Xửng hấp đa năng</option>
+              <option value="Lò vi sóng">Lò vi sóng</option>
+              <option value="Nồi cơm điện">Nồi cơm điện</option>
+              <option value="Nồi áp suất">Nồi áp suất</option>
+              <option value="Nồi canh / Nồi hầm">Nồi canh / Nồi hầm</option>
+              <option value="Nồi đất">Nồi đất</option>
+              <option value="Chảo xào / Chảo sâu lòng">Chảo xào / Chảo sâu lòng</option>
+              <option value="Chảo gang">Chảo gang</option>
+              <option value="Lò nướng">Lò nướng</option>
+              <option value="Máy xay">Máy xay</option>
               <option value="Bình đun siêu tốc / Bình lắc">Bình siêu tốc</option>
             </select>
           </div>
@@ -1015,12 +1014,12 @@
 
   <!-- Scripts -->
   <script src="recipes.js"></script>
-  <script src="content-expansion.js?v=1"></script>
+  <script src="content-expansion.js?v=2"></script>
   
   
   
-  <script src="regional-account.js?v=regional2"></script>
-  <script src="app.js?v=recipes3"></script>
+  <script src="regional-account.js?v=regional3"></script>
+  <script src="app.js?v=recipes4"></script>
 
   
 

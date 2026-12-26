@@ -217,6 +217,10 @@ function initRecipesData() {
   if (homeCountAll) homeCountAll.textContent = allRecipes.length.toLocaleString('vi-VN');
   const homeBadge = document.getElementById('home-recipe-badge');
   if (homeBadge) homeBadge.textContent = `${allRecipes.length.toLocaleString('vi-VN')} món ăn`;
+  for (const id of ['home-intro-count','home-total-caption','footer-recipe-count']) {
+    const node = document.getElementById(id);
+    if (node) node.textContent = allRecipes.length.toLocaleString('vi-VN');
+  }
 }
 
 // Main Tab Navigation Switcher - CHUYỂN KHUNG CHUẨN XÁC, KHÔNG TRÙNG NÚT CAM
@@ -424,20 +428,14 @@ function setupEventListeners() {
     renderCatalogView();
   });
 
-  // Device Filter Buttons in Tab 3
-  document.querySelectorAll('.device-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.device-btn').forEach(b => {
-        b.classList.remove('active', 'bg-orange-600', 'bg-[#0f172a]', 'text-white');
-        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
-      });
-      btn.classList.add('active', 'bg-[#0f172a]', 'text-white');
-      btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-slate-700', 'dark:text-slate-200');
-
-      currentDevice = btn.dataset.device;
-      devicesCurrentPage = 1;
-      renderDevicesView();
-    });
+  // Dùng một listener cho các bộ lọc thiết bị được tạo động.
+  const deviceTabs = document.getElementById('device-filter-tabs');
+  if (deviceTabs) deviceTabs.addEventListener('click', e => {
+    const btn = e.target.closest('button[data-device]');
+    if (!btn || !deviceTabs.contains(btn)) return;
+    currentDevice = btn.dataset.device;
+    devicesCurrentPage = 1;
+    renderDevicesView();
   });
 
   // Profile subtabs
@@ -677,7 +675,7 @@ function getFilteredHomeRecipes() {
       const titleNorm = removeVietnameseTones(r.title || '');
       const descNorm = removeVietnameseTones(r.description || '');
       const catNorm = removeVietnameseTones(r.categoryName || r.category || '');
-      const devNorm = removeVietnameseTones(r.device || '');
+      const devNorm = removeVietnameseTones([r.device, r.deviceName, r.region].filter(Boolean).join(' ').replace(/-/g,' '));
       const diffNorm = removeVietnameseTones(r.difficulty || '');
       const ingNorm = (r.ingredients || []).map(i => removeVietnameseTones(i.name || '')).join(' ');
       const tagNorm = (r.tags || []).map(t => removeVietnameseTones(t || '')).join(' ');
@@ -941,7 +939,9 @@ function renderCatalogView() {
   if (!container) return;
 
   let filtered = allRecipes.filter(r => {
-    if (currentCategory !== 'all' && r.category !== currentCategory) return false;
+    if (currentCategory === 'mon-hap') {
+      if (r.category !== 'mon-hap' && !removeVietnameseTones(r.title).includes('hap')) return false;
+    } else if (currentCategory !== 'all' && r.category !== currentCategory) return false;
     const totalTime = (r.prepTime || 0) + (r.cookTime || 0);
     if (catalogTimeFilter === 'under30' && totalTime > 30) return false;
     if (catalogTimeFilter === 'under60' && totalTime > 60) return false;
@@ -974,25 +974,58 @@ function renderCatalogView() {
   window.lucide?.createIcons();
 }
 
-// Tab 3: Render Devices View (Nấu cùng thiết bị - 1,500 recipes with pagination & filtering)
+// Tab 3: Thiết bị, số lượng món theo dữ liệu thực và hướng dẫn sử dụng.
+function normalizeCookingDevice(value) {
+  return removeVietnameseTones(String(value || '')).replace(/[-_/]+/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function matchesCookingDevice(recipe, guide) {
+  const text = normalizeCookingDevice([recipe.device, recipe.deviceName].filter(Boolean).join(' '));
+  return guide.aliases.some(alias => text.includes(normalizeCookingDevice(alias)));
+}
+
+function renderCookingDeviceControls(counts, guide) {
+  const buttons = document.getElementById('device-filter-tabs');
+  if (buttons) {
+    const groups = [{id:'all', label:'Tất cả thiết bị', icon:'🍽️'}, ...cookingDeviceGuides];
+    if (!buttons.querySelector('button[data-device]')) {
+      buttons.innerHTML = groups.map(g => `<button type="button" data-device="${g.id}" class="device-btn"><span>${g.icon} ${g.label}</span> <span data-device-count></span></button>`).join('');
+    }
+    buttons.querySelectorAll('button[data-device]').forEach(btn => {
+      const active = currentDevice === btn.dataset.device;
+      btn.className = 'device-btn px-3 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap border focus:outline-none focus:ring-2 focus:ring-orange-400 ' +
+        (active ? 'active bg-orange-600 text-white border-orange-600' : 'bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:bg-orange-50 dark:hover:bg-slate-700');
+      btn.setAttribute('aria-pressed', String(active));
+      btn.querySelector('[data-device-count]').textContent = '(' + (counts[btn.dataset.device] || 0).toLocaleString('vi-VN') + ')';
+    });
+  }
+
+  const box = document.getElementById('device-guide');
+  if (box) {
+    box.classList.toggle('hidden', !guide);
+    box.innerHTML = guide ? `<div class="flex items-center gap-3 mb-3"><span class="text-2xl" aria-hidden="true">${guide.icon}</span><h3 class="font-title text-lg font-bold text-slate-900 dark:text-white">${guide.label}</h3></div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-slate-600 dark:text-slate-300">
+        <div><h4 class="font-bold text-xs text-orange-700 dark:text-orange-400 mb-1">Dùng để</h4>${guide.use}</div>
+        <div><h4 class="font-bold text-xs text-orange-700 dark:text-orange-400 mb-1">Cách sử dụng</h4>${guide.how}</div>
+        <div><h4 class="font-bold text-xs text-orange-700 dark:text-orange-400 mb-1">Lưu ý an toàn</h4>${guide.safety}</div>
+      </div>
+      ${guide.source ? `<a href="${guide.source}" target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-xs text-orange-600 dark:text-orange-400 underline">Nguồn hướng dẫn tham khảo</a>` : ''}` : '';
+  }
+}
+
 function renderDevicesView() {
   const container = document.getElementById('devices-recipes-grid');
   const paginationContainer = document.getElementById('devices-pagination');
   if (!container) return;
 
-  let filtered = allRecipes.filter(r => {
-    if (currentDevice === 'all') return true;
-    const devNorm = removeVietnameseTones(r.device || '');
-    const curNorm = removeVietnameseTones(currentDevice);
-    if (curNorm.includes('noi chien')) return devNorm.includes('noi chien');
-    if (curNorm.includes('chao')) return devNorm.includes('chao');
-    if (curNorm.includes('hap')) return devNorm.includes('hap') || devNorm.includes('xung') || devNorm.includes('cho');
-    if (curNorm.includes('dat')) return devNorm.includes('dat') || devNorm.includes('kho');
-    if (curNorm.includes('ham')) return devNorm.includes('ham') || devNorm.includes('canh') || devNorm.includes('ninh') || devNorm.includes('ap suat') || devNorm.includes('lau');
-    if (curNorm.includes('xay')) return devNorm.includes('xay') || devNorm.includes('sinh to') || devNorm.includes('binh');
-    if (curNorm.includes('lo nuong')) return devNorm.includes('lo nuong');
-    return devNorm.includes(curNorm);
-  });
+  const guide = cookingDeviceGuides.find(g => g.id === currentDevice);
+  if (!guide) currentDevice = 'all';
+  const counts = {all:allRecipes.length};
+  for (const g of cookingDeviceGuides) counts[g.id] = allRecipes.filter(r => matchesCookingDevice(r,g)).length;
+  const filtered = guide ? allRecipes.filter(r => matchesCookingDevice(r, guide)) : allRecipes;
+  renderCookingDeviceControls(counts, guide);
+  const label = document.getElementById('device-results-count');
+  if (label) label.textContent = filtered.length.toLocaleString('vi-VN') + ' công thức' + (guide ? ' · ' + guide.label : '');
 
   const totalItems = filtered.length;
   const totalPages = Math.ceil(totalItems / DEVICES_ITEMS_PER_PAGE) || 1;
@@ -1031,7 +1064,10 @@ function renderTipsView() {
       { id: 'chiên', label: '🍗 Nem Rán & Chiên Giòn' },
       { id: 'kho', label: '🥘 Kho Cá Thịt & Nước Dùng' },
       { id: 'xào', label: '🥬 Xào Rau Xanh Mướt' },
-      { id: 'thiết bị', label: '⚡ Nồi Chiên & Chảo' },
+      { id: 'vùng cao', label: '⛰️ Món Vùng Cao' },
+      { id: 'thiết bị', label: '⚡ Thiết Bị Nhà Bếp' },
+      { id: 'vi sóng', label: '📡 Lò Vi Sóng' },
+      { id: 'áp suất', label: '🥘 Nồi Áp Suất' },
       { id: 'bảo quản', label: '🧊 Bảo Quản Thực Phẩm' },
       { id: 'gia vị', label: '🌶️ Gia Vị & Nước Chấm' },
       { id: 'nấu cơm', label: '🍚 Cơm & Xôi' },
@@ -1068,7 +1104,7 @@ function renderTipsView() {
           <span class="px-3 py-1 rounded-full text-xs font-bold bg-orange-100 dark:bg-orange-950/80 text-orange-800 dark:text-orange-300">
             💡 ${tip.category}
           </span>
-          <span class="text-xs text-slate-400 font-medium">Bí quyết chuyên gia</span>
+          <span class="text-xs text-slate-400 font-medium">Gợi ý thực hành</span>
         </div>
         <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug">
           ${tip.title}
@@ -1088,7 +1124,7 @@ function renderTipsView() {
             </li>
           `).join('')}
         </ul>
-        ${tip.source ? `<a href="${tip.source}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-orange-600 dark:text-orange-400 underline inline-block mt-3">Nguồn hướng dẫn an toàn</a>` : ''}
+        ${tip.source ? `<a href="${tip.source}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-orange-600 dark:text-orange-400 underline inline-block mt-3">Nguồn tham khảo</a>` : ''}
       </div>
     </div>
   `).join('');
@@ -1181,10 +1217,12 @@ function openRecipeModal(recipeId) {
   // Chỉ hiển thị nguồn và ghi chú ảnh của dữ liệu vùng miền được biên soạn.
   const sourceBox = document.getElementById('modal-recipe-source');
   const sourceLink = document.getElementById('modal-source-link');
-  const isNewRegional = newRegionalRecipes.includes(recipe);
-  sourceBox.classList.toggle('hidden', !isNewRegional);
-  if (isNewRegional) {
+  const isCurated = (typeof newRegionalRecipes !== 'undefined' && newRegionalRecipes.includes(recipe)) ||
+    (typeof newCookbookRecipes !== 'undefined' && newCookbookRecipes.includes(recipe));
+  sourceBox.classList.toggle('hidden', !isCurated);
+  if (isCurated) {
     sourceLink.href = recipe.source;
+    sourceLink.textContent = recipe.sourceLabel || 'Tìm hiểu thêm về món ăn và nguồn tham khảo';
     document.getElementById('modal-image-credit').textContent = recipe.imageCredit + ' · Công thức phiên bản gia đình · Chi phí và thời gian tham khảo';
   } else {
     sourceLink.removeAttribute('href');
@@ -1230,10 +1268,7 @@ function updateServingsAndCostDisplay() {
 function formatScaledAmount(amount, originalServings, newServings) {
   if (!amount || isNaN(amount)) return '';
   const scaled = (amount * newServings) / originalServings;
-  if (Math.abs(Math.round(scaled) - scaled) < 0.05) {
-    return Math.round(scaled);
-  }
-  return scaled.toFixed(1).replace('.0', '');
+  return Number(scaled.toFixed(2)).toLocaleString('vi-VN', { maximumFractionDigits: 2, useGrouping: false });
 }
 
 function renderModalIngredients() {
