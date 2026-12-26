@@ -2,7 +2,13 @@
 
 Phiên bản này dùng Python WSGI + Gunicorn và SQLite. Không còn dùng mật khẩu demo trong localStorage cho tài khoản mới. Trang công thức đọc dữ liệu SQLite qua `/recipes.js`; các ảnh, giao diện, tìm kiếm, đồng hồ nấu vẫn sử dụng JavaScript và CSS hiện tại.
 
-## Cài trên EXP Cloud
+## Chạy SQLite trên máy cá nhân (Windows, khuyến nghị cho cấu hình hiện tại)
+
+Mở thư mục CookBook **trên Windows**, không phải Terminal SSH vào máy ảo. Cần Python 3.9 trở lên; không cần cài Gunicorn hay venv cho chế độ local. Chạy `start-local.cmd` (hoặc `.\start-local.cmd` trong PowerShell), giữ cửa sổ mở, sau đó vào **http://localhost:8081**. Backend chỉ lắng nghe loopback, không mở ra Internet. Database nằm ở `%LOCALAPPDATA%\CookBook\cookbook.sqlite3`, ngoài thư mục Git. Đăng ký rồi đăng nhập trên địa chỉ local này.
+
+K23 chỉ phục vụ giao diện tĩnh, tài khoản trải nghiệm và lịch sử dùng thử lưu trong trình duyệt (không thu mật khẩu, không phải tài khoản thật). Website K23 không thể dùng database local qua localhost vì địa chỉ đó là máy của người truy cập. Không chạy deploy-exp.sh và không đổi port K23 nếu giữ mô hình local-only.
+
+## Cài trên EXP Cloud (chỉ khi chủ dự án chọn lưu dữ liệu trên máy ảo)
 
 1. Từ PowerShell chạy `ssh k23-abcdef`.
 2. Trên VM:

@@ -1030,3 +1030,63 @@ body > footer { background: transparent; }
 .featured-dish-card, .hero-dish { border-color:#c29c61; }
 #account-import-demo[hidden] {display:none!important;}
 #account-import-demo {margin-top:8px;max-width:100%;white-space:normal;text-align:left;}
+
+/* A continuous themed centre photograph under the cards, with the sharp
+   side rails above it. The pale scrim is part of the layer, not the content. */
+#page-side-art {
+  --center-photo: url("assets/regional/ga-nuong-mac-khen.webp");
+  --center-opacity: .24;
+}
+body[data-cookbook-view="categories"] #page-side-art { --center-photo: url("assets/recipes/banh-xeo.webp"); }
+body[data-cookbook-view="search"] #page-side-art { --center-photo: url("assets/backgrounds/herbs.webp"); }
+body[data-cookbook-view="devices"] #page-side-art { --center-photo: url("assets/devices/air-fryer.webp"); }
+body[data-cookbook-view="tips"] #page-side-art { --center-photo: url("assets/backgrounds/spices.webp"); }
+body[data-cookbook-view="regions"] #page-side-art { --center-photo: url("assets/regional/pa-pinh-top.webp"); }
+body[data-cookbook-view="profile"] #page-side-art { --center-photo: url("assets/regional/xoi-vo-dau-xanh.webp"); }
+body[data-cookbook-view="account"] #page-side-art { --center-photo: url("assets/recipes/pho-bo.webp"); }
+#page-side-art::before {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  pointer-events: none;
+  background-image: var(--center-photo);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  opacity: var(--center-opacity);
+  filter: blur(5px) saturate(.82);
+  will-change: transform;
+  animation: center-photo-drift 35s ease-in-out infinite alternate;
+}
+.dark #page-side-art { --center-opacity: .18; }
+.page-art-rail { z-index: 1; }
+@keyframes center-photo-drift {
+  from { transform: scale(1.025) translate3d(-.5%,-.35%,0); }
+  to { transform: scale(1.06) translate3d(.5%,.35%,0); }
+}
+.background-motion-paused #page-side-art::before { animation-play-state: paused; }
+/* Preserve the separate photographic kitchen-tips banner from the previous update. */
+#tab-home .home-tips-section::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 var(--rail-width);
+  pointer-events: none;
+  background: url("assets/backgrounds/spices.webp") center / cover no-repeat;
+  opacity: .17;
+  filter: blur(5px);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+.dark #tab-home .home-tips-section::after { opacity: .12; }
+#account-status[hidden], #account-preview-panel[hidden], #account-message:empty, #account-dashboard-message:empty { display: none !important; }
+#account-preview-panel { display: flex; flex-direction: column; gap: 12px; margin: 12px 0 2px; }
+#account-preview-panel p { color: var(--premium-muted); font-size: .85rem; line-height: 1.6; }
+#account-start-preview { justify-content: center; width: 100%; }
+@media (max-width: 760px) {
+  #page-side-art { --center-opacity: .15; }
+  .dark #page-side-art { --center-opacity: .12; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #page-side-art::before { animation: none; will-change: auto; }
+}

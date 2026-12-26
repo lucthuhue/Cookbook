@@ -20,8 +20,72 @@ function renderRegions() {
 
 // Server-backed SQLite accounts. Only the session cookie authenticates API calls.
 let authUser=null, accountRegisterMode=true, method='email', accountDashboardView='settings';
-let serverReady=false, serverChecking=false, accountWriteQueue=Promise.resolve();
-let serverAccountData={user:null,favorites:[],customRecipes:[],history:[],reviews:{},preferences:{theme:'system',motionPaused:false}};
+let serverReady=false, serverChecking=false, serverChecked=false, accountWriteQueue=Promise.resolve();
+const previewKey='cookbook_preview_account_v2', previewSession='cookbook_preview_active_v2';
+function emptyAccountState(){return {user:null,favorites:[],customRecipes:[],history:[],reviews:{},preferences:{theme:'system',motionPaused:false}};}
+let serverAccountData=emptyAccountState();
+function isPreviewAccount(){return authUser?.method==='demo';}
+function readPreviewState(){
+  const state=emptyAccountState();
+  try{
+    const old=JSON.parse(localStorage.getItem(previewKey)||'null');
+    if(old&&typeof old==='object'){
+      for(const k of ['favorites','customRecipes','history'])if(Array.isArray(old[k]))state[k]=old[k];
+      if(old.reviews&&typeof old.reviews==='object'&&!Array.isArray(old.reviews))state.reviews=old.reviews;
+      if(old.preferences&&typeof old.preferences==='object')state.preferences={...state.preferences,...old.preferences};
+      if(old.user?.method==='demo')state.user={id:'preview',name:String(old.user.name||'Khách CookBook').slice(0,80),method:'demo',identity:'Tài khoản trải nghiệm'};
+    }
+  }catch{}
+  if(!state.user)state.user={id:'preview',name:'Khách CookBook',method:'demo',identity:'Tài khoản trải nghiệm'};
+  return state;
+}
+function previewIsActive(){try{return sessionStorage.getItem(previewSession)==='1';}catch{return false;}}
+function beginPreview(){
+  const state=readPreviewState();
+  try{sessionStorage.setItem(previewSession,'1');}catch{}
+  accountDashboardView='settings';
+  setServerAccountData(state);applyServerPreferences();renderAccount();message('');
+}
+function previewMutation(path,data){
+  if(path==='logout'){
+    try{sessionStorage.removeItem(previewSession);}catch{}
+    return emptyAccountState();
+  }
+  const state=JSON.parse(JSON.stringify(serverAccountData));
+  const recipe=allRecipes.find(r=>r.id===data.recipeId);
+  switch(path){
+    case 'profile': {
+      const name=String(data.name||'').trim().replace(/[<>]/g,'').slice(0,80);
+      if(!name)throw Error('Vui lòng nhập tên.');
+      state.user.name=name;break;
+    }
+    case 'preferences':
+      if(['system','light','dark'].includes(data.theme))state.preferences.theme=data.theme;
+      if(typeof data.motionPaused==='boolean')state.preferences.motionPaused=data.motionPaused;
+      break;
+    case 'history':
+      if(!recipe)throw Error('Không tìm thấy công thức.');
+      state.history.unshift({recipeId:recipe.id,title:recipe.title,completedAt:Date.now(),servings:Math.min(100,Math.max(1,Math.round(Number(data.servings)||4)))});
+      state.history=state.history.slice(0,200);break;
+    case 'history/clear':state.history=[];break;
+    case 'favorites':
+      if(!recipe)throw Error('Không tìm thấy công thức.');
+      state.favorites=state.favorites.filter(id=>id!==recipe.id);
+      if(data.favorite)state.favorites.unshift(recipe.id);
+      break;
+    case 'custom-recipes':
+      if(!data.recipe||!data.recipe.id||!data.recipe.title)throw Error('Công thức không hợp lệ.');
+      if(state.customRecipes.length>=300)throw Error('Đã đạt giới hạn công thức cá nhân.');
+      state.customRecipes.unshift(data.recipe);break;
+    case 'reviews':
+      if(!recipe)throw Error('Không tìm thấy công thức.');
+      state.reviews[recipe.id]=[{author:state.user.name,rating:Math.min(5,Math.max(1,Number(data.rating)||1)),text:String(data.text||'').slice(0,1500),date:new Date().toLocaleDateString('vi-VN')},...(state.reviews[recipe.id]||[])].slice(0,50);
+      break;
+    default:throw Error('Tính năng này chỉ dành cho tài khoản đã đăng ký.');
+  }
+  try{localStorage.setItem(previewKey,JSON.stringify(state));}catch{throw Error('Trình duyệt không còn chỗ lưu hoặc không cho phép lưu dữ liệu.');}
+  return state;
+}
 const el=id=>document.getElementById(id);
 function accountKey(key){ return key; } // Guest-only local storage; signed-in data uses the API.
 function message(s){el('account-message').textContent=authUser?'':s;el('account-dashboard-message').textContent=authUser?s:'';}
@@ -40,8 +104,8 @@ async function accountRequest(path,body){
     const options={credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}};
     if(body!==undefined){options.method='POST';options.headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
     response=await fetch('/api/'+path,options);
-  } catch { throw Error('Không kết nối được máy chủ SQLite.'); }
-  if(!(response.headers.get('content-type')||'').includes('application/json'))throw Error('Website chưa chạy backend SQLite trên EXP Cloud.');
+  } catch { throw Error('Chưa thể kết nối. Vui lòng thử lại.'); }
+  if(!(response.headers.get('content-type')||'').includes('application/json'))throw Error('Chưa thể kết nối. Vui lòng thử lại.');
   const data=await response.json();
   if(!response.ok)throw Error(data.error||'Máy chủ không xử lý được yêu cầu.');
   return data;
@@ -55,7 +119,7 @@ function accountMutation(path,data={}){
   // Serialize writes before updating the cached account snapshot.
   const run=accountWriteQueue.then(async()=>{
     if(!authUser && path!=='logout')throw Error('Vui lòng đăng nhập.');
-    const state=await accountRequest(path,data);
+    const state=isPreviewAccount()?previewMutation(path,data):await accountRequest(path,data);
     setServerAccountData(state);
     return state;
   });
@@ -80,9 +144,9 @@ async function restoreServerAccount(){
   serverChecking=true;renderAccount();
   try{
     const state=await accountRequest('session');
-    serverReady=true;setServerAccountData(state);applyServerPreferences();
-  }catch(err){serverReady=false;message(err.message);}
-  finally{serverChecking=false;renderAccount();}
+    serverReady=true;setServerAccountData(state);applyServerPreferences();message('');
+  }catch{serverReady=false;if(previewIsActive())beginPreview();else message('');}
+  finally{serverChecked=true;serverChecking=false;renderAccount();}
 }
 function getCookingHistory(){return authUser&&Array.isArray(serverAccountData.history)?serverAccountData.history:[]}
 async function saveCookingHistory(recipe,servings){
@@ -128,7 +192,7 @@ function syncAccountPreferences(){
   el('account-motion-enabled').checked=!paused;
 }
 function demoImportData(){
-  if(!authUser)return null;
+  if(!authUser||isPreviewAccount())return null;
   try{
     const demo=JSON.parse(localStorage.getItem('cookbook_demo_accounts_v1')||'[]').find(a=>a.method===authUser.method&&a.identity===authUser.identity);
     if(!demo)return null;
@@ -145,20 +209,23 @@ function renderAccountDashboard(){
   el('account-display-identity').textContent=authUser.identity;
   el('account-profile-name').value=name;
   el('account-profile-identity').value=authUser.identity;
-  el('account-profile-identity-label').textContent=authUser.method==='phone'?'Số điện thoại đăng nhập':'Email đăng nhập';
+  el('account-profile-identity-label').textContent=isPreviewAccount()?'Chế độ tài khoản':authUser.method==='phone'?'Số điện thoại đăng nhập':'Email đăng nhập';
   el('account-import-demo').hidden=!demoImportData();
   syncAccountPreferences();renderCookingHistory();showAccountDashboardView(accountDashboardView);
 }
 function renderAccount(){
-  el('account-heading').textContent=accountRegisterMode?'Đăng ký tài khoản':'Đăng nhập';
-  el('account-status').textContent=serverChecking?'Đang kiểm tra máy chủ SQLite…':serverReady?'Tài khoản được lưu trên SQLite. Email/SĐT chưa xác minh OTP.':'Chưa kết nối SQLite. Hãy triển khai backend EXP Cloud.';
+  const previewAvailable=serverChecked&&!serverReady&&!serverChecking&&!authUser;
+  el('account-heading').textContent=previewAvailable?'Chào mừng đến CookBook':accountRegisterMode?'Đăng ký tài khoản':'Đăng nhập';
+  el('account-status').textContent=serverChecking?'Đang tải…':'';
+  el('account-status').hidden=!serverChecking;
+  el('account-preview-panel').hidden=!previewAvailable;
   el('account-submit').disabled=!serverReady||serverChecking;
   el('account-auth-panel').classList.toggle('hidden',!!authUser);
   el('account-dashboard').classList.toggle('hidden',!authUser);
-  for(const k of ['account-form','account-methods'])el(k).classList.toggle('hidden',!!authUser);
+  for(const k of ['account-form','account-methods'])el(k).classList.toggle('hidden',!!authUser||!serverReady);
   for(const k of ['account-google','account-facebook','account-forgot','account-otp-form','account-reset-form'])el(k).classList.add('hidden');
   el('account-logout').classList.toggle('hidden',!authUser);
-  el('account-nav-label').textContent=authUser?'Tài khoản':'Đăng nhập';
+  el('account-nav-label').textContent=authUser?'Tài khoản':serverReady?'Đăng nhập':'Tài khoản';
   if(authUser)renderAccountDashboard();else{accountDashboardView='settings';el('cooking-history-list').innerHTML='';}
 }
 function bindAccountDashboard(){
@@ -166,7 +233,7 @@ function bindAccountDashboard(){
   el('account-history-nav').addEventListener('click',()=>showAccountDashboardView('history'));
   el('account-profile-form').addEventListener('submit',async e=>{
     e.preventDefault();if(!authUser)return;
-    try{await accountMutation('profile',{name:el('account-profile-name').value.trim()});renderAccountDashboard();message('Đã lưu hồ sơ vào SQLite.');}
+    try{await accountMutation('profile',{name:el('account-profile-name').value.trim()});renderAccountDashboard();message('Đã lưu hồ sơ.');}
     catch(err){message(err.message);}
   });
   el('account-theme-choice').addEventListener('change',async()=>{
@@ -181,7 +248,7 @@ function bindAccountDashboard(){
     const button=event.target.closest('[data-history-recipe]');if(button&&authUser)openRecipeModal(button.dataset.historyRecipe);
   });
   el('cooking-history-clear').addEventListener('click',async()=>{
-    if(!authUser||!window.confirm('Xóa toàn bộ lịch sử trên SQLite của tài khoản này?'))return;
+    if(!authUser||!window.confirm('Xóa toàn bộ lịch sử của tài khoản này?'))return;
     try{await accountMutation('history/clear');renderCookingHistory();message('Đã xóa lịch sử.');}catch(err){message(err.message);}
   });
   el('account-import-demo').addEventListener('click',async()=>{
@@ -190,9 +257,10 @@ function bindAccountDashboard(){
     catch(err){message(err.message);}
   });
 }
-function openCookbookAccount(){switchMainTab('account');if(!serverReady)restoreServerAccount();}
+function openCookbookAccount(){switchMainTab('account');if(!serverReady&&!serverChecked)restoreServerAccount();}
 document.addEventListener('DOMContentLoaded',()=>{
   bindAccountDashboard();setMethod('email');setAccountMode(true);
+  el('account-start-preview').onclick=()=>{if(!serverReady&&serverChecked)beginPreview();};
   el('account-method-email').onclick=()=>setMethod('email');
   el('account-method-phone').onclick=()=>setMethod('phone');
   el('account-register').onclick=()=>{el('account-form').reset();setAccountMode(!accountRegisterMode);message('');};
@@ -209,7 +277,7 @@ document.addEventListener('DOMContentLoaded',()=>{
       }else{
         const state=await accountRequest('login',{method,identity,password});
         setServerAccountData(state);accountDashboardView='settings';applyServerPreferences();
-        el('account-form').reset();renderAccount();message('Đăng nhập thành công! Dữ liệu được lưu trên SQLite.');
+        el('account-form').reset();renderAccount();message('Đăng nhập thành công!');
       }
     }catch(err){message(err.message);}finally{b.disabled=!serverReady;}
   };

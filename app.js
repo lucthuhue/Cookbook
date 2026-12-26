@@ -1840,7 +1840,7 @@ async function handleReviewSubmit(e) {
     await saveLocalReview(recipeId, newReview);
     document.getElementById('review-text').value = '';
     if (activeRecipe?.id === recipeId) renderModalReviews();
-    showToast(authUser ? "Đã lưu nhận xét cá nhân trên SQLite." : "Đã lưu nhận xét trên thiết bị.", "success");
+    showToast(authUser ? "Đã lưu nhận xét cá nhân." : "Đã lưu nhận xét trên thiết bị.", "success");
   } catch(err){showToast(err.message,'error');}
   finally{if(submit)submit.disabled=false;}
 }
@@ -1925,7 +1925,7 @@ async function changeCookingStep(delta) {
     exitCookingMode(); // Clear the active recipe before awaiting to prevent duplicate completions.
     playTimerChime();
     const saved = signedIn && await saveCookingHistory(recipe, servings);
-    const feedback = saved ? 'Đã lưu lịch sử trên SQLite!' : (signedIn ? 'Chưa lưu được lịch sử lên máy chủ.' : 'Đăng nhập trước khi nấu để lưu lịch sử.');
+    const feedback = saved ? 'Đã lưu lịch sử!' : (signedIn ? 'Chưa lưu được lịch sử lên máy chủ.' : 'Đăng nhập trước khi nấu để lưu lịch sử.');
     showToast("Bạn đã hoàn thành món ăn! " + feedback, saved || !signedIn ? "success" : "error");
     return;
   }
@@ -2114,7 +2114,7 @@ async function handleAddRecipeSubmit(e) {
     document.getElementById('add-recipe-modal').classList.add('hidden');
     document.getElementById('add-recipe-form').reset();
     refreshActiveView();
-    showToast(authUser?"Đã lưu công thức cá nhân trên SQLite!":"Đã lưu công thức trên thiết bị.","success");
+    showToast(authUser?"Đã lưu công thức cá nhân!":"Đã lưu công thức trên thiết bị.","success");
   }catch(err){showToast(err.message,'error');}
   finally{if(submit)submit.disabled=false;}
 }
