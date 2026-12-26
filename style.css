@@ -952,7 +952,63 @@ body[data-cookbook-view="account"] #page-side-art {
 .recipe-surface::before, #tab-home::before, .dark #tab-home::before { background-image:none; animation:none; }
 .recipe-surface > .max-w-7xl { position:relative; }
 /* Keep side imagery unobstructed even at the lower home tips and footer. */
-#tab-home .home-tips-section { background: transparent; }
+/* A distinct Vietnamese kitchen-table photograph for the home tips section.
+   The local layer covers both fixed page rails only within this section. */
+#tab-home .home-tips-section {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f2e8d6;
+  border-block: 1px solid #d8c6a3;
+}
+#tab-home .home-tips-section::before {
+  content: "";
+  position: absolute;
+  inset: -1%;
+  z-index: -1;
+  pointer-events: none;
+  background-image: linear-gradient(90deg,rgba(255,250,240,.04),rgba(255,250,240,.25) 18%,rgba(255,250,240,.31) 82%,rgba(255,250,240,.04)),url("assets/backgrounds/kitchen-page.webp");
+  background-size: cover;
+  background-position: center;
+  animation: home-tips-photo 30s ease-in-out infinite alternate;
+}
+#tab-home .home-tips-section > .max-w-7xl { position: relative; }
+#home-tips-grid > div {
+  background: rgba(255,253,247,.95);
+  border: 1px solid #d9c7a6;
+  border-radius: 19px;
+  box-shadow: 0 12px 30px -20px rgba(64,43,19,.42);
+}
+#home-tips-grid > div:hover {
+  border-color: #a68444;
+  box-shadow: 0 16px 32px -16px rgba(48,56,30,.35);
+  transform: translateY(-3px);
+}
+.dark #tab-home .home-tips-section { background: #1b2920; border-color: #4b624b; }
+.dark #tab-home .home-tips-section::before {
+  background-image: linear-gradient(90deg,rgba(14,29,20,.63),rgba(14,29,20,.88) 19%,rgba(14,29,20,.88) 81%,rgba(14,29,20,.63)),url("assets/backgrounds/kitchen-page.webp");
+}
+.dark #home-tips-grid > div { background: rgba(28,44,35,.95); border-color: #50694e; }
+.dark #home-tips-grid > div p { color: #b8cbbd; }
+@keyframes home-tips-photo {
+  from { transform: scale(1.015) translateY(-.35%); }
+  to { transform: scale(1.04) translateY(.35%); }
+}
+.background-motion-paused #tab-home .home-tips-section::before { animation-play-state: paused; }
+@media (max-width: 760px) {
+  #tab-home .home-tips-section::before {
+    background-size: auto 100%;
+    background-position: left center;
+    background-image: linear-gradient(90deg,rgba(255,250,240,.83),rgba(255,250,240,.72)),url("assets/backgrounds/kitchen-page.webp");
+  }
+  .dark #tab-home .home-tips-section::before {
+    background-image: linear-gradient(90deg,rgba(14,29,20,.91),rgba(14,29,20,.79)),url("assets/backgrounds/kitchen-page.webp");
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #tab-home .home-tips-section::before { animation: none; }
+  #home-tips-grid > div:hover { transform: none; }
+}
 body > footer { background: transparent; }
 @media (min-width: 901px) {
   .recipe-surface .max-w-7xl, .home-hero-wrap, .featured-dishes-section, body > footer .max-w-7xl {
