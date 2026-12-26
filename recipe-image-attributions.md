@@ -158,3 +158,106 @@ Mỗi ảnh trỏ đến tệp tương ứng trên Wikimedia Commons; trang tệ
 - **Ấm đun nước** — [assets/devices/kettle.webp](assets/devices/kettle.webp).
 - **Dao và thớt** — [assets/devices/knife-board.webp](assets/devices/knife-board.webp).
 - **Cốc và thìa đong** — [assets/devices/measuring-cups.webp](assets/devices/measuring-cups.webp).
+
+
+
+## Bổ sung 96 ảnh món ăn (26/12/2026)
+
+Ảnh dưới đây là minh họa AI riêng cho CookBook, không phải ảnh chụp thực tế. Mỗi ảnh được gắn bằng ID công thức tương ứng, không dùng lại ảnh của món khác. Các công thức và ảnh đã có từ các lần cập nhật trước được giữ nguyên. Món chưa có ảnh đủ tin cậy tiếp tục hiện trạng thái chưa có ảnh.
+
+- **Cơm rang trứng** (`ma011-com-rang-trung`) — [assets/recipes-more/ma011-com-rang-trung.webp](assets/recipes-more/ma011-com-rang-trung.webp).
+- **Cơm chiên hải sản** (`ma016-com-chien-hai-san`) — [assets/recipes-more/ma016-com-chien-hai-san.webp](assets/recipes-more/ma016-com-chien-hai-san.webp).
+- **Cơm rang dưa bò** (`ma017-com-rang-dua-bo`) — [assets/recipes-more/ma017-com-rang-dua-bo.webp](assets/recipes-more/ma017-com-rang-dua-bo.webp).
+- **Cơm chiên kim chi** (`ma018-com-chien-kim-chi`) — [assets/recipes-more/ma018-com-chien-kim-chi.webp](assets/recipes-more/ma018-com-chien-kim-chi.webp).
+- **Đậu phụ chiên sả ớt** (`ma062-dau-phu-chien-sa-ot`) — [assets/recipes-more/ma062-dau-phu-chien-sa-ot.webp](assets/recipes-more/ma062-dau-phu-chien-sa-ot.webp).
+- **Bánh mì trứng** (`ma087-banh-mi-trung`) — [assets/recipes-more/ma087-banh-mi-trung.webp](assets/recipes-more/ma087-banh-mi-trung.webp).
+- **Bánh mì pate** (`ma088-banh-mi-pate`) — [assets/recipes-more/ma088-banh-mi-pate.webp](assets/recipes-more/ma088-banh-mi-pate.webp).
+- **Yến mạch qua đêm** (`ma089-yen-mach-qua-dem`) — [assets/recipes-more/ma089-yen-mach-qua-dem.webp](assets/recipes-more/ma089-yen-mach-qua-dem.webp).
+- **Nước ép cam cà rốt** (`ma090-nuoc-ep-cam-ca-rot`) — [assets/recipes-more/ma090-nuoc-ep-cam-ca-rot.webp](assets/recipes-more/ma090-nuoc-ep-cam-ca-rot.webp).
+- **Canh đu đủ hầm xương** (`ma094-canh-du-du-ham-xuong`) — [assets/recipes-more/ma094-canh-du-du-ham-xuong.webp](assets/recipes-more/ma094-canh-du-du-ham-xuong.webp).
+- **Mực xào sa tế** (`ma095-muc-xao-sa-te`) — [assets/recipes-more/ma095-muc-xao-sa-te.webp](assets/recipes-more/ma095-muc-xao-sa-te.webp).
+- **Cá hồi áp chảo** (`ma097-ca-hoi-ap-chao`) — [assets/recipes-more/ma097-ca-hoi-ap-chao.webp](assets/recipes-more/ma097-ca-hoi-ap-chao.webp).
+- **Trà tắc** (`ma099-tra-tac`) — [assets/recipes-more/ma099-tra-tac.webp](assets/recipes-more/ma099-tra-tac.webp).
+- **Sinh tố xoài** (`ma100-sinh-to-xoai`) — [assets/recipes-more/ma100-sinh-to-xoai.webp](assets/recipes-more/ma100-sinh-to-xoai.webp).
+- **Nem cua bể Hải Phòng** (`ma2521-nem-cua-be-hai-phong`) — [assets/recipes-more/ma2521-nem-cua-be-hai-phong.webp](assets/recipes-more/ma2521-nem-cua-be-hai-phong.webp).
+- **Bánh tét lá cẩm Cần Thơ** (`ma2528-banh-tet-la-cam-can-tho`) — [assets/recipes-more/ma2528-banh-tet-la-cam-can-tho.webp](assets/recipes-more/ma2528-banh-tet-la-cam-can-tho.webp).
+- **Cháo gà** (`ma2560-chao-ga`) — [assets/recipes-more/ma2560-chao-ga.webp](assets/recipes-more/ma2560-chao-ga.webp).
+- **Cháo vịt** (`ma2561-chao-vit`) — [assets/recipes-more/ma2561-chao-vit.webp](assets/recipes-more/ma2561-chao-vit.webp).
+- **Cháo hàu** (`ma2562-chao-hau`) — [assets/recipes-more/ma2562-chao-hau.webp](assets/recipes-more/ma2562-chao-hau.webp).
+- **Bánh căn** (`ma2567-banh-can`) — [assets/recipes-more/ma2567-banh-can.webp](assets/recipes-more/ma2567-banh-can.webp).
+- **Bánh hỏi heo quay** (`ma2571-banh-hoi`) — [assets/recipes-more/ma2571-banh-hoi.webp](assets/recipes-more/ma2571-banh-hoi.webp).
+- **Bánh tét** (`ma2573-banh-tet`) — [assets/recipes-more/ma2573-banh-tet.webp](assets/recipes-more/ma2573-banh-tet.webp).
+- **Cá viên chiên** (`ma2583-ca-vien-chien`) — [assets/recipes-more/ma2583-ca-vien-chien.webp](assets/recipes-more/ma2583-ca-vien-chien.webp).
+- **Lẩu Thái** (`ma2603-lau-thai`) — [assets/recipes-more/ma2603-lau-thai.webp](assets/recipes-more/ma2603-lau-thai.webp).
+- **Canh chua cá ngừ** (`ma2426-canh-chua-ca-ngu`) — [assets/recipes-more/ma2426-canh-chua-ca-ngu.webp](assets/recipes-more/ma2426-canh-chua-ca-ngu.webp).
+- **Canh hải sản chua ngọt** (`ma2429-canh-hai-san-chua-ngot`) — [assets/recipes-more/ma2429-canh-hai-san-chua-ngot.webp](assets/recipes-more/ma2429-canh-hai-san-chua-ngot.webp).
+- **Hướng dẫn cách nấu canh cà xanh với thịt ba chỉ, đậu hũ cực kỳ đưa cơm** (`ma2430-huong-dan-cach-nau-canh-ca-xanh-voi-thit-ba-chi-dau-hu-cuc-ky-dua-com`) — [assets/recipes-more/ma2430-huong-dan-cach-nau-canh-ca-xanh-voi-thit-ba-chi-dau-hu-cuc-ky-dua-com.webp](assets/recipes-more/ma2430-huong-dan-cach-nau-canh-ca-xanh-voi-thit-ba-chi-dau-hu-cuc-ky-dua-com.webp).
+- **Giò heo hầm vả** (`ma2432-gio-heo-ham-va`) — [assets/recipes-more/ma2432-gio-heo-ham-va.webp](assets/recipes-more/ma2432-gio-heo-ham-va.webp).
+- **Bánh ram ít Huế** (`ma2435-banh-ram-it-hue`) — [assets/recipes-more/ma2435-banh-ram-it-hue.webp](assets/recipes-more/ma2435-banh-ram-it-hue.webp).
+- **Canh gà bí đỏ** (`ma2436-canh-ga-bi-do`) — [assets/recipes-more/ma2436-canh-ga-bi-do.webp](assets/recipes-more/ma2436-canh-ga-bi-do.webp).
+- **Canh gà rau củ ngọt thanh cực** (`ma2442-canh-ga-rau-cu-ngot-thanh-cuc`) — [assets/recipes-more/ma2442-canh-ga-rau-cu-ngot-thanh-cuc.webp](assets/recipes-more/ma2442-canh-ga-rau-cu-ngot-thanh-cuc.webp).
+- **Canh nấm thịt băm** (`ma2445-canh-nam-thit-bam`) — [assets/recipes-more/ma2445-canh-nam-thit-bam.webp](assets/recipes-more/ma2445-canh-nam-thit-bam.webp).
+- **Canh miến không bị nát ăn sáng đầy đủ dưỡng chất** (`ma2446-canh-mien-khong-bi-nat-an-sang-day-du-duong-chat`) — [assets/recipes-more/ma2446-canh-mien-khong-bi-nat-an-sang-day-du-duong-chat.webp](assets/recipes-more/ma2446-canh-mien-khong-bi-nat-an-sang-day-du-duong-chat.webp).
+- **Canh chua bạc hà với cá ba sa chua thanh, ngon miệng** (`ma2447-canh-chua-bac-ha-voi-ca-ba-sa-chua-thanh-ngon-mieng`) — [assets/recipes-more/ma2447-canh-chua-bac-ha-voi-ca-ba-sa-chua-thanh-ngon-mieng.webp](assets/recipes-more/ma2447-canh-chua-bac-ha-voi-ca-ba-sa-chua-thanh-ngon-mieng.webp).
+- **Gà nấu nấm rơm ngon** (`ma2448-ga-nau-nam-rom-ngon`) — [assets/recipes-more/ma2448-ga-nau-nam-rom-ngon.webp](assets/recipes-more/ma2448-ga-nau-nam-rom-ngon.webp).
+- **Cá chép giòn om dưa** (`ma2449-ca-chep-gion-om-dua`) — [assets/recipes-more/ma2449-ca-chep-gion-om-dua.webp](assets/recipes-more/ma2449-ca-chep-gion-om-dua.webp).
+- **Canh măng sườn với măng tươi và sườn heo** (`ma2451-canh-mang-suon-voi-mang-tuoi-va-suon-heo`) — [assets/recipes-more/ma2451-canh-mang-suon-voi-mang-tuoi-va-suon-heo.webp](assets/recipes-more/ma2451-canh-mang-suon-voi-mang-tuoi-va-suon-heo.webp).
+- **Canh mọc nấm kim châm** (`ma2452-canh-moc-nam-kim-cham`) — [assets/recipes-more/ma2452-canh-moc-nam-kim-cham.webp](assets/recipes-more/ma2452-canh-moc-nam-kim-cham.webp).
+- **Khổ qua hầm chay nhân dai ngon, nước trong, ít đắng cho ngày rằm** (`ma2453-kho-qua-ham-chay-nhan-dai-ngon-nuoc-trong-it-dang-cho-ngay-ram`) — [assets/recipes-more/ma2453-kho-qua-ham-chay-nhan-dai-ngon-nuoc-trong-it-dang-cho-ngay-ram.webp](assets/recipes-more/ma2453-kho-qua-ham-chay-nhan-dai-ngon-nuoc-trong-it-dang-cho-ngay-ram.webp).
+- **Canh chua hàu sữa ngon** (`ma2455-canh-chua-hau-sua-ngon`) — [assets/recipes-more/ma2455-canh-chua-hau-sua-ngon.webp](assets/recipes-more/ma2455-canh-chua-hau-sua-ngon.webp).
+- **Canh khoai lang với sườn non** (`ma2456-canh-khoai-lang-voi-suon-non`) — [assets/recipes-more/ma2456-canh-khoai-lang-voi-suon-non.webp](assets/recipes-more/ma2456-canh-khoai-lang-voi-suon-non.webp).
+- **Cách chế biến dẻ sườn bò nấu dưa chua thơm mềm, nhanh chóng với nồi áp suất** (`ma2457-cach-che-bien-de-suon-bo-nau-dua-chua-thom-mem-nhanh-chong-voi-noi-ap-suat`) — [assets/recipes-more/ma2457-cach-che-bien-de-suon-bo-nau-dua-chua-thom-mem-nhanh-chong-voi-noi-ap-suat.webp](assets/recipes-more/ma2457-cach-che-bien-de-suon-bo-nau-dua-chua-thom-mem-nhanh-chong-voi-noi-ap-suat.webp).
+- **Chuối đánh nhuyễn (chuối đánh xéo) - món ngon Thái Bình thơm bùi** (`ma2458-chuoi-danh-nhuyen-chuoi-danh-xeo-mon-ngon-thai-binh-thom-bui`) — [assets/recipes-more/ma2458-chuoi-danh-nhuyen-chuoi-danh-xeo-mon-ngon-thai-binh-thom-bui.webp](assets/recipes-more/ma2458-chuoi-danh-nhuyen-chuoi-danh-xeo-mon-ngon-thai-binh-thom-bui.webp).
+- **Canh dọc mùng sườn chua thanh, đậm vị ngon khó cưỡng** (`ma2464-canh-doc-mung-suon-chua-thanh-dam-vi-ngon-kho-cuong`) — [assets/recipes-more/ma2464-canh-doc-mung-suon-chua-thanh-dam-vi-ngon-kho-cuong.webp](assets/recipes-more/ma2464-canh-doc-mung-suon-chua-thanh-dam-vi-ngon-kho-cuong.webp).
+- **Canh cà tím nấu xương heo ngon ngọt lạ miệng đổi món cho bữa cơm** (`ma2465-canh-ca-tim-nau-xuong-heo-ngon-ngot-la-mieng-doi-mon-cho-bua-com`) — [assets/recipes-more/ma2465-canh-ca-tim-nau-xuong-heo-ngon-ngot-la-mieng-doi-mon-cho-bua-com.webp](assets/recipes-more/ma2465-canh-ca-tim-nau-xuong-heo-ngon-ngot-la-mieng-doi-mon-cho-bua-com.webp).
+- **Đuôi heo hầm đậu phộng ngọt thơm béo bùi** (`ma2466-duoi-heo-ham-dau-phong-ngot-thom-beo-bui`) — [assets/recipes-more/ma2466-duoi-heo-ham-dau-phong-ngot-thom-beo-bui.webp](assets/recipes-more/ma2466-duoi-heo-ham-dau-phong-ngot-thom-beo-bui.webp).
+- **Canh rong biển chay ngọt lành, thanh đạm cho bữa cơm nhẹ nhàng** (`ma2467-canh-rong-bien-chay-ngot-lanh-thanh-dam-cho-bua-com-nhe-nhang`) — [assets/recipes-more/ma2467-canh-rong-bien-chay-ngot-lanh-thanh-dam-cho-bua-com-nhe-nhang.webp](assets/recipes-more/ma2467-canh-rong-bien-chay-ngot-lanh-thanh-dam-cho-bua-com-nhe-nhang.webp).
+- **Canh gà kiểu Trung Quốc** (`ma2468-canh-ga-kieu-trung-quoc`) — [assets/recipes-more/ma2468-canh-ga-kieu-trung-quoc.webp](assets/recipes-more/ma2468-canh-ga-kieu-trung-quoc.webp).
+- **Canh giá đỗ cà chua chay thanh đạm mát người dễ ăn** (`ma2469-canh-gia-do-ca-chua-chay-thanh-dam-mat-nguoi-de-an`) — [assets/recipes-more/ma2469-canh-gia-do-ca-chua-chay-thanh-dam-mat-nguoi-de-an.webp](assets/recipes-more/ma2469-canh-gia-do-ca-chua-chay-thanh-dam-mat-nguoi-de-an.webp).
+- **Canh chua bông so đũa với cá lóc** (`ma2470-canh-chua-bong-so-dua-voi-ca-loc`) — [assets/recipes-more/ma2470-canh-chua-bong-so-dua-voi-ca-loc.webp](assets/recipes-more/ma2470-canh-chua-bong-so-dua-voi-ca-loc.webp).
+- **Canh lá lốt nấu thịt heo** (`ma2471-canh-la-lot-nau-thit-heo`) — [assets/recipes-more/ma2471-canh-la-lot-nau-thit-heo.webp](assets/recipes-more/ma2471-canh-la-lot-nau-thit-heo.webp).
+- **Canh cải thảo cà chua** (`ma2472-canh-cai-thao-ca-chua`) — [assets/recipes-more/ma2472-canh-cai-thao-ca-chua.webp](assets/recipes-more/ma2472-canh-cai-thao-ca-chua.webp).
+- **Canh cải xanh với gừng** (`ma2476-canh-cai-xanh-voi-gung`) — [assets/recipes-more/ma2476-canh-cai-xanh-voi-gung.webp](assets/recipes-more/ma2476-canh-cai-xanh-voi-gung.webp).
+- **Cá lóc nấu canh bầu** (`ma2477-ca-loc-nau-canh-bau`) — [assets/recipes-more/ma2477-ca-loc-nau-canh-bau.webp](assets/recipes-more/ma2477-ca-loc-nau-canh-bau.webp).
+- **Canh mọc nấm hương ngọt thanh** (`ma2478-canh-moc-nam-huong-ngot-thanh`) — [assets/recipes-more/ma2478-canh-moc-nam-huong-ngot-thanh.webp](assets/recipes-more/ma2478-canh-moc-nam-huong-ngot-thanh.webp).
+- **Canh rau ngót không - rau ngót chay thanh đạm mà đưa cơm** (`ma2479-canh-rau-ngot-khong-rau-ngot-chay-thanh-dam-ma-dua-com`) — [assets/recipes-more/ma2479-canh-rau-ngot-khong-rau-ngot-chay-thanh-dam-ma-dua-com.webp](assets/recipes-more/ma2479-canh-rau-ngot-khong-rau-ngot-chay-thanh-dam-ma-dua-com.webp).
+- **Canh khổ qua trứng** (`ma2480-canh-kho-qua-trung`) — [assets/recipes-more/ma2480-canh-kho-qua-trung.webp](assets/recipes-more/ma2480-canh-kho-qua-trung.webp).
+- **Canh rau lang nấu thịt băm** (`ma2481-canh-rau-lang-nau-thit-bam`) — [assets/recipes-more/ma2481-canh-rau-lang-nau-thit-bam.webp](assets/recipes-more/ma2481-canh-rau-lang-nau-thit-bam.webp).
+- **Canh cá lăng nấu măng chua** (`ma2483-canh-ca-lang-nau-mang-chua`) — [assets/recipes-more/ma2483-canh-ca-lang-nau-mang-chua.webp](assets/recipes-more/ma2483-canh-ca-lang-nau-mang-chua.webp).
+- **Canh sườn chua với dứa** (`ma2485-canh-suon-chua-voi-dua`) — [assets/recipes-more/ma2485-canh-suon-chua-voi-dua.webp](assets/recipes-more/ma2485-canh-suon-chua-voi-dua.webp).
+- **Canh ngao với cà chua** (`ma2486-canh-ngao-voi-ca-chua`) — [assets/recipes-more/ma2486-canh-ngao-voi-ca-chua.webp](assets/recipes-more/ma2486-canh-ngao-voi-ca-chua.webp).
+- **Canh chua cá nục** (`ma2487-canh-chua-ca-nuc`) — [assets/recipes-more/ma2487-canh-chua-ca-nuc.webp](assets/recipes-more/ma2487-canh-chua-ca-nuc.webp).
+- **Súp bí đỏ kem tươi** (`ma2489-sup-bi-do-kem-tuoi`) — [assets/recipes-more/ma2489-sup-bi-do-kem-tuoi.webp](assets/recipes-more/ma2489-sup-bi-do-kem-tuoi.webp).
+- **Súp thịt băm với trứng thơm mềm, ấm bụng với nồi nhôm chống dính** (`ma2490-sup-thit-bam-voi-trung-thom-mem-am-bung-voi-noi-nhom-chong-dinh`) — [assets/recipes-more/ma2490-sup-thit-bam-voi-trung-thom-mem-am-bung-voi-noi-nhom-chong-dinh.webp](assets/recipes-more/ma2490-sup-thit-bam-voi-trung-thom-mem-am-bung-voi-noi-nhom-chong-dinh.webp).
+- **Súp bí đỏ cá hồi lạ miệng** (`ma2493-sup-bi-do-ca-hoi-la-mieng`) — [assets/recipes-more/ma2493-sup-bi-do-ca-hoi-la-mieng.webp](assets/recipes-more/ma2493-sup-bi-do-ca-hoi-la-mieng.webp).
+- **Canh bầu nhồi thịt** (`ma2494-canh-bau-nhoi-thit`) — [assets/recipes-more/ma2494-canh-bau-nhoi-thit.webp](assets/recipes-more/ma2494-canh-bau-nhoi-thit.webp).
+- **Canh khoai sọ chay với nấm và đậu hũ mềm ngon** (`ma2495-canh-khoai-so-chay-voi-nam-va-dau-hu-mem-ngon`) — [assets/recipes-more/ma2495-canh-khoai-so-chay-voi-nam-va-dau-hu-mem-ngon.webp](assets/recipes-more/ma2495-canh-khoai-so-chay-voi-nam-va-dau-hu-mem-ngon.webp).
+- **Canh ngải cứu thịt băm hạt sen bằng bộ nồi chảo Sunhouse** (`ma2497-canh-ngai-cuu-thit-bam-hat-sen-bang-bo-noi-chao-sunhouse`) — [assets/recipes-more/ma2497-canh-ngai-cuu-thit-bam-hat-sen-bang-bo-noi-chao-sunhouse.webp](assets/recipes-more/ma2497-canh-ngai-cuu-thit-bam-hat-sen-bang-bo-noi-chao-sunhouse.webp).
+- **Canh hẹ đậu hũ thịt bằm** (`ma2498-canh-he-dau-hu-thit-bam`) — [assets/recipes-more/ma2498-canh-he-dau-hu-thit-bam.webp](assets/recipes-more/ma2498-canh-he-dau-hu-thit-bam.webp).
+- **Canh bí đỏ chay thanh đạm,** (`ma2499-canh-bi-do-chay-thanh-dam`) — [assets/recipes-more/ma2499-canh-bi-do-chay-thanh-dam.webp](assets/recipes-more/ma2499-canh-bi-do-chay-thanh-dam.webp).
+- **Canh cua đồng cà chua** (`ma2500-canh-cua-dong-ca-chua`) — [assets/recipes-more/ma2500-canh-cua-dong-ca-chua.webp](assets/recipes-more/ma2500-canh-cua-dong-ca-chua.webp).
+- **Thịt bò Kho tộ nước dừa** (`ma0101-bo-mon-kho`) — [assets/recipes-more/ma0101-bo-mon-kho.webp](assets/recipes-more/ma0101-bo-mon-kho.webp).
+- **Thịt bò Kho tiêu gừng cay ấm** (`ma0102-bo-mon-kho`) — [assets/recipes-more/ma0102-bo-mon-kho.webp](assets/recipes-more/ma0102-bo-mon-kho.webp).
+- **Thịt bò Xào sả ớt cay nồng** (`ma0108-bo-mon-xao`) — [assets/recipes-more/ma0108-bo-mon-xao.webp](assets/recipes-more/ma0108-bo-mon-xao.webp).
+- **Bắp bò Kho tiêu gừng cay ấm** (`ma0132-bo-mon-kho`) — [assets/recipes-more/ma0132-bo-mon-kho.webp](assets/recipes-more/ma0132-bo-mon-kho.webp).
+- **Sườn non heo Kho thơm chua ngọt** (`ma0165-heo-mon-kho`) — [assets/recipes-more/ma0165-heo-mon-kho.webp](assets/recipes-more/ma0165-heo-mon-kho.webp).
+- **Thịt ba chỉ Xào sả ớt cay nồng** (`ma0198-heo-mon-xao`) — [assets/recipes-more/ma0198-heo-mon-xao.webp](assets/recipes-more/ma0198-heo-mon-xao.webp).
+- **Thịt gà ta Kho tiêu gừng cay ấm** (`ma0282-ga-mon-kho`) — [assets/recipes-more/ma0282-ga-mon-kho.webp](assets/recipes-more/ma0282-ga-mon-kho.webp).
+- **Cánh gà Nướng muối ớt cay giòn** (`ma0325-ga-mon-nuong`) — [assets/recipes-more/ma0325-ga-mon-nuong.webp](assets/recipes-more/ma0325-ga-mon-nuong.webp).
+- **Đùi gà Nướng mật ong óng vàng** (`ma0356-ga-mon-nuong`) — [assets/recipes-more/ma0356-ga-mon-nuong.webp](assets/recipes-more/ma0356-ga-mon-nuong.webp).
+- **Thịt vịt cỏ Xào sả ớt cay nồng** (`ma0378-vit-mon-xao`) — [assets/recipes-more/ma0378-vit-mon-xao.webp](assets/recipes-more/ma0378-vit-mon-xao.webp).
+- **Tôm sú tươi Xào bông cải xanh tỏi thơm** (`ma0409-tom-mon-xao`) — [assets/recipes-more/ma0409-tom-mon-xao.webp](assets/recipes-more/ma0409-tom-mon-xao.webp).
+- **Tôm sú tươi Hấp bia sả ớt ấm bụng** (`ma0427-tom-mon-nuoc`) — [assets/recipes-more/ma0427-tom-mon-nuoc.webp](assets/recipes-more/ma0427-tom-mon-nuoc.webp).
+- **Mực ống Nướng muối ớt cay giòn** (`ma0475-muc-mon-nuong`) — [assets/recipes-more/ma0475-muc-mon-nuong.webp](assets/recipes-more/ma0475-muc-mon-nuong.webp).
+- **Bạch tuộc Nướng mật ong óng vàng** (`ma0536-muc-mon-nuong`) — [assets/recipes-more/ma0536-muc-mon-nuong.webp](assets/recipes-more/ma0536-muc-mon-nuong.webp).
+- **Cua biển Xào sả ớt cay nồng** (`ma0558-cua-mon-xao`) — [assets/recipes-more/ma0558-cua-mon-xao.webp](assets/recipes-more/ma0558-cua-mon-xao.webp).
+- **Cua biển Hấp gừng hành thơm nức** (`ma0576-cua-mon-nuoc`) — [assets/recipes-more/ma0576-cua-mon-nuoc.webp](assets/recipes-more/ma0576-cua-mon-nuoc.webp).
+- **Nghêu biển Hấp bia sả ớt ấm bụng** (`ma0607-haisan-mon-nuoc`) — [assets/recipes-more/ma0607-haisan-mon-nuoc.webp](assets/recipes-more/ma0607-haisan-mon-nuoc.webp).
+- **Ốc bươu Hấp gừng hành thơm nức** (`ma0636-oc-mon-nuoc`) — [assets/recipes-more/ma0636-oc-mon-nuoc.webp](assets/recipes-more/ma0636-oc-mon-nuoc.webp).
+- **Cá hồi Na Uy Kho tiêu gừng cay ấm** (`ma0642-cahoi-mon-kho`) — [assets/recipes-more/ma0642-cahoi-mon-kho.webp](assets/recipes-more/ma0642-cahoi-mon-kho.webp).
+- **Cá lóc đồng Nướng muối ớt cay giòn** (`ma0685-ca-mon-nuong`) — [assets/recipes-more/ma0685-ca-mon-nuong.webp](assets/recipes-more/ma0685-ca-mon-nuong.webp).
+- **Cá diêu hồng Hấp gừng hành thơm nức** (`ma0756-ca-mon-nuoc`) — [assets/recipes-more/ma0756-ca-mon-nuoc.webp](assets/recipes-more/ma0756-ca-mon-nuoc.webp).
+- **Cá thu Kho tiêu gừng cay ấm** (`ma0792-ca-mon-kho`) — [assets/recipes-more/ma0792-ca-mon-kho.webp](assets/recipes-more/ma0792-ca-mon-kho.webp).
+- **Cá kèo Kho sả ớt đậm vị** (`ma0823-ca-mon-kho`) — [assets/recipes-more/ma0823-ca-mon-kho.webp](assets/recipes-more/ma0823-ca-mon-kho.webp).
+- **Lươn đồng Kho thơm chua ngọt** (`ma0885-luon-mon-kho`) — [assets/recipes-more/ma0885-luon-mon-kho.webp](assets/recipes-more/ma0885-luon-mon-kho.webp).
+- **Nấm đùi gà Xào bông cải xanh tỏi thơm** (`ma0949-nam-mon-xao`) — [assets/recipes-more/ma0949-nam-mon-xao.webp](assets/recipes-more/ma0949-nam-mon-xao.webp).
