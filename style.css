@@ -896,3 +896,8 @@ body { background: var(--cookbook-paper); }
   #tab-home::before {height: 620px;}
   .home-hero::before {background-position: 42% center;}
 }
+
+/* Account pages have their own workspace; no recipe-search row here. */
+#global-search-row[hidden] { display: none !important; }
+#account-nav[aria-current="page"] { background: var(--premium-action); border-color: var(--premium-action); color: #fffaf3; }
+.dark #account-nav[aria-current="page"] { background: #315f44; border-color: #72947b; color: #fffaf3; }

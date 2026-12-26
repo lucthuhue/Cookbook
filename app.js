@@ -287,6 +287,18 @@ function switchMainTab(tabName, { fromHistory = false } = {}) {
   }
   currentMainTab = tabName;
 
+  // Account screens (login, signup, settings and cooking history) are a
+  // separate workspace. Keep the shared search DOM mounted for recipe views,
+  // but do not show or focus it on the account page.
+  const accountView = tabName === 'account';
+  const searchRow = document.getElementById('global-search-row');
+  if (searchRow) searchRow.hidden = accountView;
+  const accountNav = document.getElementById('account-nav');
+  if (accountNav) {
+    if (accountView) accountNav.setAttribute('aria-current', 'page');
+    else accountNav.removeAttribute('aria-current');
+  }
+
   MAIN_TABS.forEach(t => {
     const section = document.getElementById(`tab-${t}`);
     if (section) {
