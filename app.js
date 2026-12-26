@@ -877,9 +877,18 @@ function recipeImageInfo(recipe) {
   if (!link && backup) link = 'https://commons.wikimedia.org/wiki/File:' + thumb[1].split('/').pop();
   return {src:url.href, backup, credit, label:'', link};
 }
+// Decorative backgrounds are intentionally not dish photos.
+function recipeBackdropTheme(recipe) {
+  switch (recipe.category) {
+    case 'mon-chay': case 'mon-hap': case 'mon-goi': return 'herbs';
+    case 'mon-com': case 'mon-nuoc': case 'mon-canh': return 'rice';
+    case 'banh-anvat': case 'thuc-uong': return 'tea';
+    default: return 'spices';
+  }
+}
 function recipePhotoMarkup(recipe) {
   const photo = recipeImageInfo(recipe);
-  return `<div class="recipe-photo-placeholder"${photo.src ? ' hidden' : ''}><span class="recipe-photo-symbol" aria-hidden="true">🍽</span><span>${noPhoto.credit}</span></div>
+  return `<div class="recipe-photo-placeholder" data-backdrop="${recipeBackdropTheme(recipe)}"${photo.src ? ' hidden' : ''}><span class="recipe-photo-symbol" aria-hidden="true">🍽</span><span>${noPhoto.credit}</span></div>
     ${photo.src ? `<img src="${photoAttr(photo.src)}" data-backup="${photoAttr(photo.backup)}" alt="${photoAttr(recipe.title)}" loading="lazy" decoding="async" onerror="handleRecipeImageError(this)" class="recipe-photo w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">` : ''}
     ${photo.label ? `<span class="recipe-photo-label">${photo.label}</span>` : ''}`;
 }
@@ -913,12 +922,12 @@ function createRecipeCardHTML(recipe, extraBadge = '') {
   return `
     <div class="recipe-card group bg-white dark:bg-slate-800 rounded-3xl overflow-hidden border border-[#e2e8f0] dark:border-slate-700 shadow-sm hover:shadow-xl transition-all cursor-pointer flex flex-col" onclick="openRecipeModal('${recipe.id}')">
       <!-- Thumbnail -->
-      <div class="relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100 dark:bg-slate-700">
+      <div class="recipe-card-media relative h-52 sm:h-56 w-full overflow-hidden bg-slate-100 dark:bg-slate-700">
         ${recipePhotoMarkup(recipe)}
         <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"></div>
         
         <!-- Category & Device Badges -->
-        <div class="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
+        <div class="recipe-card-badges absolute top-3 left-3 flex items-center gap-1.5 flex-wrap">
           <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#ea580c] text-white shadow-sm backdrop-blur">
             ${recipe.categoryName || recipe.category}
           </span>
@@ -949,7 +958,7 @@ function createRecipeCardHTML(recipe, extraBadge = '') {
       </div>
 
       <!-- Card Body -->
-      <div class="p-5 flex-1 flex flex-col justify-between">
+      <div class="recipe-card-body p-5 flex-1 flex flex-col justify-between">
         <div>
           <!-- Rating & Difficulty -->
           <div class="flex items-center justify-between gap-2 mb-2 text-xs">
@@ -969,7 +978,7 @@ function createRecipeCardHTML(recipe, extraBadge = '') {
             </span>
           </div>
 
-          <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#ea580c] transition-colors line-clamp-1">
+          <h3 class="font-title text-base sm:text-lg font-bold text-slate-900 dark:text-white group-hover:text-[#ea580c] transition-colors line-clamp-2 recipe-card-title">
             ${recipe.title}
           </h3>
 
@@ -980,9 +989,9 @@ function createRecipeCardHTML(recipe, extraBadge = '') {
 
         <div class="mt-4 pt-3 border-t border-[#e2e8f0]/70 dark:border-slate-700/60 flex items-center justify-between text-xs">
           <span class="text-slate-400 font-medium">${(recipe.ingredients || []).length} nguyên liệu</span>
-          <span class="font-bold text-[#ea580c] flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-            Vào bếp ngay <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
-          </span>
+          <button type="button" class="recipe-card-cta font-bold flex items-center gap-1" onclick="event.stopPropagation();openRecipeModal('${recipe.id}')">
+            Xem công thức <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
       </div>
     </div>
@@ -1531,6 +1540,7 @@ function openRecipeModal(recipeId) {
   const photo = recipeImageInfo(recipe);
   const modalImg = document.getElementById('modal-img');
   const placeholder = document.getElementById('modal-image-placeholder');
+  placeholder.dataset.backdrop = recipeBackdropTheme(recipe);
   placeholder.hidden = !!photo.src;
   placeholder.querySelector('span:last-child').textContent = noPhoto.credit;
   modalImg.hidden = !photo.src;
@@ -2091,6 +2101,7 @@ function showToast(message, type = "info") {
 
 
 // ============================================================================
+
 
 
 

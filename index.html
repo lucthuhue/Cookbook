@@ -40,7 +40,7 @@
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=search1">
+  <link rel="stylesheet" href="style.css?v=visual3">
 </head>
 <body class="min-h-screen flex flex-col bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-600 selection:text-white">
 
@@ -152,7 +152,7 @@
   </header>
 
   <!-- ================= TRANG KẾT QUẢ TÌM KIẾM ================= -->
-  <section id="tab-search" class="tab-content hidden flex-1 py-6 sm:py-8" aria-labelledby="search-page-title">
+  <section id="tab-search" class="tab-content recipe-surface hidden flex-1 py-6 sm:py-8" aria-labelledby="search-page-title">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div id="search-results-heading" class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-slate-200 dark:border-slate-700">
         <div class="min-w-0">
@@ -175,107 +175,106 @@
   </section>
 
   <!-- ================= TAB 1: TRANG CHỦ (HOME) ================= -->
-  <section id="tab-home" class="tab-content flex-1">
-    <!-- Hero Banner with DMX Into-the-Kitchen Style -->
-    <div class="relative overflow-hidden pt-8 pb-10 sm:pt-12 sm:pb-14 bg-gradient-to-b from-orange-50/50 via-transparent to-transparent dark:from-slate-900/40 dark:to-transparent">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-orange-50 dark:bg-slate-800/90 text-orange-600 dark:text-orange-400 text-xs sm:text-sm font-bold mb-4 shadow-sm border border-orange-200 dark:border-slate-700">
-          <i data-lucide="sparkles" class="w-4 h-4 text-orange-500"></i>
-          <span>Vào Bếp Dễ Dàng • Công Thức Chuẩn Vị Gia Đình & Đãi Tiệc</span>
-        </div>
-
-        <h1 class="font-title text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-          <span class="block text-slate-900 dark:text-white mb-2">Hôm Nay Ăn Gì?</span>
-          <span class="bg-gradient-to-r from-orange-600 via-orange-500 to-amber-500 bg-clip-text text-transparent">Nấu Ngon Chuẩn Vị Cùng CookBook</span>
-        </h1>
-
-        <p class="mt-3 sm:mt-4 text-sm sm:text-base text-[#64748b] dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-          Tra cứu <span id="home-intro-count">2.631</span> công thức món ngon mỗi ngày, khám phá ẩm thực vùng cao và nấu ăn với các thiết bị gia đình.
-        </p>
-
-        <div class="mt-5 max-w-2xl mx-auto">
-          <!-- Quick Tag Pills -->
-          <div class="mt-4 flex items-center justify-center flex-wrap gap-2 text-xs">
-            <span class="font-bold text-slate-500 dark:text-slate-400 mr-1">Gợi ý nhanh:</span>
+  <section id="tab-home" class="tab-content recipe-surface flex-1">
+    <!-- Featured cookbook hero -->
+    <div class="home-hero-wrap">
+      <div class="home-hero" id="home-hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Ẩm thực Việt Nam</p>
+          <h1 class="font-title hero-title">Hôm nay ăn gì?<span>Nấu ngon, chuẩn vị Việt.</span></h1>
+          <p class="hero-description">Khám phá <span id="home-intro-count">2.631</span> công thức, đặc sản vùng miền và cách nấu ngon cùng thiết bị gia đình.</p>
+          <div class="hero-actions">
+            <button type="button" class="hero-primary" onclick="switchMainTab('categories')">Khám phá món ngon <i data-lucide="arrow-right" class="w-4 h-4"></i></button>
+            <button type="button" class="hero-secondary" onclick="switchMainTab('regions')">Ẩm thực vùng miền</button>
+          </div>
+          <div class="hero-quick-tags">
+            <span>Gợi ý nhanh:</span>
             <button class="quick-tag px-3 py-1 rounded-full bg-slate-100 hover:bg-orange-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 transition-all font-medium">Nồi chiên không dầu</button>
             <button class="quick-tag px-3 py-1 rounded-full bg-slate-100 hover:bg-orange-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 transition-all font-medium">Canh chua cá lóc</button>
             <button class="quick-tag px-3 py-1 rounded-full bg-slate-100 hover:bg-orange-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 transition-all font-medium">Cá hấp xì dầu</button>
             <button class="quick-tag px-3 py-1 rounded-full bg-slate-100 hover:bg-orange-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 transition-all font-medium">Gỏi gà măng cụt</button>
             <button class="quick-tag px-3 py-1 rounded-full bg-slate-100 hover:bg-orange-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-orange-600 dark:hover:text-orange-400 border border-slate-200 dark:border-slate-700 transition-all font-medium">Thịt kho tàu</button>
           </div>
-
-
+        </div>
+        <div class="hero-dishes" aria-label="Món ngon nổi bật">
+          <button type="button" class="hero-dish hero-dish-main" onclick="openRecipeModal('cookbook-vungcao-ga-nuong-mac-khen')">
+            <img src="assets/regional/ga-nuong-mac-khen.webp" alt="Gà nướng mắc khén" fetchpriority="high" width="506" height="336">
+            <span class="hero-dish-caption"><span class="hero-dish-region">Tây Bắc</span><strong>Gà nướng mắc khén</strong><small>Ảnh minh họa AI</small></span>
+          </button>
+          <button type="button" class="hero-dish hero-dish-side" onclick="openRecipeModal('cookbook-vungcao-xoi-vo-dau-xanh')">
+            <img src="assets/regional/xoi-vo-dau-xanh.webp" alt="Xôi vò đậu xanh" width="506" height="336">
+            <span class="hero-dish-caption"><span class="hero-dish-region">Miền Bắc</span><strong>Xôi vò đậu xanh</strong><small>Ảnh minh họa AI</small></span>
+          </button>
         </div>
       </div>
     </div>
 
     <!-- Category Quick Shortcuts Grid (Icon Boxes DMX Style) -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
-        <div onclick="filterHomeQuickCategory('mon-canh')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+      <div class="home-category-grid grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3 sm:gap-4">
+        <button type="button" onclick="filterHomeQuickCategory('mon-canh')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-orange-50 dark:bg-orange-950/60 text-orange-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🍲
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Món Canh</span>
           <span class="text-[10px] text-slate-400">Thanh nhiệt</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('mon-kho')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('mon-kho')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🥘
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Món Kho</span>
           <span class="text-[10px] text-slate-400">Đậm đà bén cơm</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('mon-nuong')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('mon-nuong')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-red-50 dark:bg-red-950/60 text-red-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🍗
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Chiên & Nướng</span>
           <span class="text-[10px] text-slate-400">Giòn rụm ráo dầu</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('mon-xao')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('mon-xao')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🍳
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Món Xào / Rang</span>
           <span class="text-[10px] text-slate-400">Nhanh gọn nóng hổi</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('mon-nuoc')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('mon-nuoc')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🍜
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Bún / Phở / Nước</span>
           <span class="text-[10px] text-slate-400">Nước dùng chuẩn vị</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('mon-com')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('mon-com')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🍚
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Cơm & Xôi</span>
           <span class="text-[10px] text-slate-400">Dẻo thơm nóng hổi</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('banh-anvat')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('banh-anvat')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-yellow-50 dark:bg-yellow-950/60 text-yellow-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🥟
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Bánh & Ăn Vặt</span>
           <span class="text-[10px] text-slate-400">Đặc sản hấp dẫn</span>
-        </div>
+        </button>
 
-        <div onclick="filterHomeQuickCategory('thuc-uong')" class="p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
+        <button type="button" onclick="filterHomeQuickCategory('thuc-uong')" class="home-category-tile p-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 hover:border-orange-500 shadow-sm hover:shadow-md transition-all cursor-pointer text-center group">
           <div class="w-11 h-11 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 flex items-center justify-center mx-auto mb-2 text-xl group-hover:scale-110 transition-transform">
             🍹
           </div>
           <span class="font-bold text-xs text-slate-800 dark:text-slate-200 block">Chè & Đồ Uống</span>
           <span class="text-[10px] text-slate-400">Tráng miệng mát lạnh</span>
-        </div>
+        </button>
       </div>
     </div>
 
@@ -288,7 +287,7 @@
             <span class="text-xs font-bold text-orange-600 dark:text-orange-400 uppercase tracking-widest">Kho Tàng Ẩm Thực Việt</span>
             <span id="home-recipe-badge" class="px-2.5 py-0.5 text-xs font-extrabold bg-orange-100 text-orange-700 dark:bg-orange-950/80 dark:text-orange-300 rounded-full">2.631 món ăn</span>
           </div>
-          <h2 class="font-title text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Toàn Bộ Công Thức Nấu Ăn Chuẩn Vị</h2>
+          <h2 class="font-title text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">Công thức nấu ăn</h2>
           <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">Lọc món ăn theo danh mục, thời gian nấu và chuyển trang để khám phá đầy đủ <span id="home-total-caption">2.631</span> món ăn</p>
         </div>
         
@@ -382,14 +381,14 @@
   </section>
 
   <!-- ================= TAB 2: MÓN NGON MỖI NGÀY (CATEGORIES) ================= -->
-  <section id="tab-categories" class="tab-content hidden flex-1 py-8">
+  <section id="tab-categories" class="tab-content recipe-surface hidden flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <!-- Header -->
       <div class="border-b border-[#e2e8f0] dark:border-slate-800 pb-6 mb-8">
         <span class="text-xs font-bold text-[#ea580c] uppercase tracking-widest">Kho Tàng Ẩm Thực</span>
         <h2 class="font-title text-3xl font-extrabold text-[#0f172a] dark:text-white mt-1">
-          Món Ngon Mỗi Ngày (Món Canh • Kho • Xào • Chiên Nướng • Hấp)
+          Món ngon mỗi ngày
         </h2>
         <p class="text-sm text-[#64748b] dark:text-slate-400 mt-1">
           Tra cứu công thức chi tiết từng bước, định lượng chính xác theo khẩu phần, ước tính giá tiền đi chợ
@@ -463,7 +462,7 @@
   </section>
 
   <!-- ================= TAB 3: NẤU CÙNG THIẾT BỊ (DEVICES) ================= -->
-  <section id="tab-devices" class="tab-content hidden flex-1 py-8">
+  <section id="tab-devices" class="tab-content recipe-surface hidden flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="border-b border-[#e2e8f0] dark:border-slate-800 pb-6 mb-8">
@@ -504,7 +503,7 @@
   </section>
 
   <!-- ================= TAB 4: MẸO VẶT VÀO BẾP (TIPS) ================= -->
-  <section id="tab-tips" class="tab-content hidden flex-1 py-8">
+  <section id="tab-tips" class="tab-content recipe-surface hidden flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="border-b border-[#e2e8f0] dark:border-slate-800 pb-6 mb-8">
@@ -536,10 +535,10 @@
   <!-- ================= TAB 5: TỦ LẠNH THÔNG MINH (FRIDGE) ================= -->
   
 
-<section id="tab-regions" class="tab-content hidden flex-1 py-8"><div class="max-w-7xl mx-auto px-4"><h2 class="font-title text-3xl font-bold">Khám phá ẩm thực Việt Nam</h2><p class="my-3 text-slate-500">Hương vị và văn hóa ẩm thực theo từng vùng.</p><div class="flex flex-wrap gap-2 my-5" id="region-buttons"></div><p id="region-intro" class="mb-5"></p><div id="region-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div></section>
+<section id="tab-regions" class="tab-content recipe-surface hidden flex-1 py-8"><div class="max-w-7xl mx-auto px-4"><h2 class="font-title text-3xl font-bold">Khám phá ẩm thực Việt Nam</h2><p class="my-3 text-slate-500">Hương vị và văn hóa ẩm thực theo từng vùng.</p><div class="flex flex-wrap gap-2 my-5" id="region-buttons"></div><p id="region-intro" class="mb-5"></p><div id="region-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div></section>
 <section id="tab-account" class="tab-content hidden flex-1 py-8"><div class="max-w-md mx-auto p-6 rounded-3xl border border-slate-200 dark:border-slate-700"><h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4"></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><button id="account-logout" class="hidden text-orange-600 underline">Đăng xuất</button><p id="account-message" role="status" class="my-3 text-sm"></p><p class="text-xs text-slate-500">Tài khoản demo chỉ lưu trên trình duyệt. Không sử dụng mật khẩu thật.</p></div></section>
   <!-- ================= TAB 6: SỔ TAY CỦA TÔI (PROFILE) ================= -->
-  <section id="tab-profile" class="tab-content hidden flex-1 py-8">
+  <section id="tab-profile" class="tab-content recipe-surface hidden flex-1 py-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-slate-800 border border-[#e2e8f0] dark:border-slate-700 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-8">
@@ -1032,12 +1031,13 @@
   
   
   <script src="regional-account.js?v=regional3"></script>
-  <script src="app.js?v=photos2"></script>
+  <script src="app.js?v=visual3"></script>
 
   
 
 </body>
 </html>
+
 
 
 

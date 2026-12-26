@@ -261,3 +261,11 @@ Mỗi ảnh trỏ đến tệp tương ứng trên Wikimedia Commons; trang tệ
 - **Cá kèo Kho sả ớt đậm vị** (`ma0823-ca-mon-kho`) — [assets/recipes-more/ma0823-ca-mon-kho.webp](assets/recipes-more/ma0823-ca-mon-kho.webp).
 - **Lươn đồng Kho thơm chua ngọt** (`ma0885-luon-mon-kho`) — [assets/recipes-more/ma0885-luon-mon-kho.webp](assets/recipes-more/ma0885-luon-mon-kho.webp).
 - **Nấm đùi gà Xào bông cải xanh tỏi thơm** (`ma0949-nam-mon-xao`) — [assets/recipes-more/ma0949-nam-mon-xao.webp](assets/recipes-more/ma0949-nam-mon-xao.webp).
+
+
+## Nền trang và thẻ công thức
+
+- `assets/backgrounds/kitchen-page.webp`: nền trang ẩm thực.
+- `assets/backgrounds/spices.webp`, `herbs.webp`, `rice.webp`, `tea.webp`: hình nền trang trí bàn bếp khi món chưa có ảnh hoặc ảnh chưa tải được.
+- Các nền này được tạo bằng AI, không phải ảnh chụp món ăn và không thay thế ảnh công thức đúng món.
+- Hai ảnh nổi bật ở trang chủ sử dụng lại ảnh minh họa của công thức Gà nướng mắc khén và Xôi vò đậu xanh.
