@@ -21,30 +21,75 @@ function renderRegions() {
 // Server-backed SQLite accounts. Only the session cookie authenticates API calls.
 let authUser=null, accountRegisterMode=true, method='email', accountDashboardView='settings';
 let serverReady=false, serverChecking=false, serverChecked=false, accountWriteQueue=Promise.resolve();
-const previewKey='cookbook_preview_account_v2', previewSession='cookbook_preview_active_v2';
+const previewKey='cookbook_preview_account_v2', previewSession='cookbook_preview_active_v2', previewUsersKey='cookbook_preview_users_v3';
+let accountSubmitting=false;
 function emptyAccountState(){return {user:null,favorites:[],customRecipes:[],history:[],reviews:{},preferences:{theme:'system',motionPaused:false}};}
 let serverAccountData=emptyAccountState();
 function isPreviewAccount(){return authUser?.method==='demo';}
-function readPreviewState(){
+function localBackendRequired(){return ['localhost','127.0.0.1','[::1]'].includes(window.location.hostname);}
+function demoAvailable(){return serverChecked&&!serverReady&&!serverChecking&&!localBackendRequired();}
+function readPreviewUsers(){try{const users=JSON.parse(localStorage.getItem(previewUsersKey)||'[]');return Array.isArray(users)?users:[];}catch{return [];}}
+function previewDataKey(id){return id==='preview'?previewKey:previewKey+':'+id;}
+function readPreviewState(record){
   const state=emptyAccountState();
   try{
-    const old=JSON.parse(localStorage.getItem(previewKey)||'null');
+    const old=JSON.parse(localStorage.getItem(previewDataKey(record.id))||'null');
     if(old&&typeof old==='object'){
       for(const k of ['favorites','customRecipes','history'])if(Array.isArray(old[k]))state[k]=old[k];
       if(old.reviews&&typeof old.reviews==='object'&&!Array.isArray(old.reviews))state.reviews=old.reviews;
       if(old.preferences&&typeof old.preferences==='object')state.preferences={...state.preferences,...old.preferences};
-      if(old.user?.method==='demo')state.user={id:'preview',name:String(old.user.name||'Khách CookBook').slice(0,80),method:'demo',identity:'Tài khoản trải nghiệm'};
+      if(old.user?.id===record.id&&old.user.name)record={...record,name:String(old.user.name).slice(0,80)};
     }
   }catch{}
-  if(!state.user)state.user={id:'preview',name:'Khách CookBook',method:'demo',identity:'Tài khoản trải nghiệm'};
+  state.user={id:record.id,name:record.name,method:'demo',identity:record.username||'Khách CookBook'};
   return state;
 }
-function previewIsActive(){try{return sessionStorage.getItem(previewSession)==='1';}catch{return false;}}
-function beginPreview(){
-  const state=readPreviewState();
-  try{sessionStorage.setItem(previewSession,'1');}catch{}
+function previewSessionRecord(){
+  try{
+    const id=sessionStorage.getItem(previewSession);
+    // Preserve the previously released guest preview and its history.
+    if(id==='1')return {id:'preview',name:'Khách CookBook',username:'Tài khoản trải nghiệm'};
+    return readPreviewUsers().find(user=>user.id===id)||null;
+  }catch{return null;}
+}
+function beginPreview(record){
+  const state=readPreviewState(record);
+  try{sessionStorage.setItem(previewSession,record.id==='preview'?'1':record.id);}catch{throw Error('Trình duyệt không cho phép lưu phiên dùng thử.');}
   accountDashboardView='settings';
   setServerAccountData(state);applyServerPreferences();renderAccount();message('');
+}
+function normalizeDemoUsername(value){
+  const name=String(value||'').trim().toLowerCase();
+  if(!/^[a-z0-9._-]{3,24}$/.test(name))throw Error('Tên đăng nhập thử cần 3–24 ký tự chữ, số, dấu chấm, gạch ngang hoặc gạch dưới.');
+  return name;
+}
+function hex(bytes){return Array.from(new Uint8Array(bytes),b=>b.toString(16).padStart(2,'0')).join('');}
+async function demoPinDigest(pin,salt){
+  if(!/^[0-9]{6}$/.test(pin))throw Error('Mã PIN thử cần đúng 6 chữ số.');
+  if(!globalThis.crypto?.subtle)throw Error('Hãy mở website bằng HTTPS để sử dụng tài khoản trải nghiệm.');
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),{name:'PBKDF2'},false,['deriveBits']);
+  const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',salt:Uint8Array.from(salt.match(/../g),s=>parseInt(s,16)),iterations:120000,hash:'SHA-256'},key,256);
+  return hex(bytes);
+}
+async function registerPreview(name,username,pin){
+  username=normalizeDemoUsername(username);
+  name=String(name||'').trim().replace(/[<>]/g,'').slice(0,80);
+  if(!name)throw Error('Vui lòng nhập tên hiển thị.');
+  if(!globalThis.crypto?.subtle)throw Error('Hãy mở website bằng HTTPS để dùng tài khoản trải nghiệm.');
+  const salt=hex(crypto.getRandomValues(new Uint8Array(16)));
+  const digest=await demoPinDigest(pin,salt);
+  const users=readPreviewUsers();
+  if(users.some(u=>u.username===username))throw Error('Tên đăng nhập thử đã được sử dụng.');
+  if(users.length>=30)throw Error('Trình duyệt đã đạt giới hạn tài khoản trải nghiệm.');
+  const record={id:'demo-'+hex(crypto.getRandomValues(new Uint8Array(16))),username,name,salt,digest};
+  try{localStorage.setItem(previewUsersKey,JSON.stringify([...users,record]));}catch{throw Error('Trình duyệt không cho phép lưu tài khoản trải nghiệm.');}
+  return username;
+}
+async function loginPreview(username,pin){
+  username=normalizeDemoUsername(username);
+  const record=readPreviewUsers().find(u=>u.username===username);
+  if(!record||await demoPinDigest(pin,record.salt)!==record.digest)throw Error('Sai tên đăng nhập hoặc mã PIN thử. Hãy đăng ký trước nếu chưa có tài khoản.');
+  beginPreview(record);
 }
 function previewMutation(path,data){
   if(path==='logout'){
@@ -83,19 +128,19 @@ function previewMutation(path,data){
       break;
     default:throw Error('Tính năng này chỉ dành cho tài khoản đã đăng ký.');
   }
-  try{localStorage.setItem(previewKey,JSON.stringify(state));}catch{throw Error('Trình duyệt không còn chỗ lưu hoặc không cho phép lưu dữ liệu.');}
+  try{localStorage.setItem(previewDataKey(state.user.id),JSON.stringify(state));}catch{throw Error('Trình duyệt không còn chỗ lưu hoặc không cho phép lưu dữ liệu.');}
   return state;
 }
 const el=id=>document.getElementById(id);
 function accountKey(key){ return key; } // Guest-only local storage; signed-in data uses the API.
 function message(s){el('account-message').textContent=authUser?'':s;el('account-dashboard-message').textContent=authUser?s:'';}
-function setMethod(m){method=m;for(const k of ['email','phone']){el('account-'+k+'-wrap').classList.toggle('hidden',k!==m);el('account-'+k).required=k===m;el('account-method-'+k).setAttribute('aria-pressed',String(k===m))}}
+function setMethod(m){method=m;renderAccount();}
 function setAccountMode(register){
   accountRegisterMode=register;
-  for(const k of ['name','confirm']){el('account-'+k+'-wrap').classList.toggle('hidden',!register);el('account-'+k).required=register}
-  el('account-password').autocomplete=register?'new-password':'current-password';
-  el('account-submit').textContent=register?'Đăng ký':'Đăng nhập';
-  el('account-register').textContent=register?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';
+  el('account-password').value='';el('account-confirm').value='';
+  el('account-password').type='password';el('account-password-toggle').setAttribute('aria-pressed','false');
+  el('account-password-toggle').setAttribute('aria-label','Hiện mật khẩu');
+  el('account-password-toggle').innerHTML='<i data-lucide="eye" aria-hidden="true"></i>';
   renderAccount();
 }
 async function accountRequest(path,body){
@@ -145,7 +190,7 @@ async function restoreServerAccount(){
   try{
     const state=await accountRequest('session');
     serverReady=true;setServerAccountData(state);applyServerPreferences();message('');
-  }catch{serverReady=false;if(previewIsActive())beginPreview();else message('');}
+  }catch{serverReady=false;const preview=localBackendRequired()?null:previewSessionRecord();if(preview){try{beginPreview(preview);}catch{message('');}}else message('');}
   finally{serverChecked=true;serverChecking=false;renderAccount();}
 }
 function getCookingHistory(){return authUser&&Array.isArray(serverAccountData.history)?serverAccountData.history:[]}
@@ -206,27 +251,54 @@ function renderAccountDashboard(){
   const name=String(authUser.name||'CookBook');
   el('account-avatar').textContent=Array.from(name.trim())[0]?.toLocaleUpperCase('vi-VN')||'C';
   el('account-display-name').textContent=name;
-  el('account-display-identity').textContent=authUser.identity;
+  el('account-display-identity').textContent=isPreviewAccount()?'Tài khoản trải nghiệm · '+authUser.identity:authUser.identity;
   el('account-profile-name').value=name;
   el('account-profile-identity').value=authUser.identity;
-  el('account-profile-identity-label').textContent=isPreviewAccount()?'Chế độ tài khoản':authUser.method==='phone'?'Số điện thoại đăng nhập':'Email đăng nhập';
+  el('account-profile-identity-label').textContent=isPreviewAccount()?'Tên đăng nhập thử':authUser.method==='phone'?'Số điện thoại đăng nhập':'Email đăng nhập';
   el('account-import-demo').hidden=!demoImportData();
   syncAccountPreferences();renderCookingHistory();showAccountDashboardView(accountDashboardView);
 }
 function renderAccount(){
-  const previewAvailable=serverChecked&&!serverReady&&!serverChecking&&!authUser;
-  el('account-heading').textContent=previewAvailable?'Chào mừng đến CookBook':accountRegisterMode?'Đăng ký tài khoản':'Đăng nhập';
-  el('account-status').textContent=serverChecking?'Đang tải…':'';
-  el('account-status').hidden=!serverChecking;
-  el('account-preview-panel').hidden=!previewAvailable;
-  el('account-submit').disabled=!serverReady||serverChecking;
+  const demo=demoAvailable(), ready=serverReady||demo, register=accountRegisterMode;
+  el('account-heading').textContent=register?'Tạo tài khoản':'Chào mừng trở lại';
+  el('account-subheading').textContent=register?'Bắt đầu lưu lại những món ăn yêu thích.':'Đăng nhập để tiếp tục hành trình vào bếp.';
+  el('account-status').textContent=serverChecking?'Đang tải…':serverChecked&&!ready?'Chưa thể kết nối. Vui lòng thử lại.':'';
+  el('account-status').hidden=ready||!serverChecked&&!serverChecking;
+  el('account-retry').hidden=ready||serverChecking||!serverChecked;
+  el('account-demo-info').hidden=!demo;
+  el('account-tab-register').setAttribute('aria-pressed',String(register));
+  el('account-tab-login').setAttribute('aria-pressed',String(!register));
+  el('account-tab-register').disabled=accountSubmitting;
+  el('account-tab-login').disabled=accountSubmitting;
   el('account-auth-panel').classList.toggle('hidden',!!authUser);
   el('account-dashboard').classList.toggle('hidden',!authUser);
-  for(const k of ['account-form','account-methods'])el(k).classList.toggle('hidden',!!authUser||!serverReady);
-  for(const k of ['account-google','account-facebook','account-forgot','account-otp-form','account-reset-form'])el(k).classList.add('hidden');
+  el('account-form').classList.toggle('hidden',!!authUser||!ready);
+  el('account-methods').classList.toggle('hidden',!!authUser||!serverReady);
+  for(const k of ['email','phone']){
+    const visible=serverReady&&method===k;
+    el('account-'+k+'-wrap').classList.toggle('hidden',!visible);
+    el('account-'+k).required=visible;
+    el('account-method-'+k).setAttribute('aria-pressed',String(method===k));
+  }
+  el('account-demo-wrap').classList.toggle('hidden',!demo);
+  el('account-demo-username').required=demo;
+  for(const k of ['name','confirm']){el('account-'+k+'-wrap').classList.toggle('hidden',!register);el('account-'+k).required=register;}
+  el('account-password-label').textContent=demo?'Mã PIN thử (6 chữ số)':'Mật khẩu';
+  el('account-confirm-label').textContent=demo?'Xác nhận mã PIN thử':'Xác nhận mật khẩu';
+  for(const k of ['password','confirm']){
+    const input=el('account-'+k);
+    input.minLength=demo?6:8;input.maxLength=demo?6:128;
+    if(demo){input.pattern='[0-9]{6}';input.inputMode='numeric';input.autocomplete='off';}
+    else{input.removeAttribute('pattern');input.inputMode='text';input.autocomplete=(register||k==='confirm')?'new-password':'current-password';}
+    input.placeholder=k==='password'?(demo?'6 chữ số dùng thử':'Ít nhất 8 ký tự'):(demo?'Nhập lại mã PIN thử':'Nhập lại mật khẩu');
+  }
+  el('account-submit').disabled=!ready||serverChecking||accountSubmitting;
+  el('account-submit').textContent=accountSubmitting?'Đang xử lý…':register?'Đăng ký':'Đăng nhập';
+  el('account-register').textContent=register?'Đã có tài khoản? Đăng nhập':'Chưa có tài khoản? Đăng ký';
   el('account-logout').classList.toggle('hidden',!authUser);
-  el('account-nav-label').textContent=authUser?'Tài khoản':serverReady?'Đăng nhập':'Tài khoản';
+  el('account-nav-label').textContent=authUser?'Tài khoản':'Đăng nhập';
   if(authUser)renderAccountDashboard();else{accountDashboardView='settings';el('cooking-history-list').innerHTML='';}
+  window.lucide?.createIcons();
 }
 function bindAccountDashboard(){
   el('account-settings-nav').addEventListener('click',()=>showAccountDashboardView('settings'));
@@ -260,26 +332,47 @@ function bindAccountDashboard(){
 function openCookbookAccount(){switchMainTab('account');if(!serverReady&&!serverChecked)restoreServerAccount();}
 document.addEventListener('DOMContentLoaded',()=>{
   bindAccountDashboard();setMethod('email');setAccountMode(true);
-  el('account-start-preview').onclick=()=>{if(!serverReady&&serverChecked)beginPreview();};
+  const switchMode=register=>{if(accountSubmitting)return;setAccountMode(register);message('');};
+  el('account-tab-register').onclick=()=>switchMode(true);
+  el('account-tab-login').onclick=()=>switchMode(false);
+  el('account-register').onclick=()=>switchMode(!accountRegisterMode);
+  el('account-retry').onclick=()=>restoreServerAccount();
   el('account-method-email').onclick=()=>setMethod('email');
   el('account-method-phone').onclick=()=>setMethod('phone');
-  el('account-register').onclick=()=>{el('account-form').reset();setAccountMode(!accountRegisterMode);message('');};
+  el('account-password-toggle').onclick=()=>{
+    const input=el('account-password'),button=el('account-password-toggle'), visible=input.type==='password';
+    input.type=visible?'text':'password';
+    button.setAttribute('aria-pressed',String(visible));button.setAttribute('aria-label',visible?'Ẩn mật khẩu':'Hiện mật khẩu');
+    button.innerHTML='<i data-lucide="'+(visible?'eye-off':'eye')+'" aria-hidden="true"></i>';window.lucide?.createIcons();
+  };
   el('account-form').onsubmit=async e=>{
-    e.preventDefault();if(!serverReady)return;
-    const b=el('account-submit');if(b.disabled)return;b.disabled=true;
+    e.preventDefault();
+    if(accountSubmitting||(!serverReady&&!demoAvailable()))return;
+    accountSubmitting=true;renderAccount();message('');
     try{
-      const identity=method==='email'?el('account-email').value.trim().toLowerCase():el('account-phone').value.replace(/[^0-9+]/g,'');
       const password=el('account-password').value;
-      if(accountRegisterMode){
-        if(password!==el('account-confirm').value)throw Error('Mật khẩu xác nhận không khớp.');
-        await accountRequest('register',{method,identity,password,name:el('account-name').value.trim()});
-        el('account-form').reset();setAccountMode(false);el('account-'+method).value=identity;message('Đăng ký thành công! Vui lòng đăng nhập.');
+      const register=accountRegisterMode, demo=demoAvailable();
+      if(register&&password!==el('account-confirm').value)throw Error(demo?'Mã PIN xác nhận không khớp.':'Mật khẩu xác nhận không khớp.');
+      if(demo){
+        const username=el('account-demo-username').value;
+        if(register){
+          const identity=await registerPreview(el('account-name').value,username,password);
+          el('account-form').reset();setAccountMode(false);el('account-demo-username').value=identity;message('Đăng ký thành công! Vui lòng đăng nhập.');
+        }else{
+          await loginPreview(username,password);el('account-form').reset();renderAccount();message('Đăng nhập thành công!');
+        }
       }else{
-        const state=await accountRequest('login',{method,identity,password});
-        setServerAccountData(state);accountDashboardView='settings';applyServerPreferences();
-        el('account-form').reset();renderAccount();message('Đăng nhập thành công!');
+        const identity=method==='email'?el('account-email').value.trim().toLowerCase():el('account-phone').value.replace(/[^0-9+]/g,'');
+        if(register){
+          await accountRequest('register',{method,identity,password,name:el('account-name').value.trim()});
+          el('account-form').reset();setAccountMode(false);el('account-'+method).value=identity;message('Đăng ký thành công! Vui lòng đăng nhập.');
+        }else{
+          const state=await accountRequest('login',{method,identity,password});
+          setServerAccountData(state);accountDashboardView='settings';applyServerPreferences();
+          el('account-form').reset();renderAccount();message('Đăng nhập thành công!');
+        }
       }
-    }catch(err){message(err.message);}finally{b.disabled=!serverReady;}
+    }catch(err){message(err.message);}finally{accountSubmitting=false;renderAccount();}
   };
   el('account-logout').onclick=async()=>{
     try{await accountMutation('logout',{});accountDashboardView='settings';setAccountMode(false);renderAccount();message('Đã đăng xuất.');}

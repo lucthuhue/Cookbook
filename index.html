@@ -40,7 +40,7 @@
   
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="style.css?v=localbg9">
+  <link rel="stylesheet" href="style.css?v=authui10">
 </head>
 <body data-cookbook-view="home" class="min-h-screen flex flex-col bg-white dark:bg-[#0b0f19] text-slate-900 dark:text-slate-100 antialiased selection:bg-orange-600 selection:text-white">
 
@@ -574,7 +574,40 @@
 <section id="tab-regions" class="tab-content recipe-surface hidden flex-1 py-8"><div class="max-w-7xl mx-auto px-4"><h2 class="font-title text-3xl font-bold">Khám phá ẩm thực Việt Nam</h2><p class="my-3 text-slate-500">Hương vị và văn hóa ẩm thực theo từng vùng.</p><div class="flex flex-wrap gap-2 my-5" id="region-buttons"></div><p id="region-intro" class="mb-5"></p><div id="region-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div></div></section>
 <section id="tab-account" class="tab-content recipe-surface hidden flex-1 py-8">
     <div id="account-auth-panel" class="account-auth-panel">
-      <h2 id="account-heading" class="text-2xl font-bold mb-4">Đăng ký tài khoản</h2><p id="account-status" class="mb-4" role="status" hidden></p><div id="account-methods" class="grid grid-cols-2 gap-2 mb-4"><button type="button" id="account-method-email" class="p-3 rounded-xl border" aria-pressed="true">Email</button><button type="button" id="account-method-phone" class="p-3 rounded-xl border" aria-pressed="false">Số điện thoại</button></div><form id="account-form" class="space-y-3"><div id="account-name-wrap"><label for="account-name">Họ và tên</label><input id="account-name" required autocomplete="name" placeholder="Nhập họ và tên" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-email-wrap"><label for="account-email">Email</label><input id="account-email" type="email" required autocomplete="email" placeholder="Nhập email" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><div id="account-phone-wrap" class="hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678 hoặc +84912345678" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><label for="account-password">Mật khẩu</label><input id="account-password" type="password" minlength="8" required autocomplete="new-password" placeholder="Ít nhất 8 ký tự" class="w-full p-3 rounded-xl border dark:bg-slate-800"><div id="account-confirm-wrap"><label for="account-confirm">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required autocomplete="new-password" placeholder="Nhập lại mật khẩu" class="w-full p-3 rounded-xl border dark:bg-slate-800"></div><button id="account-submit" type="submit" disabled class="w-full bg-orange-600 text-white p-3 rounded-xl">Đăng ký</button><button type="button" id="account-register" class="w-full text-orange-600 underline">Đã có tài khoản? Đăng nhập</button></form><form id="account-otp-form" class="hidden space-y-3"><label for="account-otp">Mã xác thực OTP</label><input id="account-otp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required class="w-full p-3 rounded-xl border dark:bg-slate-800" placeholder="6 chữ số"><button id="account-verify" class="w-full bg-orange-600 text-white p-3 rounded-xl">Xác thực OTP</button><button type="button" id="account-resend" class="text-orange-600 underline">Gửi lại mã</button> · <button type="button" id="account-cancel-otp" class="text-orange-600 underline">Quay lại</button></form><button type="button" id="account-google" class="w-full mt-3 border p-3 rounded-xl font-bold">Tiếp tục với Google</button><button type="button" id="account-facebook" class="w-full mt-3 bg-blue-700 text-white p-3 rounded-xl">Tiếp tục với Facebook</button><button type="button" id="account-forgot" class="w-full mt-3 text-orange-600 underline hidden">Quên mật khẩu?</button><form id="account-reset-form" class="hidden space-y-3"><label for="account-new-password">Mật khẩu mới</label><input id="account-new-password" type="password" minlength="8" required autocomplete="new-password" class="w-full p-3 rounded-xl border dark:bg-slate-800"><button class="w-full bg-orange-600 text-white p-3 rounded-xl">Cập nhật mật khẩu</button></form><p id="account-message" role="status" class="my-3 text-sm"></p><div id="account-preview-panel" hidden><button type="button" id="account-start-preview" class="account-primary-button"><i data-lucide="user-round" aria-hidden="true"></i> Dùng thử tài khoản</button><p>Trải nghiệm sổ tay, cài đặt và lịch sử nấu ăn ngay trên trình duyệt này.</p></div>
+      <aside class="account-auth-visual" aria-label="CookBook">
+        <div class="auth-visual-content">
+          <span class="auth-brand"><i data-lucide="chef-hat" aria-hidden="true"></i> CookBook</span>
+          <h2>Bữa ngon bắt đầu<br>từ căn bếp của bạn.</h2>
+          <p>Lưu công thức yêu thích và tạo hành trình nấu ăn của riêng mình.</p>
+          <div class="auth-visual-dish"><i data-lucide="bookmark" aria-hidden="true"></i><span>Sổ tay công thức cá nhân</span></div>
+        </div>
+      </aside>
+      <div class="account-auth-content">
+        <div class="account-auth-tabs" aria-label="Chọn chế độ tài khoản">
+          <button type="button" id="account-tab-register" aria-pressed="true"><i data-lucide="user-round-plus" aria-hidden="true"></i> Đăng ký</button>
+          <button type="button" id="account-tab-login" aria-pressed="false"><i data-lucide="log-in" aria-hidden="true"></i> Đăng nhập</button>
+        </div>
+        <h2 id="account-heading" class="font-title">Tạo tài khoản</h2>
+        <p id="account-subheading" class="auth-subheading">Bắt đầu lưu lại những món ăn yêu thích.</p>
+        <p id="account-status" role="status" hidden></p>
+        <p id="account-demo-info" class="auth-demo-info" hidden><i data-lucide="info" aria-hidden="true"></i><span>Tài khoản trải nghiệm trên trình duyệt. Dùng tên đăng nhập và mã PIN thử, không dùng thông tin cá nhân.</span></p>
+        <div id="account-methods" class="auth-methods">
+          <button type="button" id="account-method-email" aria-pressed="true"><i data-lucide="mail" aria-hidden="true"></i> Email</button>
+          <button type="button" id="account-method-phone" aria-pressed="false"><i data-lucide="phone" aria-hidden="true"></i> Số điện thoại</button>
+        </div>
+        <form id="account-form" class="auth-form">
+          <div id="account-name-wrap" class="auth-field"><label for="account-name">Họ và tên</label><input id="account-name" required maxlength="80" autocomplete="name" placeholder="Nhập tên hiển thị"></div>
+          <div id="account-email-wrap" class="auth-field"><label for="account-email">Email</label><input id="account-email" type="email" required maxlength="254" autocomplete="email" placeholder="you@example.com"></div>
+          <div id="account-phone-wrap" class="auth-field hidden"><label for="account-phone">Số điện thoại</label><input id="account-phone" type="tel" autocomplete="tel" placeholder="0912345678"></div>
+          <div id="account-demo-wrap" class="auth-field hidden"><label for="account-demo-username">Tên đăng nhập thử</label><input id="account-demo-username" autocomplete="off" minlength="3" maxlength="24" pattern="[a-zA-Z0-9._\-]{3,24}" placeholder="Ví dụ: bepcuaem"></div>
+          <div class="auth-field"><label for="account-password" id="account-password-label">Mật khẩu</label><div class="auth-password-input"><input id="account-password" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Ít nhất 8 ký tự"><button id="account-password-toggle" type="button" aria-label="Hiện mật khẩu" aria-pressed="false"><i data-lucide="eye" aria-hidden="true"></i></button></div></div>
+          <div id="account-confirm-wrap" class="auth-field"><label for="account-confirm" id="account-confirm-label">Xác nhận mật khẩu</label><input id="account-confirm" type="password" required minlength="8" maxlength="128" autocomplete="new-password" placeholder="Nhập lại mật khẩu"></div>
+          <button id="account-submit" type="submit" disabled class="auth-submit">Đăng ký</button>
+          <button type="button" id="account-register" class="auth-switch">Đã có tài khoản? Đăng nhập</button>
+        </form>
+        <button type="button" id="account-retry" class="auth-switch" hidden>Thử kết nối lại</button>
+        <p id="account-message" role="status" class="auth-message"></p>
+      </div>
     </div>
     <div id="account-dashboard" class="account-dashboard hidden">
       <header class="account-dashboard-head">
@@ -1124,7 +1157,7 @@
   
   
   
-  <script src="regional-account.js?v=localbg9"></script>
+  <script src="regional-account.js?v=authui10"></script>
   <script src="app.js?v=localbg9"></script>
 
   
