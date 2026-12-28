@@ -910,7 +910,8 @@ function validPhotoUrl(value) {
   } catch { return null; }
 }
 function recipeImageInfo(recipe) {
-  const local = Object.prototype.hasOwnProperty.call(recipePhotoOverrides, recipe.id) ? recipePhotoOverrides[recipe.id] : '';
+  const photos = typeof cookbookPhotoOverridesFromSQLite === 'undefined' ? recipePhotoOverrides : cookbookPhotoOverridesFromSQLite;
+  const local = Object.prototype.hasOwnProperty.call(photos, recipe.id) ? photos[recipe.id] : '';
   if (local) return {src:local, backup:'', credit:illustrativePhotoCredit, label:'Ảnh minh họa AI'};
   if (/^assets\/regional\/[a-z0-9-]+\.webp$/.test(recipe.image || '') && recipe.imageCredit === 'Ảnh minh họa tạo bằng AI') {
     return {src:recipe.image, backup:'', credit:illustrativePhotoCredit,label:'Ảnh minh họa AI'};

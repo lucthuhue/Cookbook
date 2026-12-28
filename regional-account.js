@@ -147,7 +147,7 @@ async function accountRequest(path,body){
   let response;
   try {
     const options={credentials:'same-origin',cache:'no-store',headers:{Accept:'application/json'}};
-    if(body!==undefined){options.method='POST';options.headers['Content-Type']='application/json';options.body=JSON.stringify(body);}
+    if(body!==undefined){options.method='POST';options.headers['Content-Type']='application/json';options.headers['X-Cookbook-Request']='1';options.body=JSON.stringify(body);}
     response=await fetch('/api/'+path,options);
   } catch { throw Error('Chưa thể kết nối. Vui lòng thử lại.'); }
   if(!(response.headers.get('content-type')||'').includes('application/json'))throw Error('Chưa thể kết nối. Vui lòng thử lại.');
@@ -256,6 +256,7 @@ function renderAccountDashboard(){
   el('account-profile-identity').value=authUser.identity;
   el('account-profile-identity-label').textContent=isPreviewAccount()?'Tên đăng nhập thử':authUser.method==='phone'?'Số điện thoại đăng nhập':'Email đăng nhập';
   el('account-import-demo').hidden=!demoImportData();
+  el('account-password-form').hidden=isPreviewAccount();
   syncAccountPreferences();renderCookingHistory();showAccountDashboardView(accountDashboardView);
 }
 function renderAccount(){
@@ -287,10 +288,10 @@ function renderAccount(){
   el('account-confirm-label').textContent=demo?'Xác nhận mã PIN thử':'Xác nhận mật khẩu';
   for(const k of ['password','confirm']){
     const input=el('account-'+k);
-    input.minLength=demo?6:8;input.maxLength=demo?6:128;
+    input.minLength=demo?6:(register||k==='confirm'?15:8);input.maxLength=demo?6:128;
     if(demo){input.pattern='[0-9]{6}';input.inputMode='numeric';input.autocomplete='off';}
     else{input.removeAttribute('pattern');input.inputMode='text';input.autocomplete=(register||k==='confirm')?'new-password':'current-password';}
-    input.placeholder=k==='password'?(demo?'6 chữ số dùng thử':'Ít nhất 8 ký tự'):(demo?'Nhập lại mã PIN thử':'Nhập lại mật khẩu');
+    input.placeholder=k==='password'?(demo?'6 chữ số dùng thử':(register?'Ít nhất 15 ký tự':'Nhập mật khẩu')):(demo?'Nhập lại mã PIN thử':'Nhập lại mật khẩu');
   }
   el('account-submit').disabled=!ready||serverChecking||accountSubmitting;
   el('account-submit').textContent=accountSubmitting?'Đang xử lý…':register?'Đăng ký':'Đăng nhập';
@@ -301,6 +302,17 @@ function renderAccount(){
   window.lucide?.createIcons();
 }
 function bindAccountDashboard(){
+  el('account-password-form').addEventListener('submit',async e=>{
+    e.preventDefault();
+    if(!authUser||isPreviewAccount())return;
+    const oldPassword=el('account-current-password').value,newPassword=el('account-new-password').value;
+    if(newPassword!==el('account-new-confirm').value){message('Mật khẩu xác nhận không khớp.');return;}
+    const button=el('account-change-password-btn');button.disabled=true;
+    try{
+      await accountMutation('password',{currentPassword:oldPassword,newPassword});
+      el('account-password-form').reset();message('Đã đổi mật khẩu. Các phiên đăng nhập cũ đã được đăng xuất.');
+    }catch(err){message(err.message);}finally{button.disabled=false;}
+  });
   el('account-settings-nav').addEventListener('click',()=>showAccountDashboardView('settings'));
   el('account-history-nav').addEventListener('click',()=>showAccountDashboardView('history'));
   el('account-profile-form').addEventListener('submit',async e=>{

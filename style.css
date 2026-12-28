@@ -1156,3 +1156,4 @@ body[data-cookbook-view="account"] #page-side-art { --center-photo: url("assets/
 #account-methods button[aria-pressed="true"] { background: #e8f0e8; border-color:var(--premium-action); color: var(--premium-action); }
 .dark #account-methods button[aria-pressed="true"] { background:#263d31; color:#def1d9; }
 @media(max-width: 720px) { #account-auth-panel .auth-field input { font-size:16px; } }
+#account-password-form[hidden] { display:none!important; }

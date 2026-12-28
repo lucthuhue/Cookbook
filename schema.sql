@@ -4,6 +4,14 @@ CREATE TABLE IF NOT EXISTS web_recipe_catalog(
   id TEXT PRIMARY KEY,title TEXT NOT NULL,category TEXT NOT NULL,position INTEGER NOT NULL,payload TEXT NOT NULL
 );
 CREATE INDEX IF NOT EXISTS web_catalog_category ON web_recipe_catalog(category,position);
+CREATE TABLE IF NOT EXISTS web_images(
+  path TEXT PRIMARY KEY,mime_type TEXT NOT NULL,sha256 TEXT NOT NULL,
+  byte_size INTEGER NOT NULL CHECK(byte_size>0),content BLOB NOT NULL CHECK(length(content)=byte_size)
+);
+CREATE TABLE IF NOT EXISTS web_recipe_photo_map(
+  recipe_id TEXT PRIMARY KEY REFERENCES web_recipe_catalog(id) ON DELETE CASCADE,
+  image_path TEXT NOT NULL REFERENCES web_images(path)
+);
 CREATE TABLE IF NOT EXISTS web_kitchen_tips(position INTEGER PRIMARY KEY,payload TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS web_device_guides(position INTEGER PRIMARY KEY,payload TEXT NOT NULL);
 CREATE TABLE IF NOT EXISTS web_users(

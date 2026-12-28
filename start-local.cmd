@@ -3,6 +3,7 @@ setlocal
 cd /d "%~dp0"
 set "COOKBOOK_DATA_DIR=%LOCALAPPDATA%\CookBook"
 set "COOKBOOK_ORIGIN=http://localhost:8081"
+set "COOKBOOK_DB=%COOKBOOK_DATA_DIR%\cookbook.sqlite3"
 echo CookBook - local SQLite
 echo Database: %COOKBOOK_DATA_DIR%\cookbook.sqlite3
 echo Keep this window open. Browse to http://localhost:8081 after startup.
